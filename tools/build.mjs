@@ -34,7 +34,7 @@ for(const file of fs.readdirSync(cmsDist).filter(f=>f.endsWith('.js')||f.endsWit
 const config=parse(fs.readFileSync(path.join(root,'admin/config.yml'),'utf8'));
 if(local){config.local_backend={url:'http://127.0.0.1:8081/api/v1'};config.publish_mode='simple';config.site_url='http://127.0.0.1:4187';config.display_url=config.site_url;}
 fs.writeFileSync(path.join(stage,'admin/config.yml'),stringify(config));
-fs.writeFileSync(path.join(stage,'_routes.json'),JSON.stringify({version:1,include:['/auth','/auth/*'],exclude:[]},null,2));
+fs.writeFileSync(path.join(stage,'_routes.json'),JSON.stringify({version:1,include:['/auth','/auth/*','/admin','/admin/*'],exclude:[]},null,2));
 fs.appendFileSync(path.join(stage,'_headers'),'\n/admin/*\n  X-Robots-Tag: noindex, nofollow\n  Cache-Control: no-store\n  Referrer-Policy: no-referrer\n');
 const pages=walk(stage).filter(f=>f.endsWith('.html')&&f!=='404.html'&&!f.startsWith('admin/'));
 const urls=pages.map(f=>'https://onmate.vn/'+(f==='index.html'?'':f.replace(/index\.html$/,'')));

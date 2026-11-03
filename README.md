@@ -86,6 +86,6 @@ Muốn quay về phiên bản cũ: chọn deployment production thành công tr�
 
 Build kiểm tra nội dung, đường dẫn ảnh, liên kết nội bộ, giới hạn Cloudflare, file riêng tư bị lẫn vào upload và giữ nguyên HTML ngoài Blog. Test kiểm tra Markdown, lọc mã độc, bài ẩn/chuyên mục, ký tự tiêu đề, bản xem trước Cloudflare và OAuth state, PKCE, cookie, allowlist, quyền repo.
 
-Kiểm tra ngày 03/11/2026: 11 test đạt; 161 trang công khai; 8 bài cũ đã đối chiếu nội dung; đã thử tạo bài mới, ẩn bài và giữ bản dựng trước khi gặp nội dung lỗi. Đã đăng nhập CMS thực tế, lưu bản nháp và nhận bản xem trước từ GitHub/Cloudflare.
+Kiểm tra ngày 03/11/2026: 13 test đạt; 161 trang công khai; 8 bài cũ đã đối chiếu nội dung; đã thử tạo bài mới, ẩn bài và giữ bản dựng trước khi gặp nội dung lỗi. Đã đăng nhập CMS thực tế, lưu bản nháp và nhận bản xem trước từ GitHub/Cloudflare. CMS tự chuyển từ www hoặc pages.dev về onmate.vn để dùng đúng phiên đăng nhập.
 
 Giới hạn đã biết: bản Decap được ghim phiên bản có 38 cảnh báo phụ thuộc npm (11 high), chủ yếu ở chuỗi phụ thuộc trình biên tập và công cụ phát triển. Chưa xử lý hết các cảnh báo upstream; Pages Functions OAuth không dùng các gói này. Kiểm tra `npm audit` khi nâng phiên bản, không tự dùng `npm audit fix --force`. Công cụ tự động trên Chrome chưa được quyền chọn file local; bước chọn file qua giao diện cần kiểm tra thủ công, còn nhánh nội dung và việc render ảnh đã được kiểm tra riêng.
