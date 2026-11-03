@@ -1,15 +1,16 @@
 import {parse} from 'yaml';
 import {Buffer} from 'node:buffer';
-import {CmsError,originAllowed,requireDatabase,currentSession,login,sessionCookie,manageAccounts,changeOwnPassword,establishGithubSession,rateLimit} from './accounts.js';
+import {CmsError,originAllowed,requireDatabase,currentSession,sessionCookie,manageAccounts,establishGithubSession,rateLimit} from './accounts.js';
+import {startPasswordLogin,finishPasswordLogin,startPasswordRegistration,finishPasswordRegistration} from './password-auth.js';
 import {contentAction,GitStore,checkPath} from './cms-content.js';
 
 const headers={'Cache-Control':'no-store','X-Content-Type-Options':'nosniff','X-Frame-Options':'DENY','Referrer-Policy':'no-referrer'};
 const json=(value,status=200,extra={})=>Response.json(value,{status,headers:{...headers,...extra}});
 const sessionResponse=(session,env)=>json({user:session.user,csrf:session.csrf},200,{'Set-Cookie':sessionCookie(session.token,env)});
-async function readBody(request){
+async function readBody(request,maximum=12*1024*1024){
  if(!request.headers.get('Content-Type')?.startsWith('application/json'))throw new CmsError('Yêu cầu cần dùng JSON.',415);
- if(Number(request.headers.get('Content-Length'))>12*1024*1024)throw new CmsError('Tập tin vượt quá giới hạn.',413);
- const raw=await request.text();if(Buffer.byteLength(raw)>12*1024*1024)throw new CmsError('Tập tin vượt quá giới hạn.',413);
+ if(Number(request.headers.get('Content-Length'))>maximum)throw new CmsError('Tập tin vượt quá giới hạn.',413);
+ const raw=await request.text();if(Buffer.byteLength(raw)>maximum)throw new CmsError('Tập tin vượt quá giới hạn.',413);
  try{const body=JSON.parse(raw);if(!body||typeof body!=='object'||Array.isArray(body))throw new Error();return body;}catch{throw new CmsError('Dữ liệu yêu cầu không hợp lệ.');}
 }
 export async function githubSession(request,env,body,fetcher=fetch){
@@ -37,13 +38,18 @@ export async function handleCmsApi(context,fetcher=fetch){
   originAllowed(request,env);requireDatabase(env);
   const url=new URL(request.url),route=url.pathname.replace(/^\/api\/cms\/?/,'').replace(/\/$/,'');
   const method=request.method;
-  if(route==='login'&&method==='POST')return sessionResponse(await login(request,env,await readBody(request)),env);
+  if(method==='POST'&&['login/start','login/finish','registration/start','registration/finish'].includes(route)){
+   const body=await readBody(request,16384);
+   const handler={'login/start':startPasswordLogin,'login/finish':finishPasswordLogin,'registration/start':startPasswordRegistration,'registration/finish':finishPasswordRegistration}[route];
+   const result=await handler(request,env,body);return result.session?sessionResponse(result.session,env):json(result);
+  }
+  if(route==='login'&&method==='POST')throw new CmsError('Hãy tải lại trang để đăng nhập.',410);
   if(route==='github-session'&&method==='POST')return sessionResponse(await githubSession(request,env,await readBody(request),fetcher),env);
   const allowPasswordChange=['session','logout','password'].includes(route);
   const session=await currentSession(request,env,{csrf:method!=='GET'&&method!=='HEAD',allowPasswordChange});
   if(route==='session'&&method==='GET'){const connection=await env.CMS_DB.prepare("SELECT updated_at FROM cms_integrations WHERE name='github'").first();return json({user:session.user,csrf:session.csrf,githubConnected:Boolean(connection)});}
   if(route==='logout'&&method==='POST'){await env.CMS_DB.prepare('DELETE FROM cms_sessions WHERE token_hash=?').bind(session.tokenHash).run();return json({ok:true},200,{'Set-Cookie':sessionCookie('',env,0)});}
-  if(route==='password'&&method==='POST')return sessionResponse(await changeOwnPassword(env,session,await readBody(request)),env);
+  if(route==='password'&&method==='POST')throw new CmsError('Hãy tải lại trang để đổi mật khẩu.',410);
   if(route==='users'&&(method==='GET'||method==='POST'))return json(await manageAccounts(env,session,method,null,method==='POST'?await readBody(request):{}));
   if(/^users\/[^/]+$/.test(route)&&method==='PATCH')return json(await manageAccounts(env,session,method,decodeURIComponent(route.slice(6)),await readBody(request)));
   if(route==='config'&&method==='GET'){

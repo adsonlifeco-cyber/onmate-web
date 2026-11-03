@@ -37,7 +37,7 @@ for(const [route,html] of routes){
 }
 fs.cpSync(path.join(root,'admin'),path.join(stage,'admin'),{recursive:true});
 const deploymentConfig=JSON.parse(fs.readFileSync(path.join(root,'wrangler.jsonc'),'utf8'));
-fs.writeFileSync(path.join(stage,'admin/features.js'),'export const accountsEnabled='+String(deploymentConfig.vars.CMS_ACCOUNTS_ENABLED==='1')+';\n');
+fs.writeFileSync(path.join(stage,'admin/features.js'),'export const accountsEnabled='+String(deploymentConfig.vars.CMS_ACCOUNTS_ENABLED==='1')+';\nexport const opaqueServerPublicKey='+JSON.stringify(deploymentConfig.vars.CMS_OPAQUE_PUBLIC_KEY||'')+';\n');
 const cmsDist=path.join(root,'node_modules/decap-cms/dist');
 for(const file of fs.readdirSync(cmsDist).filter(f=>f.endsWith('.js')||f.endsWith('.css')||f.endsWith('.LICENSE.txt')))fs.copyFileSync(path.join(cmsDist,file),path.join(stage,'admin',file));
 const config=parse(fs.readFileSync(path.join(root,'admin/config.yml'),'utf8'));

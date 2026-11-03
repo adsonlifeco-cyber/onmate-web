@@ -4,14 +4,14 @@ Website: https://onmate.vn · Trang quản trị: https://onmate.vn/admin/
 
 Kho riêng tư: https://github.com/adsonlifeco-cyber/onmate-web
 
-**Trạng thái hiện tại (03/11/2026):** theo lựa chọn giữ Cloudflare Free, CMS dùng đăng nhập GitHub. Tài khoản/mật khẩu và bảng phân quyền đã có mã nguồn nhưng đang tắt bằng `CMS_ACCOUNTS_ENABLED=0`. Kiểm thử trên website phát hiện thao tác mật khẩu vượt CPU của gói Free; chưa bàn giao tính năng này để sử dụng chính thức. Không có nâng cấp trả phí.
+**Trạng thái hiện tại (03/11/2026):** CMS hỗ trợ tên tài khoản/mật khẩu, không cần email; có quyền Quản trị viên và Biên tập viên. Giữ Cloudflare Free, không nâng gói trả phí. GitHub của chủ website vẫn là cách đăng nhập dự phòng.
 
 ## Viết bài, không cần sửa code
 
-1. Mở trang quản trị, đăng nhập bằng **GitHub `adsonlifeco-cyber`**.
+1. Mở trang quản trị, đăng nhập bằng **tên tài khoản và mật khẩu**. Chủ website có thể chọn GitHub `adsonlifeco-cyber`.
 2. Chọn **Bài viết → Tạo bài**. Điền tiêu đề, chuyên mục, ngày đăng, tóm tắt và nội dung. Ảnh có thể tải từ máy; nếu để trống, website dùng minh họa có sẵn.
 3. Dùng **Heading 2** cho các mục chính. Website tự tạo mục lục. Hỗ trợ chữ đậm, danh sách, liên kết, bảng, ảnh.
-4. Chọn **Lưu** để tạo bản nháp và bản xem trước; chuyển trạng thái **Sẵn sàng**, rồi **Công bố**. Muốn giữ bài chưa công khai, bật **Tạm ẩn bài khỏi website** trước khi lưu.
+4. Với tài khoản/mật khẩu, chọn **Công bố** để cập nhật nội dung. Nếu cần lưu bài chưa công khai, bật **Tạm ẩn bài khỏi website** trước khi công bố. Với chế độ GitHub truyền thống: **Lưu → Sẵn sàng → Công bố**.
 5. Khi công bố, nội dung được hợp nhất vào `main`; Cloudflare tự kiểm thử, build và cập nhật website. Chờ deployment báo thành công rồi mở trang bài viết.
 
 **Chuyên mục** cho phép thêm tên nhóm và liên kết dịch vụ mặc định. Công bố chuyên mục mới trước khi chọn nó cho bài viết. Nút **Tạm ẩn bài khỏi website** gỡ bài khỏi trang công khai ở lần build tiếp theo. Đây khác với trạng thái bản nháp đang soạn trong CMS.
@@ -41,7 +41,7 @@ Không cần tải một bản website lên thủ công sau khi công bố trong
 
 ## Tài khoản và phân quyền
 
-**Phần này đang tạm tắt.** Các hướng dẫn và bảng quyền bên dưới áp dụng sau khi bật lại và kiểm thử thành công. Hiện dùng GitHub của chủ website; chưa cấp quyền biên tập hạn chế cho người khác. Không chia sẻ tài khoản GitHub của chủ website cho biên tập viên.
+Đăng nhập bằng tên tài khoản/mật khẩu đã được bật. Không chia sẻ tài khoản GitHub của chủ website cho biên tập viên.
 
 Đăng nhập: https://onmate.vn/admin/login · Quản lý: https://onmate.vn/admin/accounts
 
@@ -125,15 +125,15 @@ Có thể deploy thủ công sau khi đăng nhập `npx wrangler login`: `npm ru
 
 ## Quyền truy cập và khôi phục
 
-Khi tính năng tài khoản được bật lại, tạo biên tập viên trực tiếp trong **Quản lý tài khoản**, không mời họ vào kho GitHub. `CMS_ALLOWED_USERS` chỉ dành cho chủ website/quản trị GitHub dự phòng; người có quyền Write repo có thể sửa code ngoài CMS nên không dùng cách này để phân quyền biên tập.
+Tạo biên tập viên trực tiếp trong **Quản lý tài khoản**, không mời họ vào kho GitHub. `CMS_ALLOWED_USERS` chỉ dành cho chủ website/quản trị GitHub dự phòng; người có quyền Write repo có thể sửa code ngoài CMS nên không dùng cách này để phân quyền biên tập.
 
 OAuth app **ONMATE CMS** thuộc GitHub của bạn; callback cố định `https://onmate.vn/auth/callback`. `GITHUB_CLIENT_SECRET` được lưu dạng Secret trong Cloudflare, không có trong repo. Không chia sẻ secret qua chat. Khi phiên GitHub hết hạn, đăng nhập lại CMS.
 
-Tài khoản nằm trong D1 `onmate-cms-auth`, binding `CMS_DB`. Mật khẩu được băm scrypt với salt riêng và pepper `CMS_AUTH_SECRET`; kết nối GitHub dùng AES-GCM. Hai secret chỉ lưu trong Cloudflare. Không tự thay `CMS_AUTH_SECRET`: thay khoá sẽ làm mật khẩu và kết nối hiện có không dùng được; cần quy trình đặt lại/kết nối lại có chủ đích. D1 lưu nhật ký thao tác; có thể dùng D1 Time Travel để khôi phục dữ liệu tài khoản. Bản preview không gắn database production.
+Tài khoản nằm trong D1 `onmate-cms-auth`, binding `CMS_DB`. Xác thực dùng OPAQUE qua `@serenity-kit/opaque` phiên bản 1.1.0; trình duyệt xử lý Argon2id trong Web Worker, Cloudflare xác minh bằng chứng đăng nhập. Mật khẩu không gửi lên máy chủ. D1 lưu bản ghi OPAQUE, phiên và nhật ký; trạng thái xác thực trung gian được mã hoá, hết hạn sau 3 phút và chỉ dùng một lần. Kết nối GitHub dùng AES-GCM. `CMS_AUTH_SECRET` và `CMS_OPAQUE_SETUP` chỉ lưu dạng Secret trên Cloudflare; không tự thay hai khoá này. `CMS_OPAQUE_PUBLIC_KEY` là khoá công khai được ghim trong trình duyệt, được phép có trong repo. Thay setup OPAQUE cần đặt lại toàn bộ mật khẩu; thay secret mã hoá cần kết nối lại GitHub. D1 Time Travel hỗ trợ khôi phục. Bản preview không gắn database production.
 
-Build dùng phiên bản Wrangler cố định trong dự án để biên dịch Functions thành `build/_worker.js/cms.js`; `index.js` chỉ xuất lại module này. Cách đóng gói Advanced Mode giữ nguyên thư viện `node:crypto` native khi Pages dùng bộ biên dịch cũ. Build kiểm tra import crypto trước khi xuất kết quả. Ngày tương thích là 2026-11-03; cần kiểm tra đăng nhập/đổi mật khẩu trên Cloudflare thật khi nâng Wrangler hoặc thay cấu hình runtime. `Buffer` được import rõ từ `node:buffer`.
+Build dùng phiên bản Wrangler cố định trong dự án để biên dịch Functions thành `build/_worker.js/cms.js`; `index.js` chỉ xuất lại module này. Cách đóng gói Advanced Mode giữ nguyên thư viện `node:crypto` native khi Pages dùng bộ biên dịch cũ. Build kiểm tra import crypto và chỉ đổi cách nạp WASM của OPAQUE sang module Cloudflare; giữ nguyên byte của thư viện mật mã upstream. Bản trình duyệt được đóng gói local, không tải từ CDN. Ngày tương thích là 2026-11-03; cần kiểm tra đăng nhập/đổi mật khẩu trên Cloudflare thật khi nâng Wrangler hoặc thay cấu hình runtime. `Buffer` được import rõ từ `node:buffer`.
 
-Khi dựng môi trường mới: tạo D1, cập nhật UUID trong `wrangler.jsonc`, chạy `npx wrangler d1 execute onmate-cms-auth --remote --file migrations/0001_cms_accounts.sql`, đặt `CMS_AUTH_SECRET` ngẫu nhiên tối thiểu 32 ký tự qua `wrangler pages secret put`. Chỉ đặt `CMS_ACCOUNTS_ENABLED=1` khi hạ tầng đủ tài nguyên và đã kiểm thử vòng đời mật khẩu; build/deploy lại để đồng bộ giao diện và API. Chủ website vào `/auth?mode=accounts` bằng GitHub để có tài khoản quản trị dự phòng và tạo tài khoản/mật khẩu đầu tiên. Không có tài khoản hoặc mật khẩu mặc định trong mã nguồn.
+Khi dựng môi trường mới: tạo D1 và cập nhật UUID trong `wrangler.jsonc`; chạy lần lượt các SQL trong `migrations/` theo thứ tự với `wrangler d1 execute ... --remote --file ...`. Tạo `CMS_AUTH_SECRET` ngẫu nhiên tối thiểu 32 ký tự. Dùng `server.createSetup()` của thư viện OPAQUE để tạo `CMS_OPAQUE_SETUP`, đặt bằng `wrangler pages secret put`; đưa `server.getPublicKey(setup)` vào biến công khai `CMS_OPAQUE_PUBLIC_KEY`. Không ghi setup hoặc mật khẩu vào Git/log. Đặt `CMS_ACCOUNTS_ENABLED=1`, build/deploy và kiểm thử thực tế. Chủ website vào `/auth?mode=accounts` bằng GitHub để kết nối nội dung và tạo tài khoản đầu tiên. Không có mật khẩu mặc định trong mã nguồn.
 
 Kiểm thử tài khoản trên máy: `npm run build`, `npm run accounts:migrate:local`, `npm run accounts:dev`. Máy chủ ở `http://127.0.0.1:8788`; `.dev.vars` và D1 local nằm ngoài Git. Chế độ này chặn ghi vào GitHub thật. Quy trình sửa bài local thông thường vẫn là `npm run dev` ở cổng 4187.
 
@@ -143,6 +143,6 @@ Muốn quay về phiên bản cũ: chọn deployment production thành công tr�
 
 Build kiểm tra nội dung, đường dẫn ảnh, liên kết nội bộ, giới hạn Cloudflare và file riêng tư bị lẫn vào upload. Ngoài Blog, HTML chỉ được thay đổi phần chèn mã theo dõi và gỡ thẻ bài nổi bật không còn công khai trên trang chủ; nguồn `site/` luôn được giữ nguyên. Test kiểm tra Markdown, lọc mã độc, bài ẩn/chuyên mục, ký tự tiêu đề, bản xem trước Cloudflare và OAuth state, PKCE, cookie, allowlist, quyền repo. Các test tracking kiểm tra vị trí chèn, giữ nguyên mã, loại trừ Admin/OAuth/local/preview, bật/tắt và dữ liệu cấu hình lỗi.
 
-Kiểm tra ngày 03/11/2026: 36 test đạt, gồm đăng nhập, thu hồi phiên, CSRF, giới hạn thử mật khẩu, phân quyền API và chống ghi đè phiên bản cũ. Bản Cloudflare local đã đăng nhập quản trị/biên tập và đọc đủ 8 bài; biên tập bị chặn truy cập tài khoản/cấu hình. Bộ build tiếp tục kiểm tra 161 trang công khai. CMS tự chuyển từ www hoặc pages.dev về onmate.vn để dùng đúng phiên đăng nhập.
+Kiểm tra ngày 03/11/2026: bộ test kiểm tra OPAQUE, đăng nhập sai, đổi/đặt lại mật khẩu, thu hồi phiên, luồng xác thực một lần/hết hạn, CSRF, giới hạn thử mật khẩu, phân quyền API và chống ghi đè phiên bản cũ. Bản đóng gói WASM đã đăng nhập, đổi mật khẩu và đăng xuất trong workerd. Build kiểm tra 161 trang công khai và 8 bài gốc. Kiểm tra production và số đo CPU được lưu trong `reports/` local (không commit). CMS tự chuyển từ www hoặc pages.dev về onmate.vn để dùng đúng phiên đăng nhập.
 
 Giới hạn đã biết: bản Decap được ghim phiên bản có 38 cảnh báo phụ thuộc npm (11 high), chủ yếu ở chuỗi phụ thuộc trình biên tập và công cụ phát triển. Chưa xử lý hết các cảnh báo upstream; Pages Functions OAuth không dùng các gói này. Kiểm tra `npm audit` khi nâng phiên bản, không tự dùng `npm audit fix --force`. Công cụ tự động trên Chrome chưa được quyền chọn file local; bước chọn file qua giao diện cần kiểm tra thủ công, còn nhánh nội dung và việc render ảnh đã được kiểm tra riêng.

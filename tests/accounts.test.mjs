@@ -1,41 +1,85 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {database} from './helpers/cms-db.mjs';
-import {passwordHash,passwordMatches,createSession,currentSession,manageAccounts,changeOwnPassword,establishGithubSession,originAllowed,rateLimit,seal,unseal,hash,now,sessionCookie} from '../functions/_lib/accounts.js';
+import {createSession,currentSession,manageAccounts,originAllowed,rateLimit,seal,unseal,hash,now} from '../functions/_lib/accounts.js';
 import {handleCmsApi,accountConfig,githubSession} from '../functions/_lib/cms-api.js';
-const environment=()=>({CMS_DB:database(),CMS_AUTH_SECRET:'test-only-secret-'.repeat(4),CMS_PUBLIC_ORIGIN:'https://onmate.vn',CMS_GITHUB_REPO:'owner/repo',CMS_ALLOWED_USERS:'owner'});
-const request=(path,method='GET',body,session)=>new Request('https://onmate.vn/api/cms/'+path,{method,headers:{Origin:'https://onmate.vn','Content-Type':'application/json',...(session?{Cookie:sessionCookie(session.token,{}).split(';')[0],'X-CSRF-Token':session.csrf}:{})},body:body===undefined?undefined:JSON.stringify(body)});
-async function owner(env){const created=await establishGithubSession(env,{access_token:'test-service-token-not-real'},{id:1,login:'owner',name:'Owner'});const session=await currentSession(request('session','GET',undefined,created),env);return {...created,...session};}
-const account={username:'editor.one',name:'Biên tập viên',role:'editor',password:'Temporary-password-2026'};
+import {environment,request,call,decoded,owner,register,registrationStart,login,loginStart,change,client,server} from './helpers/password-auth.mjs';
+const account={username:'editor.one',name:'Biên tập viên',role:'editor'},password='Temporary-password-2026';
+async function fixture(){const env=environment(),admin=await owner(env),created=await register(env,admin,'create',account,password);return {env,admin,created};}
 
-test('Disabled account features reject API requests before accessing the database or hashing passwords',async()=>{
+test('Disabled account features reject all API requests before accessing the database',async()=>{
  const env={CMS_ACCOUNTS_ENABLED:'0',CMS_PUBLIC_ORIGIN:'https://onmate.vn',get CMS_DB(){throw new Error('Disabled accounts must not access D1');}};
- for(const [path,method,body] of [['login','POST',account],['session','GET'],['users','GET'],['github-session','POST',{token:'unused'}],['content','POST',{}]]){
+ for(const [path,method,body] of [['login','POST',account],['login/start','POST',{}],['registration/start','POST',{}],['session','GET'],['users','GET'],['github-session','POST',{token:'unused'}],['content','POST',{}]]){
   const result=await handleCmsApi({request:request(path,method,body),env});assert.equal(result.status,503);assert.match((await result.json()).error,/GitHub/);
  }
 });
 
-test('Passwords use salted scrypt with a server pepper; secrets are encrypted with tamper detection',async()=>{
- const env=environment();try{const a=await passwordHash(account.password,env),b=await passwordHash(account.password,env);assert.notEqual(a,b);assert.ok(!a.includes(account.password));assert.equal(await passwordMatches(account.password,a,env),true);assert.equal(await passwordMatches('wrong-password',a,env),false);assert.equal(await passwordMatches(account.password,a,{...env,CMS_AUTH_SECRET:'other-secret'}),false);const sealed=await seal({token:'secret-token'},env);assert.ok(!sealed.includes('secret-token'));assert.deepEqual(await unseal(sealed,env),{token:'secret-token'});await assert.rejects(()=>unseal(sealed.slice(0,-4)+'AAAA',env));}finally{env.CMS_DB.close();}
+test('Secrets and pending authentication states are encrypted with tamper detection and separate purposes',async()=>{
+ const env=environment();try{const sealed=await seal({token:'secret-token'},env);assert.ok(!sealed.includes('secret-token'));assert.deepEqual(await unseal(sealed,env),{token:'secret-token'});await assert.rejects(()=>unseal(sealed.slice(0,-4)+'AAAA',env));await assert.rejects(()=>unseal(sealed,env,'auth-flow'));
+ const started=client.startLogin({password});await decoded(await call(env,'login/start',{username:'unknown',startLoginRequest:started.startLoginRequest}));const flow=await env.CMS_DB.prepare('SELECT * FROM cms_auth_flows').first();assert.ok(!flow.encrypted_payload.includes('unknown'));assert.equal((await unseal(flow.encrypted_payload,env,'auth-flow')).username,'unknown');}finally{env.CMS_DB.close();}
 });
-test('Username accounts require no email, do not expose password hashes, and enforce first-login password change',async()=>{
- const env=environment();try{const admin=await owner(env);const result=await manageAccounts(env,admin,'POST',null,account);assert.equal(result.user.username,account.username);assert.equal(result.user.mustChangePassword,true);assert.ok(!JSON.stringify(result).includes('scrypt'));const login=await handleCmsApi({request:request('login','POST',{username:account.username.toUpperCase(),password:account.password}),env});assert.equal(login.status,200);const cookie=login.headers.get('Set-Cookie');assert.match(cookie,/HttpOnly; Secure; SameSite=Strict/);assert.ok(!cookie.includes(account.password));const data=await login.json();const raw=cookie.split(';')[0].split('=')[1],logged={...data,token:raw};assert.equal((await handleCmsApi({request:request('config','GET',undefined,logged),env})).status,428);const changed=await handleCmsApi({request:request('password','POST',{currentPassword:account.password,password:'Personal-password-2026'},logged),env});assert.equal(changed.status,200);assert.equal((await changed.json()).user.mustChangePassword,false);assert.equal((await handleCmsApi({request:request('session','GET',undefined,logged),env})).status,401);}finally{env.CMS_DB.close();}
+
+test('OPAQUE username accounts need no email and enforce first-login change without sending a password to the server',async()=>{
+ const {env,created}=await fixture();try{assert.equal(created.user.username,account.username);assert.equal(created.user.mustChangePassword,true);assert.ok(!JSON.stringify(created).includes('opaque-v1'));
+ const stored=await env.CMS_DB.prepare('SELECT password_hash FROM cms_users WHERE id=?').bind(created.user.id).first();assert.ok(stored.password_hash.startsWith('opaque-v1$'));assert.ok(!stored.password_hash.includes(password));
+ const proof=await loginStart(env,account.username.toUpperCase(),password);assert.equal(proof.publicKey,server.getPublicKey(env.CMS_OPAQUE_SETUP));assert.ok(!JSON.stringify(proof).includes(password));
+ const response=await call(env,'login/finish',proof);assert.match(response.headers.get('Set-Cookie'),/HttpOnly; Secure; SameSite=Strict/);const session=await decoded(response);
+ assert.equal((await call(env,'config',undefined,session,'GET')).status,428);const updated=await change(env,session,password,'Personal-password-2026');assert.equal(updated.user.mustChangePassword,false);assert.equal((await call(env,'session',undefined,session,'GET')).status,401);
+ assert.equal((await login(env,account.username,'Personal-password-2026')).user.id,created.user.id);await assert.rejects(()=>login(env,account.username,password),{status:401});
+ }finally{env.CMS_DB.close();}
 });
-test('Editor cannot list accounts or create an administrator; direct API calls are denied',async()=>{
- const env=environment();try{const admin=await owner(env),created=await manageAccounts(env,admin,'POST',null,account);await env.CMS_DB.prepare('UPDATE cms_users SET must_change_password=0 WHERE id=?').bind(created.user.id).run();const user=await env.CMS_DB.prepare('SELECT * FROM cms_users WHERE id=?').bind(created.user.id).first(),session=await createSession(env,user);for(const [path,method,body] of [['users','GET'],['users','POST',{...account,username:'evil',role:'admin'}],['users/'+admin.user.id,'PATCH',{role:'editor',disabled:true,name:'x'}]])assert.equal((await handleCmsApi({request:request(path,method,body,session),env})).status,403);}finally{env.CMS_DB.close();}
+
+test('Wrong, nonexistent, disabled and legacy-password users cannot authenticate',async()=>{
+ const {env,created}=await fixture();try{await assert.rejects(()=>login(env,account.username,'Wrong-password-2026'),{status:401});await assert.rejects(()=>login(env,'notfound',password),{status:401});await env.CMS_DB.prepare('UPDATE cms_users SET disabled=1 WHERE id=?').bind(created.user.id).run();await assert.rejects(()=>login(env,account.username,password),{status:401});await env.CMS_DB.prepare('UPDATE cms_users SET disabled=0,password_hash=? WHERE id=?').bind('scrypt-v1$obsolete',created.user.id).run();await assert.rejects(()=>login(env,account.username,password),{status:401});}finally{env.CMS_DB.close();}
 });
-test('Changing role, locking an account, and resetting a password immediately invalidate existing sessions',async()=>{
- const env=environment();try{const admin=await owner(env),created=await manageAccounts(env,admin,'POST',null,account);await env.CMS_DB.prepare('UPDATE cms_users SET must_change_password=0 WHERE id=?').bind(created.user.id).run();let row=await env.CMS_DB.prepare('SELECT * FROM cms_users WHERE id=?').bind(created.user.id).first();const session=await createSession(env,row);await manageAccounts(env,admin,'PATCH',created.user.id,{role:'admin',name:'Updated',disabled:false});await assert.rejects(()=>currentSession(request('session','GET',undefined,session),env),{status:401});row=await env.CMS_DB.prepare('SELECT * FROM cms_users WHERE id=?').bind(created.user.id).first();const second=await createSession(env,row);await manageAccounts(env,admin,'PATCH',created.user.id,{role:'editor',name:'Updated',disabled:true});await assert.rejects(()=>currentSession(request('session','GET',undefined,second),env),{status:401});assert.equal((await handleCmsApi({request:request('login','POST',{username:account.username,password:account.password}),env})).status,401);await manageAccounts(env,admin,'PATCH',created.user.id,{password:'Reset-password-2026'});const updated=await env.CMS_DB.prepare('SELECT * FROM cms_users WHERE id=?').bind(created.user.id).first();assert.equal(updated.must_change_password,1);assert.equal(updated.disabled,1);}finally{env.CMS_DB.close();}
+
+test('Editor cannot list accounts, create administrators, reset another password, or change roles',async()=>{
+ const {env,admin,created}=await fixture();try{await env.CMS_DB.prepare('UPDATE cms_users SET must_change_password=0 WHERE id=?').bind(created.user.id).run();const session=await login(env,account.username,password);for(const [path,method,body] of [['users','GET'],['users','POST',{...account,username:'evil',role:'admin'}],['users/'+admin.user.id,'PATCH',{role:'editor',disabled:true,name:'x'}],['registration/start','POST',{action:'create',...account,registrationRequest:'A'.repeat(43)}],['registration/start','POST',{action:'reset',id:admin.user.id,registrationRequest:'A'.repeat(43)}]])assert.equal((await call(env,path,body,session,method)).status,403);}finally{env.CMS_DB.close();}
 });
-test('Cookie forgery, expired sessions, missing CSRF and cross-origin writes are rejected',async()=>{
- const env=environment();try{const admin=await owner(env);const missing=request('users','POST',account,admin);missing.headers.delete('X-CSRF-Token');assert.equal((await handleCmsApi({request:missing,env})).status,403);const cross=request('users','POST',account,admin);cross.headers.set('Origin','https://evil.example');assert.equal((await handleCmsApi({request:cross,env})).status,403);assert.throws(()=>originAllowed(new Request('https://preview.pages.dev/api/cms/session'),env),{status:403});const forged={...admin,token:'x'.repeat(43)};assert.equal((await handleCmsApi({request:request('session','GET',undefined,forged),env})).status,401);await env.CMS_DB.prepare('UPDATE cms_sessions SET expires_at=? WHERE token_hash=?').bind(now()-1,hash(admin.token)).run();assert.equal((await handleCmsApi({request:request('session','GET',undefined,admin),env})).status,401);}finally{env.CMS_DB.close();}
+
+test('Changing role, locking and resetting invalidate sessions and login proofs already in flight',async()=>{
+ const {env,admin,created}=await fixture();try{await env.CMS_DB.prepare('UPDATE cms_users SET must_change_password=0 WHERE id=?').bind(created.user.id).run();const session=await login(env,account.username,password),proof=await loginStart(env,account.username,password);await manageAccounts(env,admin,'PATCH',created.user.id,{role:'admin',name:'Updated',disabled:false});assert.equal((await call(env,'session',undefined,session,'GET')).status,401);assert.equal((await call(env,'login/finish',proof)).status,401);
+ const second=await login(env,account.username,password);await register(env,admin,'reset',{id:created.user.id},'Reset-password-2026');assert.equal((await call(env,'session',undefined,second,'GET')).status,401);assert.equal((await login(env,account.username,'Reset-password-2026')).user.mustChangePassword,true);
+ await manageAccounts(env,admin,'PATCH',created.user.id,{role:'editor',name:'Updated',disabled:true});await assert.rejects(()=>login(env,account.username,'Reset-password-2026'),{status:401});
+ }finally{env.CMS_DB.close();}
 });
+
+test('Authentication flows are single-use, expire, reject forged proofs, and reject changes after invalidation',async()=>{
+ const {env,admin,created}=await fixture();try{const proof=await loginStart(env,account.username,password);await decoded(await call(env,'login/finish',proof));assert.equal((await call(env,'login/finish',proof)).status,401);
+ const expired=await loginStart(env,account.username,password);await env.CMS_DB.prepare('UPDATE cms_auth_flows SET expires_at=?').bind(now()-1).run();assert.equal((await call(env,'login/finish',expired)).status,401);
+ const forged=await loginStart(env,account.username,password);assert.equal((await call(env,'login/finish',{...forged,finishLoginRequest:'A'.repeat(86)})).status,401);assert.equal((await call(env,'login/finish',forged)).status,401);
+ const pending=await registrationStart(env,admin,'reset',{id:created.user.id},'Reset-password-2026');await manageAccounts(env,admin,'PATCH',created.user.id,{role:'editor',name:'Changed',disabled:false});assert.equal((await call(env,'registration/finish',pending,admin)).status,409);
+ }finally{env.CMS_DB.close();}
+});
+
+test('Changing a password requires current-password proof bound to the same session, once only',async()=>{
+ const {env,admin,created}=await fixture();try{const first=await login(env,account.username,password),second=await login(env,account.username,password);await assert.rejects(()=>change(env,first,'wrong-password','Personal-password-2026'),{status:401});
+ const grant=await login(env,account.username,password,first,'reauth');const started=client.startRegistration({password:'Personal-password-2026'}),body={action:'change',passwordChangeToken:grant.passwordChangeToken,registrationRequest:started.registrationRequest};assert.equal((await call(env,'registration/start',body,second)).status,401);assert.equal((await call(env,'registration/start',body,first)).status,200);assert.equal((await call(env,'registration/start',body,first)).status,401);
+ const registration=await registrationStart(env,admin,'reset',{id:created.user.id},'Reset-password-2026');assert.equal((await call(env,'registration/finish',registration,first)).status,401);assert.equal((await call(env,'registration/finish',registration,admin)).status,200);
+ }finally{env.CMS_DB.close();}
+});
+
+test('Registration duplicate races cannot overwrite an existing account and OPAQUE binds username and server identity',async()=>{
+ const env=environment();try{const admin=await owner(env);const a=await registrationStart(env,admin,'create',account,password),b=await registrationStart(env,admin,'create',account,'Other-password-2026');assert.equal((await call(env,'registration/finish',a,admin)).status,200);assert.equal((await call(env,'registration/finish',b,admin)).status,409);await assert.rejects(()=>login(env,account.username,'Other-password-2026'),{status:401});
+ const start=client.startLogin({password});const response=await decoded(await call(env,'login/start',{username:account.username,startLoginRequest:start.startLoginRequest}));assert.equal(client.finishLogin({password,clientLoginState:start.clientLoginState,loginResponse:response.loginResponse,identifiers:{client:account.username,server:'https://other.example'}}),undefined);
+ }finally{env.CMS_DB.close();}
+});
+
+test('Cookie forgery, expired sessions, missing CSRF, cross-origin and oversized requests are rejected',async()=>{
+ const env=environment();try{const admin=await owner(env);const missing=request('registration/start','POST',{action:'create'},admin);missing.headers.delete('X-CSRF-Token');assert.equal((await handleCmsApi({request:missing,env})).status,403);const cross=request('login/start','POST',{});cross.headers.set('Origin','https://evil.example');assert.equal((await handleCmsApi({request:cross,env})).status,403);assert.throws(()=>originAllowed(new Request('https://preview.pages.dev/api/cms/session'),env),{status:403});assert.equal((await call(env,'session',undefined,{...admin,token:'x'.repeat(43)},'GET')).status,401);assert.equal((await call(env,'login/start',{username:'x'.repeat(17000)})).status,413);await env.CMS_DB.prepare('UPDATE cms_sessions SET expires_at=? WHERE token_hash=?').bind(now()-1,hash(admin.token)).run();assert.equal((await call(env,'session',undefined,admin,'GET')).status,401);}finally{env.CMS_DB.close();}
+});
+
+test('Old plaintext-password endpoints reject stale clients, and password registration needs authentication',async()=>{
+ const env=environment();try{const admin=await owner(env);assert.equal((await call(env,'login',{username:'admin',password})).status,410);assert.equal((await call(env,'password',{currentPassword:password,password},admin)).status,410);assert.equal((await call(env,'users',{...account,password},admin)).status,410);assert.equal((await call(env,'registration/start',{action:'create',...account})).status,401);}finally{env.CMS_DB.close();}
+});
+
 test('Account rate limits use an atomic counter and recover after the time window',async()=>{
  const env=environment();try{await rateLimit(env,'test',2,900);await rateLimit(env,'test',2,900);await assert.rejects(()=>rateLimit(env,'test',2,900),{status:429});await env.CMS_DB.prepare('UPDATE cms_rate_limits SET window_start=0').run();await rateLimit(env,'test',2,900);}finally{env.CMS_DB.close();}
 });
+
 test('GitHub owner recovery is protected and a non-owner token cannot provision administrator access',async()=>{
- const env=environment();try{const admin=await owner(env);await assert.rejects(()=>manageAccounts(env,admin,'PATCH',admin.user.id,{role:'editor',disabled:true,name:'Changed'}),{status:403});await assert.rejects(()=>githubSession(request('github-session','POST',{}),env,{token:'fake-token-with-sufficient-length'},async()=>Response.json({id:99,login:'stranger'})),{status:403});const stored=await env.CMS_DB.prepare("SELECT encrypted_value FROM cms_integrations WHERE name='github'").first();assert.ok(!stored.encrypted_value.includes('test-service-token'));assert.equal((await env.CMS_DB.prepare('SELECT * FROM cms_users').all()).results.length,1);}finally{env.CMS_DB.close();}
+ const env=environment();try{const admin=await owner(env);await assert.rejects(()=>manageAccounts(env,admin,'PATCH',admin.user.id,{role:'editor',disabled:true,name:'Changed'}),{status:403});await assert.rejects(()=>register(env,admin,'reset',{id:admin.user.id},password),{status:403});await assert.rejects(()=>githubSession(request('github-session','POST',{}),env,{token:'fake-token-with-sufficient-length'},async()=>Response.json({id:99,login:'stranger'})),{status:403});const stored=await env.CMS_DB.prepare("SELECT encrypted_value FROM cms_integrations WHERE name='github'").first();assert.ok(!stored.encrypted_value.includes('test-service-token'));assert.equal((await env.CMS_DB.prepare('SELECT * FROM cms_users').all()).results.length,1);}finally{env.CMS_DB.close();}
 });
+
 test('Role-specific config retains category lookups but hides settings and prevents editor deletion',()=>{
  const config={backend:{name:'github'},publish_mode:'editorial_workflow',collections:[{name:'posts',delete:true},{name:'categories',create:true},{name:'settings'}]};const editor=accountConfig(config,{role:'editor'});assert.equal(editor.backend.name,'onmate');assert.equal(editor.publish_mode,'simple');assert.deepEqual(editor.collections.map(c=>c.name),['posts','categories']);assert.equal(editor.collections[0].delete,false);assert.equal(editor.collections[1].hide,true);assert.equal(accountConfig(config,{role:'admin'}).collections.length,3);assert.equal(config.collections[0].delete,true);
 });

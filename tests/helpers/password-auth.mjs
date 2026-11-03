@@ -1,0 +1,16 @@
+import {client,server,ready} from '@serenity-kit/opaque';
+import {database} from './cms-db.mjs';
+import {establishGithubSession,currentSession,sessionCookie} from '../../functions/_lib/accounts.js';
+import {handleCmsApi} from '../../functions/_lib/cms-api.js';
+await ready;
+export const environment=()=>({CMS_DB:database(),CMS_AUTH_SECRET:'test-only-secret-'.repeat(4),CMS_OPAQUE_SETUP:server.createSetup(),CMS_PUBLIC_ORIGIN:'https://onmate.vn',CMS_GITHUB_REPO:'owner/repo',CMS_ALLOWED_USERS:'owner'});
+export const request=(path,method='GET',body,session)=>new Request('https://onmate.vn/api/cms/'+path,{method,headers:{Origin:'https://onmate.vn','Content-Type':'application/json',...(session?{Cookie:sessionCookie(session.token,{}).split(';')[0],'X-CSRF-Token':session.csrf}:{})},body:body===undefined?undefined:JSON.stringify(body)});
+export const call=(env,path,body,session,method='POST')=>handleCmsApi({request:request(path,method,body,session),env});
+export async function decoded(response){const body=await response.json();if(!response.ok)throw Object.assign(new Error(body.error),{status:response.status});const cookie=response.headers.get('Set-Cookie');return {...body,...(cookie?{token:cookie.split(';')[0].split('=')[1]}:{})};}
+export async function owner(env){const created=await establishGithubSession(env,{access_token:'test-service-token-not-real'},{id:1,login:'owner',name:'Owner'});return {...created,...await currentSession(request('session','GET',undefined,created),env)};}
+export async function registrationStart(env,session,action,fields,password){const started=client.startRegistration({password});const response=await decoded(await call(env,'registration/start',{action,...fields,registrationRequest:started.registrationRequest},session));const finished=client.finishRegistration({password,clientRegistrationState:started.clientRegistrationState,registrationResponse:response.registrationResponse,identifiers:response.identifiers});return {flowToken:response.flowToken,registrationRecord:finished.registrationRecord};}
+export async function register(env,session,action,fields,password){return decoded(await call(env,'registration/finish',await registrationStart(env,session,action,fields,password),session));}
+export async function loginStart(env,username,password,session,purpose='login'){username=username.trim().toLowerCase();const started=client.startLogin({password});const response=await decoded(await call(env,'login/start',{username,purpose,startLoginRequest:started.startLoginRequest},session));const finished=client.finishLogin({password,clientLoginState:started.clientLoginState,loginResponse:response.loginResponse,identifiers:{client:username,server:env.CMS_PUBLIC_ORIGIN}});return {flowToken:response.flowToken,finishLoginRequest:finished?.finishLoginRequest||'A'.repeat(86),accepted:Boolean(finished),publicKey:finished?.serverStaticPublicKey};}
+export async function login(env,username,password,session,purpose){const proof=await loginStart(env,username,password,session,purpose);return decoded(await call(env,'login/finish',proof,session));}
+export async function change(env,session,password,next){const grant=await login(env,session.user.username,password,session,'reauth');return register(env,session,'change',{passwordChangeToken:grant.passwordChangeToken},next);}
+export {client,server};
