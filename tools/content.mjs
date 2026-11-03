@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {marked} from 'marked';
 import sanitizeHtml from 'sanitize-html';
+import {decodeHTML} from 'entities';
 export const projectRoot=path.resolve(import.meta.dirname,'..');
 export const slugPattern=/^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const safeImage=src=>{try{const decoded=decodeURIComponent(src);return typeof src==='string'&&/^\/uploads\/[a-zA-Z0-9/_ .%-]+\.(png|jpe?g|webp|gif|avif)$/i.test(src)&&!decoded.includes('..')&&!decoded.includes('\\')&&!decoded.includes('\0');}catch{return false;}};
@@ -18,7 +19,7 @@ export function splitBody(body){
  const sections=[];let current=null;
  for(const token of marked.lexer(body)){
   if(token.type==='heading'&&token.depth===2){
-   current={heading:sanitizeHtml(marked.parseInline(token.text),{allowedTags:[],allowedAttributes:{}}),raw:''};sections.push(current);
+   current={heading:decodeHTML(sanitizeHtml(marked.parseInline(token.text),{allowedTags:[],allowedAttributes:{}})),raw:''};sections.push(current);
   }else{if(!current){if(token.type==='space')continue;current={heading:'Nội dung',raw:''};sections.push(current);}current.raw+=token.raw;}
  }
  return sections.map(s=>({...s,html:renderMarkdown(s.raw)}));

@@ -40,7 +40,7 @@ collections:
       - {label: Ngày đăng, name: date, widget: datetime, format: 'YYYY-MM-DD', date_format: 'DD/MM/YYYY', time_format: false}
       - {label: Tạm ẩn bài khỏi website, name: draft, widget: boolean, default: false, required: false, hint: 'Bật để gỡ bài khỏi danh sách và trang công khai ở lần xuất bản tiếp theo.'}
       - {label: Tóm tắt, name: excerpt, widget: text}
-      - {label: Ảnh đại diện, name: image, widget: image, required: false, hint: 'PNG, JPG, WebP, GIF hoặc AVIF. Bỏ trống để dùng minh họa có sẵn.'}
+      - {label: Ảnh đại diện, name: image, widget: image, required: false, choose_url: false, hint: 'Tải ảnh PNG, JPG, WebP, GIF hoặc AVIF từ máy. Bỏ trống để dùng minh họa có sẵn.'}
       - {label: Mô tả ảnh, name: coverAlt, widget: string, required: false}
       - label: Minh họa có sẵn
         name: cover
