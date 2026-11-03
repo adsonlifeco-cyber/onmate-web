@@ -16,6 +16,36 @@ slug:
   clean_accents: true
   sanitize_replacement: '-'
 collections:
+  - name: settings
+    label: Cấu hình website
+    delete: false
+    editor:
+      preview: false
+    files:
+      - name: tracking
+        label: Mã theo dõi — Head & Footer
+        file: content/settings/tracking.json
+        fields:
+          - label: Bật mã theo dõi trên website
+            name: enabled
+            widget: boolean
+            default: false
+            hint: 'Bật để áp dụng các mã bên dưới. Sau khi Lưu, chọn Công bố để cập nhật onmate.vn. Bản xem trước và Admin không chạy các mã này.'
+          - label: Mã trong Head
+            name: head
+            widget: text
+            required: false
+            hint: 'Dán toàn bộ mã HTML gồm thẻ <script>...</script> của Meta Pixel, Google Analytics hoặc phần Head của Google Tag Manager. Có thể thêm thẻ meta xác minh. Tối đa 64 KiB.'
+          - label: Mã ngay đầu Body
+            name: bodyStart
+            widget: text
+            required: false
+            hint: 'Dán phần <noscript>...</noscript> của Google Tag Manager tại đây; mã được đặt ngay sau thẻ <body>.'
+          - label: Mã cuối trang — Footer
+            name: footer
+            widget: text
+            required: false
+            hint: 'Mã cần đặt trước </body>, ví dụ widget chat hoặc mã được nhà cung cấp hướng dẫn chèn ở Footer. Chỉ cài mỗi Pixel/Analytics một lần: nếu đã dùng qua GTM, không dán lại trực tiếp.'
   - name: posts
     label: Bài viết
     label_singular: Bài viết

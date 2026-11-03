@@ -13,7 +13,7 @@
     "dev": "node tools/dev.mjs",
     "preview": "node tools/serve.mjs",
     "cms:local": "decap-server",
-    "deploy:preview": "npm run build && npm run check && wrangler pages deploy build --project-name onmate-web --branch staging",
+    "deploy:preview": "npm run build -- --preview && npm run check && wrangler pages deploy build --project-name onmate-web --branch staging",
     "deploy:production": "npm run build && npm run check && wrangler pages deploy build --project-name onmate-web --branch main"
   },
   "dependencies": {

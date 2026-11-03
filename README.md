@@ -14,7 +14,26 @@ Kho riêng tư: https://github.com/adsonlifeco-cyber/onmate-web
 
 **Chuyên mục** cho phép thêm tên nhóm và liên kết dịch vụ mặc định. Công bố chuyên mục mới trước khi chọn nó cho bài viết. Nút **Tạm ẩn bài khỏi website** gỡ bài khỏi trang công khai ở lần build tiếp theo. Đây khác với trạng thái bản nháp đang soạn trong CMS. CMS không bật xóa bài để tránh thao tác nhầm; dùng tạm ẩn khi cần.
 
-CMS chỉ quản lý Blog và Chuyên mục. Giao diện, trang chủ, dịch vụ, menu và tính năng cần sửa mã nguồn bên dưới.
+CMS quản lý Blog, Chuyên mục và mã theo dõi toàn website. Giao diện, trang chủ, dịch vụ, menu và tính năng cần sửa mã nguồn bên dưới.
+
+## Cài Meta Pixel, Google Tag Manager và Analytics trong Admin
+
+1. Vào **Cấu hình website → Mã theo dõi — Head & Footer**.
+2. Dán toàn bộ đoạn mã HTML do nền tảng cung cấp, giữ nguyên các thẻ `<script>`, `<noscript>` hoặc `<meta>`.
+3. Bật **Bật mã theo dõi trên website**. Chọn **Lưu**, chuyển trạng thái sang **Sẵn sàng**, rồi **Công bố**. Chỉ lưu bản nháp sẽ chưa thay đổi website thật.
+4. Cloudflare tự build sau khi cấu hình được hợp nhất vào `main`. Khi deployment thành công, tải lại onmate.vn và kiểm tra bằng công cụ chẩn đoán của nền tảng theo dõi bạn sử dụng.
+
+| Ô cấu hình | Nội dung phù hợp | Vị trí chèn |
+| --- | --- | --- |
+| Mã trong Head | Meta Pixel, mã Google Analytics/gtag, phần script của GTM, thẻ meta xác minh | Trước `</head>` |
+| Mã ngay đầu Body | Phần `<noscript>` của GTM | Ngay sau `<body>` |
+| Mã cuối trang — Footer | Widget chat hoặc mã yêu cầu đặt cuối trang | Trước `</body>` |
+
+Nếu đã cài Pixel/Analytics bằng GTM, không dán lại cùng mã trực tiếp để tránh ghi nhận hai lần. Có thể dán nhiều đoạn mã nối tiếp trong mỗi ô, tối đa 64 KiB/ô. Tắt công tắc rồi công bố để ngừng toàn bộ mã mà vẫn giữ nội dung đã nhập; xóa nội dung một ô rồi công bố để gỡ riêng đoạn đó.
+
+Mã được chèn vào tất cả trang công khai, gồm trang chủ, dịch vụ, Blog và trang 404; không chèn vào Admin/OAuth. Bản local và bản xem trước theo nhánh không chạy mã theo dõi. Cấu hình ban đầu để trống và tắt, chờ mã thực tế của bạn. Chỉ đặt mã nhúng công khai tại đây, không đặt access token hoặc client secret.
+
+Không cần tải một bản website lên thủ công sau khi công bố trong Admin. Bài viết, ảnh và cấu hình đều được CMS lưu vào GitHub; Cloudflare tự deploy. Cấu hình này dùng cùng quy trình nháp/công bố với bài viết.
 
 ## Sơ đồ hệ thống
 
@@ -23,7 +42,7 @@ flowchart LR
   Editor[Người viết bài] --> CMS[Decap CMS /admin]
   CMS --> Auth[Pages Functions /auth]
   Auth --> GitHub[GitHub OAuth]
-  CMS --> Content[JSON bài viết và ảnh trong GitHub]
+  CMS --> Content[Bài viết, ảnh và cấu hình tracking trong GitHub]
   Dev[Sửa code trên máy] --> Repo[Kho onmate-web]
   Content --> Repo
   Repo --> Checks[Cloudflare chạy test và build]
@@ -52,6 +71,7 @@ Mở http://127.0.0.1:4187 và http://127.0.0.1:4187/admin/. CMS local chỉ s�
 - `site/`: giao diện và tài nguyên các trang hiện có; ảnh tải lên ở `site/uploads/`.
 - `content/posts/`: bài viết JSON; tên file chính là slug URL, giữ nguyên khi chỉ đổi tiêu đề.
 - `content/categories/`: chuyên mục JSON.
+- `content/settings/tracking.json`: mã Head, đầu Body, Footer và công tắc bật/tắt do Admin quản lý.
 - `scripts/pages/blog*.mjs`: giao diện Blog; `scripts/onmate-inner-skin.mjs`: lớp giao diện trang trong.
 - `admin/`: cấu hình và giao diện quản trị.
 - `functions/`: đăng nhập OAuth, kiểm tra tài khoản và quyền ghi repo.
@@ -84,8 +104,8 @@ Muốn quay về phiên bản cũ: chọn deployment production thành công tr�
 
 ## Phạm vi kiểm tra
 
-Build kiểm tra nội dung, đường dẫn ảnh, liên kết nội bộ, giới hạn Cloudflare, file riêng tư bị lẫn vào upload và giữ nguyên HTML ngoài Blog. Test kiểm tra Markdown, lọc mã độc, bài ẩn/chuyên mục, ký tự tiêu đề, bản xem trước Cloudflare và OAuth state, PKCE, cookie, allowlist, quyền repo.
+Build kiểm tra nội dung, đường dẫn ảnh, liên kết nội bộ, giới hạn Cloudflare và file riêng tư bị lẫn vào upload. Ngoài Blog, HTML chỉ được thay đổi đúng phần chèn mã theo dõi đã cấu hình; nguồn `site/` luôn được giữ nguyên. Test kiểm tra Markdown, lọc mã độc, bài ẩn/chuyên mục, ký tự tiêu đề, bản xem trước Cloudflare và OAuth state, PKCE, cookie, allowlist, quyền repo. Các test tracking kiểm tra vị trí chèn, giữ nguyên mã, loại trừ Admin/OAuth/local/preview, bật/tắt và dữ liệu cấu hình lỗi.
 
-Kiểm tra ngày 03/11/2026: 13 test đạt; 161 trang công khai; 8 bài cũ đã đối chiếu nội dung; đã thử tạo bài mới, ẩn bài và giữ bản dựng trước khi gặp nội dung lỗi. Đã đăng nhập CMS thực tế, lưu bản nháp và nhận bản xem trước từ GitHub/Cloudflare. CMS tự chuyển từ www hoặc pages.dev về onmate.vn để dùng đúng phiên đăng nhập.
+Kiểm tra ngày 03/11/2026: 19 test đạt; 161 trang công khai; 8 bài cũ đã đối chiếu nội dung; đã thử tạo bài mới, ẩn bài và giữ bản dựng trước khi gặp nội dung lỗi. Đã đăng nhập CMS thực tế, lưu bản nháp và nhận bản xem trước từ GitHub/Cloudflare. CMS tự chuyển từ www hoặc pages.dev về onmate.vn để dùng đúng phiên đăng nhập.
 
 Giới hạn đã biết: bản Decap được ghim phiên bản có 38 cảnh báo phụ thuộc npm (11 high), chủ yếu ở chuỗi phụ thuộc trình biên tập và công cụ phát triển. Chưa xử lý hết các cảnh báo upstream; Pages Functions OAuth không dùng các gói này. Kiểm tra `npm audit` khi nâng phiên bản, không tự dùng `npm audit fix --force`. Công cụ tự động trên Chrome chưa được quyền chọn file local; bước chọn file qua giao diện cần kiểm tra thủ công, còn nhánh nội dung và việc render ảnh đã được kiểm tra riêng.

@@ -4,7 +4,9 @@ import crypto from 'node:crypto';
 import {parse,stringify} from 'yaml';
 import {projectRoot as root,loadContent} from './content.mjs';
 import {checkSite} from './check.mjs';
+import {loadTracking,trackingMode,injectTracking} from './tracking.mjs';
 const local=process.argv.includes('--local');
+const mode=trackingMode({local,preview:process.argv.includes('--preview')});
 const includeDrafts=process.argv.includes('--drafts')||process.env.CMS_INCLUDE_DRAFTS==='1';
 const stage=path.join(root,'.build-staging'),out=path.join(root,'build'),previous=path.join(root,'.build-previous');
 const safeRemove=p=>{const absolute=path.resolve(p);if(![stage,out,previous,path.join(stage,'blog')].includes(absolute))throw new Error('Unsafe build cleanup');fs.rmSync(absolute,{recursive:true,force:true});};
@@ -15,6 +17,7 @@ const sourceFiles=walk(source);
 for(const file of sourceFiles)if(fs.lstatSync(path.join(source,file)).isSymbolicLink())throw new Error('Symlink in source');
 const before=new Map(sourceFiles.map(file=>[file,digest(fs.readFileSync(path.join(source,file)))]));
 loadContent(root,{includeDrafts}); // validate before touching output
+const tracking=loadTracking(root);
 safeRemove(stage);fs.cpSync(source,stage,{recursive:true});safeRemove(path.join(stage,'blog'));
 for(const theme of ['ice','aurora','ocean'])fs.copyFileSync(path.join(source,'cms-content.css'),path.join(stage,'themes',theme,'cms-content.css'));
 process.env.ONMATE_OUTPUT_DIR=stage;
@@ -40,13 +43,20 @@ const pages=walk(stage).filter(f=>f.endsWith('.html')&&f!=='404.html'&&!f.starts
 const urls=pages.map(f=>'https://onmate.vn/'+(f==='index.html'?'':f.replace(/index\.html$/,'')));
 fs.writeFileSync(path.join(stage,'sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+urls.map(url=>`<url><loc>${url}</loc></url>`).join('')+'</urlset>\n');
 fs.writeFileSync(path.join(stage,'robots.txt'),'User-agent: *\nAllow: /\nDisallow: /admin/\nDisallow: /auth\nSitemap: https://onmate.vn/sitemap.xml\n');
+let trackingPages=0;
+for(const file of walk(stage).filter(f=>f.endsWith('.html'))){
+ const dest=path.join(stage,file),original=fs.readFileSync(dest,'utf8');
+ const injected=injectTracking(original,tracking,{file,mode});
+ if(injected!==original){fs.writeFileSync(dest,injected);trackingPages++;}
+}
 const verification=checkSite(stage);
 const changedSource=sourceFiles.filter(f=>digest(fs.readFileSync(path.join(source,f)))!==before.get(f));
 if(changedSource.length)throw new Error('Build changed source: '+changedSource.join(','));
-const changedOutsideBlog=sourceFiles.filter(f=>f.endsWith('.html')&&!f.startsWith('blog/')&&fs.existsSync(path.join(stage,f))&&digest(fs.readFileSync(path.join(stage,f)))!==before.get(f));
+// Outside Blog, the only permitted HTML change is the configured tracking insertion.
+const changedOutsideBlog=sourceFiles.filter(f=>f.endsWith('.html')&&!f.startsWith('blog/')&&fs.existsSync(path.join(stage,f))&&digest(fs.readFileSync(path.join(stage,f)))!==digest(injectTracking(fs.readFileSync(path.join(source,f),'utf8'),tracking,{file:f,mode})));
 if(changedOutsideBlog.length)throw new Error('Unexpected changes outside Blog: '+changedOutsideBlog.join(','));
 safeRemove(previous);if(fs.existsSync(out))fs.renameSync(out,previous);
 try{fs.renameSync(stage,out);}catch(error){if(fs.existsSync(previous)&&!fs.existsSync(out))fs.renameSync(previous,out);throw error;}
 fs.mkdirSync(path.join(root,'reports'),{recursive:true});
-const report={builtAt:new Date().toISOString(),local,includeDrafts,articles:articles.length,contentPages:pages.length,changedOutsideBlog,changedSource,...verification};
+const report={builtAt:new Date().toISOString(),local,includeDrafts,articles:articles.length,contentPages:pages.length,tracking:{enabled:tracking.enabled,mode,pages:trackingPages},changedOutsideBlog,changedSource,...verification};
 fs.writeFileSync(path.join(root,'reports/build.json'),JSON.stringify(report,null,2));console.log(JSON.stringify(report,null,2));
