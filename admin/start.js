@@ -1,5 +1,6 @@
 import {api,getSession,logout} from './account-api.js';
 import {registerAccountBackend} from './account-backend.js';
+import {accountsEnabled} from './features.js';
 
 function dock(session){
  const bar=document.createElement('nav');bar.className='cms-account-dock';bar.setAttribute('aria-label','Tài khoản quản trị');
@@ -12,6 +13,10 @@ function dock(session){
 async function start(){
  const config=await fetch('/admin/config.yml',{cache:'no-store'}).then(response=>response.text());
  if(/\blocal_backend:/.test(config)&&['localhost','127.0.0.1'].includes(location.hostname)){CMS.init();return;}
+ if(!accountsEnabled){
+  try{if(JSON.parse(localStorage.getItem('decap-cms-user')||'null')?.backendName!=='github')localStorage.removeItem('decap-cms-user');}catch{}
+  CMS.init();return;
+ }
  if(new URL(location.href).searchParams.get('github')==='1'){
   try{const existing=await getSession({bridge:false});await api('logout',{method:'POST',body:{},csrf:existing.csrf});}catch{}
   try{if(JSON.parse(localStorage.getItem('decap-cms-user')||'null')?.backendName!=='github')localStorage.removeItem('decap-cms-user');}catch{}

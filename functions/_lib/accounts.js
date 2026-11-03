@@ -6,7 +6,7 @@ export const now=()=>Math.floor(Date.now()/1000);
 export const randomToken=()=>randomBytes(32).toString('base64url');
 export const hash=value=>createHash('sha256').update(value).digest('hex');
 const publicUser=row=>({id:row.id,username:row.username,name:row.display_name,role:row.role,provider:row.provider,disabled:Boolean(row.disabled),mustChangePassword:Boolean(row.must_change_password),createdAt:row.created_at,lastLoginAt:row.last_login_at});
-export function requireDatabase(env){if(!env.CMS_DB||!env.CMS_AUTH_SECRET||env.CMS_AUTH_SECRET.length<32)throw new CmsError('Chức năng tài khoản chưa được cấu hình đầy đủ.',503);return env.CMS_DB;}
+export function requireDatabase(env){if(env.CMS_ACCOUNTS_ENABLED==='0')throw new CmsError('Đăng nhập bằng tài khoản đang tạm tắt. Vui lòng dùng GitHub tại /admin/.',503);if(!env.CMS_DB||!env.CMS_AUTH_SECRET||env.CMS_AUTH_SECRET.length<32)throw new CmsError('Chức năng tài khoản chưa được cấu hình đầy đủ.',503);return env.CMS_DB;}
 export function originAllowed(request,env){
  const url=new URL(request.url),canonical=new URL(env.CMS_PUBLIC_ORIGIN||'https://onmate.vn').origin;
  if(url.origin!==canonical)throw new CmsError('Hãy đăng nhập tại '+canonical+'/admin/.',403);

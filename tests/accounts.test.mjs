@@ -8,6 +8,13 @@ const request=(path,method='GET',body,session)=>new Request('https://onmate.vn/a
 async function owner(env){const created=await establishGithubSession(env,{access_token:'test-service-token-not-real'},{id:1,login:'owner',name:'Owner'});const session=await currentSession(request('session','GET',undefined,created),env);return {...created,...session};}
 const account={username:'editor.one',name:'Biên tập viên',role:'editor',password:'Temporary-password-2026'};
 
+test('Disabled account features reject API requests before accessing the database or hashing passwords',async()=>{
+ const env={CMS_ACCOUNTS_ENABLED:'0',CMS_PUBLIC_ORIGIN:'https://onmate.vn',get CMS_DB(){throw new Error('Disabled accounts must not access D1');}};
+ for(const [path,method,body] of [['login','POST',account],['session','GET'],['users','GET'],['github-session','POST',{token:'unused'}],['content','POST',{}]]){
+  const result=await handleCmsApi({request:request(path,method,body),env});assert.equal(result.status,503);assert.match((await result.json()).error,/GitHub/);
+ }
+});
+
 test('Passwords use salted scrypt with a server pepper; secrets are encrypted with tamper detection',async()=>{
  const env=environment();try{const a=await passwordHash(account.password,env),b=await passwordHash(account.password,env);assert.notEqual(a,b);assert.ok(!a.includes(account.password));assert.equal(await passwordMatches(account.password,a,env),true);assert.equal(await passwordMatches('wrong-password',a,env),false);assert.equal(await passwordMatches(account.password,a,{...env,CMS_AUTH_SECRET:'other-secret'}),false);const sealed=await seal({token:'secret-token'},env);assert.ok(!sealed.includes('secret-token'));assert.deepEqual(await unseal(sealed,env),{token:'secret-token'});await assert.rejects(()=>unseal(sealed.slice(0,-4)+'AAAA',env));}finally{env.CMS_DB.close();}
 });

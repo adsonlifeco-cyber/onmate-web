@@ -20,6 +20,7 @@ function settings(env){
 export async function authorize(request,env){
  let config;try{config=settings(env);}catch(e){return failure(e.message,503);}
  const url=new URL(request.url);
+ if(url.searchParams.get('mode')==='accounts'&&env.CMS_ACCOUNTS_ENABLED==='0')return new Response(null,{status:302,headers:{...headers(),Location:config.origin+'/admin/?github=1'}});
  if(url.origin!==config.origin)return failure('Hãy mở trang quản trị tại '+config.origin+'/admin/.',403);
  const siteId=url.searchParams.get('site_id');
  if(siteId&&siteId!==new URL(config.origin).host&&siteId!==config.origin)return failure('Nguồn đăng nhập không được phép.',403);
@@ -49,6 +50,7 @@ export async function callback(request,env,fetcher=fetch){
   const repoResponse=await fetcher('https://api.github.com/repos/'+config.repo,{headers:apiHeaders});const repo=await repoResponse.json();
   if(!repoResponse.ok||repo.permissions?.push!==true)return failure('Tài khoản không có quyền cập nhật kho nội dung.',403);
   if(session.mode==='accounts'){
+   if(env.CMS_ACCOUNTS_ENABLED==='0')return failure('Chức năng tài khoản đang tạm tắt. Vui lòng đăng nhập GitHub tại /admin/.',503);
    const account=await establishGithubSession(env,data,user);
    const responseHeaders=new Headers({...headers(),Location:config.origin+'/admin/accounts.html'});
    responseHeaders.append('Set-Cookie',cookie('',0));responseHeaders.append('Set-Cookie',sessionCookie(account.token,env));

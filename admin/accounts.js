@@ -1,4 +1,5 @@
 import {api,getSession,rememberSession,logout,showError} from './account-api.js';
+import {accountsEnabled} from './features.js';
 const $=selector=>document.querySelector(selector),message=$('#message');let session,users=[];
 const notify=text=>{message.className='notice success';message.textContent=text;message.hidden=false;};
 const error=problem=>{message.className='notice error';showError(message,problem);};
@@ -21,6 +22,7 @@ function renderUsers(){
 }
 async function refreshUsers(){users=(await api('users')).users;renderUsers();}
 async function boot(){
+ if(!accountsEnabled){$('#identity').textContent='Quản lý tài khoản bằng mật khẩu đang tạm tắt.';$('#signin').hidden=false;$('#signin h2').textContent='Đăng nhập bằng GitHub';$('#signin p').textContent='Tiếp tục quản lý bài viết và cấu hình website bằng tài khoản GitHub đã được cấp quyền.';$('#signin a[href="/admin/login.html"]').hidden=true;$('#signin a[href="/auth?mode=accounts"]').href='/admin/?github=1';return;}
  try{session=await getSession();}catch(problem){$('#identity').textContent='Đăng nhập để quản lý tài khoản.';$('#signin').hidden=false;if(problem.status!==401)error(problem);return;}
  $('#identity').textContent=session.user.name+' · '+(session.user.role==='admin'?'Quản trị viên':'Biên tập viên');$('#logout').hidden=false;
  $('#password-area').hidden=session.user.provider!=='password';

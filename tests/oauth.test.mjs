@@ -2,6 +2,13 @@ import test from 'node:test';import assert from 'node:assert/strict';import {aut
 import {database} from './helpers/cms-db.mjs';
 import {currentSession,unseal} from '../functions/_lib/accounts.js';
 const env={GITHUB_CLIENT_ID:'test-id',GITHUB_CLIENT_SECRET:'test-secret-not-real',CMS_PUBLIC_ORIGIN:'https://onmate.vn',CMS_GITHUB_REPO:'owner/repo',CMS_ALLOWED_USERS:'owner'};
+test('GitHub CMS login remains available while password accounts are disabled',async()=>{
+ const disabled={...env,CMS_ACCOUNTS_ENABLED:'0'};
+ const github=await authorize(new Request('https://onmate.vn/auth?provider=github'),disabled);
+ assert.equal(github.status,302);assert.equal(new URL(github.headers.get('Location')).hostname,'github.com');
+ const accounts=await authorize(new Request('https://onmate.vn/auth?mode=accounts'),disabled);
+ assert.equal(accounts.status,302);assert.equal(accounts.headers.get('Location'),'https://onmate.vn/admin/?github=1');assert.equal(accounts.headers.get('Set-Cookie'),null);
+});
 async function flow(){const start=await authorize(new Request('https://onmate.vn/auth?provider=github&site_id=onmate.vn'),env);const state=new URL(start.headers.get('location')).searchParams.get('state');const cookie=start.headers.get('set-cookie').split(';')[0];return {start,state,cookie};}
 test('Authorization uses PKCE, secure cookie, and fixed origin',async()=>{const {start}=await flow();assert.equal(start.status,302);const url=new URL(start.headers.get('location'));assert.equal(url.searchParams.get('code_challenge_method'),'S256');assert.equal(url.searchParams.get('redirect_uri'),'https://onmate.vn/auth/callback');assert.match(start.headers.get('set-cookie'),/HttpOnly; Secure; SameSite=Lax/);assert.equal((await authorize(new Request('https://onmate.vn/auth?site_id=evil.test'),env)).status,403);});
 test('Invalid state cannot reach token exchange',async()=>{let called=false;const result=await callback(new Request('https://onmate.vn/auth/callback?code=x&state=x'),env,()=>{called=true;});assert.equal(result.status,403);assert.equal(called,false);});
