@@ -1,0 +1,85 @@
+/* film kit "seomap": see dist/film-kits/seomap.js. The screens of the SEO tổng thể video (sample data): the Google results page, a slide, Google Sheets (order, keyword map, 12-week plan,
+   who does what) and the monthly report cards. Built on the windows of gdocs.css. Prefix ss-. Theme-free like film-stage.css. */
+
+/* results on the Google page */
+.ss-r{padding:2px 4px;border-radius:6px}
+.ss-r.hl{background:#fff4d6;box-shadow:0 0 0 3px #fff4d6}
+.ss-mw{position:relative}
+.ss-bf{position:absolute;right:26px;top:3px;padding:1px 9px;border-radius:10px;background:#e8eaed;color:#3c4043;font-size:9.5px;font-weight:500;transition:background .3s,color .3s}
+.ss-bf.af{background:#ceead6;color:#0d652d}
+.ss-no{color:#c5221f;font-style:italic}
+.ss-pk .gd-pk{display:none}
+.ss-pk .gd-pl2{padding:5px 10px}
+.ss-pk .gd-pl2.hl{background:#fff4d6}
+.ss-pk .gd-pl2.hl.off{background:transparent;outline:0;box-shadow:none}
+.ss-pk .gd-pl2.me.hl.off{background:#eaf3ff}
+.ss-ba .gd-rr{display:none}
+.ss-ba .gd-rr.show{display:flex}
+
+/* sheet rows that left the focus, and the 12-week plan */
+.gd-r.cur.gone .gd-c{background:#fff}
+.gd-c.cur.gone{box-shadow:none}
+.gd-c.ss-w{position:relative;justify-content:center;padding:0;font-size:9.5px}
+.gd-c.ss-w.td::after{content:"";position:absolute;top:0;bottom:0;left:40%;width:2px;background:#d93025;z-index:1}
+.gd-c.ss-b.f.ok{background:#81c995}
+.gd-c.ss-b.f.warn{background:#fdd663}
+.gd-c.ss-b.f.n{background:#aecbfa}
+
+/* the slide */
+.ss-sl .gd-ic.ss-ic{background:#f4b400}
+.ss-bdy{flex:1;min-height:0;display:flex;background:#f1f3f4}
+.ss-fs{flex:none;width:54px;display:flex;flex-direction:column;gap:7px;padding:8px;border-right:1px solid #dadce0;background:#fff;overflow:hidden}
+.ss-th{position:relative;flex:none;height:30px;border:1px solid #dadce0;border-radius:3px;background:#fff}
+.ss-th.cur{border:2px solid #1a73e8}
+.ss-tn{position:absolute;left:2px;top:1px;color:#5f6368;font-size:7.5px;font-style:normal}
+.ss-tl{position:absolute;left:8px;right:12px;top:14px;height:3px;border-radius:2px;background:#dadce0}
+.ss-cv{flex:1;min-width:0;display:flex;padding:9px 12px 0}
+.ss-sd{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px;padding:12px 16px 0;border:1px solid #dadce0;border-bottom:0;background:#fff;box-shadow:0 1px 3px rgba(60,64,67,.2);overflow:hidden}
+.ss-st{flex:none;font-size:15.5px;font-weight:600;line-height:1.25}
+.ss-ss{flex:none;color:#5f6368;font-size:9.5px}
+.ss-pgd{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:8px;margin-top:6px;padding-bottom:10px}
+.ss-pc{position:relative;display:flex;flex-direction:column;gap:3px;min-width:0;padding:8px 10px;border:1px solid #dadce0;border-radius:8px;background:#fff;overflow:hidden;transition:background .35s,border-color .35s,opacity .5s ease,transform .55s cubic-bezier(.2,.8,.2,1)}
+.ss-pc.hl{border-color:#fbbc04;background:#fff8e1}
+.ss-pc.hl.off{border-color:#dadce0;background:#fff;outline:0;box-shadow:none}
+.ss-pn{position:absolute;right:9px;top:5px;color:#dadce0;font-size:19px;font-style:normal;font-weight:700}
+.ss-pt{font-size:15px;font-weight:600}
+.ss-pq{color:#3c4043;font-size:11.5px;line-height:1.4}
+.ss-pw{display:flex;align-items:center;gap:4px;margin-top:auto;color:#1a73e8;font-size:10px;min-width:0}
+.ss-pw .at-i{flex:none;width:10px;height:10px}
+.ss-pw em{min-width:0;overflow:hidden;font-style:normal;text-overflow:ellipsis;white-space:nowrap}
+
+/* the monthly report */
+.ss-pg{--a:#1a73e8;--a2:#e8f0fe;--tx:#202124;--mu:#5f6368;--bd:#dadce0;--bg:#fff;--sf:#f8f9fa;--sf2:#f1f3f4;position:absolute;inset:0;display:flex;flex-direction:column;gap:8px;padding:12px 16px;overflow:hidden;background:#f1f3f4;color:#202124;font-family:Roboto,"Segoe UI",Arial,sans-serif}
+.ss-fl{flex:1;min-width:0}
+.ss-hd{flex:none;display:flex;align-items:center;gap:8px;min-height:22px}
+.ss-hd b{font-size:14px;font-weight:500;white-space:nowrap}
+.ss-sel{display:flex;align-items:center;gap:4px;padding:2px 9px;border:1px solid var(--bd);border-radius:5px;background:#fff;font-size:10.5px}
+.ss-sel .at-i{width:11px;height:11px}
+.ss-ex{padding:3px 12px;border-radius:14px;background:#1a73e8;color:#fff;font-size:10.5px;font-weight:500}
+.ss-sub{flex:none;color:var(--mu);font-size:10.5px}
+.ss-mrw{flex:none;display:flex;align-items:stretch}
+.ss-mc{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px;padding:11px 13px;border:1px solid var(--bd);border-top:3px solid var(--k);border-radius:8px;background:#fff;transition:box-shadow .35s,opacity .5s ease,transform .55s cubic-bezier(.2,.8,.2,1)}
+.ss-mc.k1{--k:#5e35b1}
+.ss-mc.k2{--k:#1a73e8}
+.ss-mc.k3{--k:#188038}
+.ss-mc.hl{box-shadow:0 0 0 3px color-mix(in srgb,var(--k) 25%,transparent)}
+.ss-mh{display:flex;align-items:center;gap:6px}
+.ss-mi{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:color-mix(in srgb,var(--k) 14%,#fff);color:var(--k)}
+.ss-mi .at-i{width:12px;height:12px}
+.ss-mt{font-size:11.5px;font-weight:600}
+.ss-mv{font-size:27px;font-weight:400;line-height:1.1}
+.ss-md{color:var(--mu);font-size:10.5px;line-height:1.35}
+.ss-mr{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:6px;border-top:1px solid #eceff1;color:var(--mu);font-size:10px}
+.ss-mr b{color:var(--k);font-size:11.5px;font-weight:600}
+.ss-ms{color:#80868b;font-size:9px}
+.ss-ar{flex:none;align-self:center;display:grid;place-items:center;width:22px;color:#9aa0a6}
+.ss-ar .at-i{width:15px;height:15px}
+.ss-nx{flex:1;min-height:0;display:flex;flex-direction:column;gap:5px;padding:9px 12px;border:1px solid var(--bd);border-radius:8px;background:#fff;overflow:hidden}
+.ss-nxt{flex:none;font-size:11.5px;font-weight:600}
+.ss-nr{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 88px 92px;align-items:center;column-gap:8px;border-top:1px solid #eceff1;font-size:10.5px}
+.ss-nk{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ss-nk b{font-weight:600}
+.ss-nw{color:var(--mu)}
+.ss-nr .gd-chip{justify-self:start}
+
+@media (prefers-reduced-motion:reduce){.ss-pc,.ss-mc,.ss-bf,.gd-c.ss-b{transition:none}}

@@ -1,0 +1,127 @@
+/* Film kit "tjv": the screens of the customer-journey video. Built on sdoc, gdocs and atoms; only what those do not give. Prefix dl-. */
+/* every block that comes in with tl.at and has a state of its own lists the transitions of both */
+.dl-cn,.dl-wk,.dl-ft,.dl-mc,.dl-mh,.dl-dc,.dl-pr,.dl-tk,.dl-sg{transition:opacity .5s ease,transform .55s cubic-bezier(.2,.8,.2,1),background .3s,box-shadow .3s,border-color .3s}
+/* a bar of facts laid over the bottom of a sheet */
+.dl-sum{position:absolute;left:34px;right:12px;bottom:32px;z-index:3;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:7px 10px;border:1px solid #dadce0;border-radius:9px;background:#fff;box-shadow:0 3px 10px #0003;color:#3c4043;font-size:11px}
+.dl-st{display:inline-flex;align-items:center;gap:4px;padding:2px 10px;border-radius:999px;background:#f1f3f4;color:#3c4043;font-size:11px;white-space:nowrap}
+.dl-st b{font-weight:700;color:#202124}
+.dl-st.warn{background:#fef7e0;color:#7a4a00}.dl-st.warn b{color:inherit}
+.gd-pg .gd-r .gd-c.dl-lo,.gd-pg .gd-r.cur .gd-c.dl-lo,.gd-pg .gd-r.cur.gone .gd-c.dl-lo{background:#fef7e0;color:#7a4a00;font-weight:600}
+.dl-meta{margin:0;color:#5f6368;font-size:10.5px}
+.gd-paper .sy-tb,.gd-paper .sy-bx,.dl-meta,.dl-tg,.dl-tk{flex:none}
+.dl-sx{gap:6px}
+.dl-fg,.dl-mg,.dl-dg,.dl-sgs,.dl-pp{flex:none}
+.dl-kp{display:inline-flex;align-items:center;gap:5px;color:#3c4043;font-size:10px;font-weight:600;white-space:nowrap}
+
+/* the shell of a planning tool, also used for the channels */
+.dl-pj{position:absolute;inset:0;display:flex;flex-direction:column;background:#f6f8fa}
+.dl-ph{flex:none;display:flex;align-items:center;gap:8px;height:38px;padding:0 12px;border-bottom:1px solid #dadce0;background:#fff;color:#202124;font-size:13px}
+.dl-ph b{font-weight:700}
+.dl-pi{display:block;width:16px;height:16px;border-radius:4px;background:#9334e6}
+.dl-pb{flex:1;min-height:0;display:flex;flex-direction:column;gap:12px;padding:14px;overflow:hidden}
+.dl-qn{flex:none;color:#3c4043;font-size:12.5px}
+.dl-pb>*{flex:none}
+.dl-pj .sy-kn{align-items:stretch}.dl-pj .sy-kl{min-height:310px}.dl-pj .sy-kc{padding:10px 10px}.dl-pj .sy-kc b{font-size:11.5px}
+
+/* the situation: three channels and the road over them */
+.dl-lb{color:#5f6368;font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+.dl-pj .dl-pb{gap:16px}
+.dl-cs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.dl-cn{display:flex;flex-direction:column;gap:14px;padding:16px 14px;border:1px solid #dadce0;border-radius:9px;background:#fff}
+.dl-cr{display:flex;align-items:center;gap:9px}
+.dl-ci{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:50%;background:#f3e8fd;color:#8430ce}.dl-ci .at-i{width:19px;height:19px}
+.dl-ct b{display:block;color:#202124;font-size:13.5px;font-weight:700}.dl-ct small{color:#5f6368;font-size:11px}
+.dl-ck{display:inline-flex;align-items:center;gap:6px;color:#3c4043;font-size:11.5px;font-weight:600}
+.dl-ws{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;padding:10px 0}
+.dl-ws::before{content:"";position:absolute;left:10%;right:10%;top:36px;height:2px;background:#bdc1c6}
+.dl-wk{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:9px;padding:10px 4px 14px;border:1.5px solid transparent;border-radius:9px;text-align:center}
+.dl-wn{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#9334e6;color:#fff;font-size:13.5px;font-weight:700}
+.dl-wt{color:#202124;font-size:11.5px;font-weight:600;line-height:1.25}
+.dl-wk .sy-ch{padding:0 7px;font-size:9.5px}
+.dl-wk.dl-no .dl-wn{border:1.5px dashed #d93025;background:#fff;color:#d93025}
+.dl-wk.cur{border-color:#9334e6;background:#fff}.dl-wk.cur.off{border-color:transparent;background:transparent}
+
+/* the five stages in a row */
+.dl-fg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:auto auto;column-gap:12px;row-gap:3px}
+.dl-ft{position:relative;display:flex;flex-direction:column;align-items:center;gap:9px;padding:22px 4px 19px;border:1.5px solid #dadce0;border-radius:9px;background:#fff;text-align:center}
+.dl-ft+.dl-ft::before{content:"›";position:absolute;left:-11px;top:50%;margin-top:-10px;color:#80868b;font-size:17px;line-height:1}
+.dl-fc{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#f3e8fd;color:#8430ce}.dl-fc .at-i{width:16px;height:16px}
+.dl-ft>b{color:#202124;font-size:12px;font-weight:700}
+.dl-ft>small{color:#c5221f;font-size:9.5px;font-weight:600;line-height:1.2}
+.dl-ft.dl-nb{border-color:#d93025;border-style:dashed;background:#fef7f6}.dl-ft.dl-nb .dl-fc{background:#fad2cf;color:#c5221f}
+.dl-ft.cur{border-color:#9334e6;box-shadow:0 0 0 2px #9334e640}.dl-ft.cur.off{border-color:#dadce0;box-shadow:none}.dl-ft.dl-nb.cur.off{border-color:#d93025}
+.dl-rt{position:relative;grid-column:3/6;grid-row:2;display:flex;align-items:center;justify-content:center;height:27px;border:1.5px dashed #9aa0a6;border-top:0;border-radius:0 0 9px 9px;color:#5f6368;font-size:9.5px;font-weight:600}
+.dl-rt::before{content:"▲";position:absolute;left:-6px;top:-5px;color:#9aa0a6;font-size:9px}
+
+/* the map */
+.dl-mg{display:grid;grid-template-columns:48px repeat(5,minmax(0,1fr));gap:9px 4px;align-items:stretch}
+.dl-ml{display:flex;align-items:center;color:#5f6368;font-size:8.5px;font-weight:700;line-height:1.15}
+.dl-mh{display:flex;align-items:center;justify-content:center;gap:4px;padding:10px 3px;border-radius:6px;background:#f3e8fd;color:#6a1fb0;font-size:10px;font-weight:700}.dl-mh .at-i{width:11px;height:11px;flex:none}
+.dl-mc{display:flex;align-items:center;justify-content:center;min-height:46px;padding:5px 4px;border:1px solid #dadce0;border-radius:6px;background:#fff;color:#202124;font-size:10px;line-height:1.2;text-align:center}
+.dl-mq{font-style:italic;color:#3c4043}
+.dl-mf{background:#f8f9fa;font-weight:600}
+.dl-mv{display:flex;align-items:center;justify-content:center;gap:3px}
+.dl-mv i{display:block;width:13px;height:7px;border-radius:2px;background:#e3e5e8}.dl-mv i.dl-fi{background:#34a853}
+.dl-mv.dl-lw i{box-shadow:inset 0 0 0 1px #f28b82;background:#fff}
+.dl-mh.cur,.dl-mc.cur{background:#e8f0fe;border-color:#1a73e8;color:#174ea6}.dl-mh.cur.off,.dl-mc.cur.off{background:#fff;border-color:#dadce0;color:#202124}.dl-mh.cur.off{background:#f3e8fd;border-color:transparent;color:#6a1fb0}.dl-mc.dl-mf.cur.off{background:#f8f9fa}
+.dl-mv.cur{background:#e8f0fe;border-radius:4px}.dl-mv.cur.off{background:transparent}
+
+/* where each cell comes from: sticky notes by colour */
+.dl-nk{display:block;color:#5f6368;font-size:8.5px;font-weight:700;letter-spacing:.02em}
+
+/* what to decide for each touchpoint */
+.dl-dg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;align-items:start}
+.dl-dcol{display:flex;flex-direction:column;gap:5px;min-width:0}
+.dl-dh{display:flex;align-items:center;gap:5px;padding:4px 7px;border-radius:6px 6px 0 0;border-top:3px solid #9aa0a6;background:#f1f3f4;color:#202124;font-size:10px;font-weight:700;white-space:nowrap}
+.dl-dh em{margin-left:auto;color:#5f6368;font-size:9.5px;font-style:normal}
+.dl-dh.dl-db{border-top-color:#d93025;background:#fce8e6}.dl-dh.dl-di{border-top-color:#4285f4;background:#e8f0fe}.dl-dh.dl-dk{border-top-color:#34a853;background:#e6f4ea}
+.dl-dc{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:6px 7px;border:1px solid #dadce0;border-radius:7px;background:#fff;color:#202124}
+.dl-dc>b{font-size:10px;font-weight:700;line-height:1.25}.dl-dc>small{color:#5f6368;font-size:9px}
+.dl-dc .sy-ch{padding:0 6px;font-size:8.5px}.dl-dc .dl-kp{font-size:9.5px}
+.dl-dc.cur{border-color:#1a73e8;box-shadow:0 0 0 2px #1a73e840}.dl-dc.cur.off{border-color:#dadce0;box-shadow:none}
+
+/* the report of paths in an analytics window */
+.dl-gc{flex:1}
+.dl-px{display:grid;grid-template-columns:150px 28px minmax(0,1fr);align-items:center;padding:12px 0 8px}
+.dl-pn{display:flex;flex-direction:column;align-items:center;gap:5px;padding:26px 8px;border:1.5px solid #4285f4;border-radius:10px;background:#e8f0fe;text-align:center}
+.dl-pn small{color:#5f6368;font-size:9.5px}.dl-pn>b{color:#174ea6;font-size:12px;font-weight:700}.dl-pn strong{color:#202124;font-size:24px;font-weight:700;line-height:1.1}
+.dl-sp{position:relative;align-self:stretch}
+.dl-sp::before{content:"";position:absolute;left:0;right:50%;top:50%;height:2px;background:#bdc1c6}
+.dl-sp::after{content:"";position:absolute;left:50%;top:24px;bottom:24px;width:2px;margin-left:-1px;background:#bdc1c6}
+.dl-pl{display:flex;flex-direction:column;gap:14px}
+.dl-pr{position:relative;display:grid;grid-template-columns:116px minmax(0,1fr) 68px;align-items:center;gap:8px;height:46px;padding:0 9px;border:1px solid #dadce0;border-radius:8px;background:#fff;color:#202124;font-size:11px}
+.dl-pr::before{content:"";position:absolute;left:-14px;top:50%;width:14px;height:2px;background:#bdc1c6}
+.dl-pw{font-weight:600}
+.dl-pt{height:13px;border-radius:6px;background:#eef0f2;overflow:hidden}
+.dl-bf{display:block;height:100%;border-radius:6px;background:#aecbfa;transform:scaleX(0);transform-origin:left;transition:transform .7s cubic-bezier(.2,.8,.2,1)}.dl-bf.dl-gr{transform:scaleX(1)}
+.dl-pr>b{text-align:right;font-weight:700}
+.dl-pr.dl-xr .dl-bf{background:#d93025}.dl-pr.dl-xr>b{color:#c5221f}.dl-pr.dl-xg .dl-bf{background:#34a853}.dl-pr.dl-xg>b{color:#188038}.dl-pr.dl-xm .dl-bf{background:#bdc1c6}
+.dl-pr.cur{border-color:#1a73e8;box-shadow:0 0 0 2px #1a73e840}.dl-pr.cur.off{border-color:#dadce0;box-shadow:none}
+
+/* six short interviews */
+.dl-tg{padding-top:8px}
+.dl-tk{display:flex;align-items:center;gap:10px;padding:12px 12px;border:1px solid #dadce0;border-radius:7px;background:#fff;color:#202124;font-size:12px}
+.dl-tw{flex:1;min-width:0}
+.dl-dts{display:inline-flex;gap:4px}
+.dl-dt{display:block;width:13px;height:13px;border-radius:50%;background:#dadce0;transition:background .3s}.dl-dt.dl-fi{background:#1a73e8}
+.dl-tk>b{width:62px;text-align:right;font-weight:700}
+.dl-tk.cur{border-color:#1a73e8;box-shadow:0 0 0 2px #1a73e840}.dl-tk.cur.off{border-color:#dadce0;box-shadow:none}
+
+/* three groups of customers */
+.dl-sgs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.dl-sg{display:flex;flex-direction:column;gap:2px;padding:12px 10px 11px;border:1px solid #dadce0;border-top:3px solid #4285f4;border-radius:8px;background:#fff;color:#202124}
+.dl-sg.dl-g1{border-top-color:#34a853}.dl-sg.dl-g2{border-top-color:#f29900}
+.dl-sh{display:flex;align-items:center;justify-content:space-between;gap:4px}.dl-sh b{font-size:10.5px;font-weight:700}.dl-sh .sy-ch{padding:0 6px;font-size:8.5px}
+.dl-sn{display:flex;align-items:center;gap:5px;margin-bottom:2px;color:#5f6368;font-size:9px}
+.dl-gd{display:block;width:8px;height:8px;border-radius:50%;background:#4285f4}.dl-g1 .dl-gd{background:#34a853}.dl-g2 .dl-gd{background:#f29900}
+.dl-sg small{color:#80868b;font-size:8.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.dl-sg p{margin:0 0 6px;font-size:10.5px;line-height:1.25}
+.dl-sg.cur{box-shadow:0 0 0 2px #1a73e840;border-color:#1a73e8}.dl-sg.cur.off{box-shadow:none;border-color:#dadce0}.dl-sg.dl-g0.cur.off{border-top-color:#4285f4}.dl-sg.dl-g1.cur.off{border-top-color:#34a853}.dl-sg.dl-g2.cur.off{border-top-color:#f29900}
+.dl-sg.cur{border-top-color:#1a73e8}
+.dl-pp{display:flex;align-items:center;gap:4px;padding:4px 0;color:#5f6368;font-size:9.5px}
+.dl-pp i{display:block;width:13px;height:13px;border-radius:50%;background:#4285f4}.dl-pp i.dl-c1{background:#34a853}.dl-pp i.dl-c2{background:#f29900}
+.dl-pp span{margin-left:6px}
+
+/* the action sheet in a document */
+.dl-tbl .sy-tr{min-height:50px;font-size:11.5px}.dl-tbl .sy-tr.hd{min-height:32px;font-size:10px}.dl-tbl .sy-tr span:first-child{color:#202124}
+.dl-tbl .sy-ch{padding:0 8px;font-size:9.5px}

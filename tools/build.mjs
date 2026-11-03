@@ -1,0 +1,51 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import crypto from 'node:crypto';
+import {parse,stringify} from 'yaml';
+import {projectRoot as root,loadContent} from './content.mjs';
+import {checkSite} from './check.mjs';
+const local=process.argv.includes('--local');
+const includeDrafts=process.argv.includes('--drafts')||process.env.CMS_INCLUDE_DRAFTS==='1';
+const stage=path.join(root,'.build-staging'),out=path.join(root,'build'),previous=path.join(root,'.build-previous');
+const safeRemove=p=>{const absolute=path.resolve(p);if(![stage,out,previous,path.join(stage,'blog')].includes(absolute))throw new Error('Unsafe build cleanup');fs.rmSync(absolute,{recursive:true,force:true});};
+const walk=(dir,base=dir)=>fs.readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(path.join(dir,e.name),base):[path.relative(base,path.join(dir,e.name)).replaceAll('\\','/')]);
+const digest=b=>crypto.createHash('sha256').update(b).digest('hex');
+const source=path.join(root,'site');
+const sourceFiles=walk(source);
+for(const file of sourceFiles)if(fs.lstatSync(path.join(source,file)).isSymbolicLink())throw new Error('Symlink in source');
+const before=new Map(sourceFiles.map(file=>[file,digest(fs.readFileSync(path.join(source,file)))]));
+loadContent(root,{includeDrafts}); // validate before touching output
+safeRemove(stage);fs.cpSync(source,stage,{recursive:true});safeRemove(path.join(stage,'blog'));
+process.env.ONMATE_OUTPUT_DIR=stage;
+process.env.CMS_INCLUDE_DRAFTS=includeDrafts?'1':'0';
+const {articles}=await import('../scripts/pages/data-articles.mjs');
+const {blogIndexPage,articlePage}=await import('../scripts/pages/blog.mjs');
+const {styleInnerPage}=await import('../scripts/onmate-inner-skin.mjs');
+const routes=[['/blog/',blogIndexPage()],...articles.map((a,i)=>[`/blog/${a.slug}/`,articlePage(a,i)])];
+for(const [route,html] of routes){
+ const dest=path.join(stage,route,'index.html');fs.mkdirSync(path.dirname(dest),{recursive:true});
+ const prepared=html.replace('</head>','<link rel="stylesheet" href="/cms-content.css?v=1"></head>').replace(/(<link rel="canonical" href=")\//,'$1https://onmate.vn/');
+ fs.writeFileSync(dest,styleInnerPage(prepared,route));
+}
+fs.cpSync(path.join(root,'admin'),path.join(stage,'admin'),{recursive:true});
+const cmsDist=path.join(root,'node_modules/decap-cms/dist');
+for(const file of fs.readdirSync(cmsDist).filter(f=>f.endsWith('.js')||f.endsWith('.css')||f.endsWith('.LICENSE.txt')))fs.copyFileSync(path.join(cmsDist,file),path.join(stage,'admin',file));
+const config=parse(fs.readFileSync(path.join(root,'admin/config.yml'),'utf8'));
+if(local){config.local_backend={url:'http://127.0.0.1:8081/api/v1'};config.publish_mode='simple';config.site_url='http://127.0.0.1:4187';config.display_url=config.site_url;}
+fs.writeFileSync(path.join(stage,'admin/config.yml'),stringify(config));
+fs.writeFileSync(path.join(stage,'_routes.json'),JSON.stringify({version:1,include:['/auth','/auth/*'],exclude:[]},null,2));
+fs.appendFileSync(path.join(stage,'_headers'),'\n/admin/*\n  X-Robots-Tag: noindex, nofollow\n  Cache-Control: no-store\n  Referrer-Policy: no-referrer\n');
+const pages=walk(stage).filter(f=>f.endsWith('.html')&&f!=='404.html'&&!f.startsWith('admin/'));
+const urls=pages.map(f=>'https://onmate.vn/'+(f==='index.html'?'':f.replace(/index\.html$/,'')));
+fs.writeFileSync(path.join(stage,'sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+urls.map(url=>`<url><loc>${url}</loc></url>`).join('')+'</urlset>\n');
+fs.writeFileSync(path.join(stage,'robots.txt'),'User-agent: *\nAllow: /\nDisallow: /admin/\nDisallow: /auth\nSitemap: https://onmate.vn/sitemap.xml\n');
+const verification=checkSite(stage);
+const changedSource=sourceFiles.filter(f=>digest(fs.readFileSync(path.join(source,f)))!==before.get(f));
+if(changedSource.length)throw new Error('Build changed source: '+changedSource.join(','));
+const changedOutsideBlog=sourceFiles.filter(f=>f.endsWith('.html')&&!f.startsWith('blog/')&&fs.existsSync(path.join(stage,f))&&digest(fs.readFileSync(path.join(stage,f)))!==before.get(f));
+if(changedOutsideBlog.length)throw new Error('Unexpected changes outside Blog: '+changedOutsideBlog.join(','));
+safeRemove(previous);if(fs.existsSync(out))fs.renameSync(out,previous);
+try{fs.renameSync(stage,out);}catch(error){if(fs.existsSync(previous)&&!fs.existsSync(out))fs.renameSync(previous,out);throw error;}
+fs.mkdirSync(path.join(root,'reports'),{recursive:true});
+const report={builtAt:new Date().toISOString(),local,includeDrafts,articles:articles.length,contentPages:pages.length,changedOutsideBlog,changedSource,...verification};
+fs.writeFileSync(path.join(root,'reports/build.json'),JSON.stringify(report,null,2));console.log(JSON.stringify(report,null,2));

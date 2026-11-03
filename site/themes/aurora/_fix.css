@@ -1,0 +1,9 @@
+/* Hand-written corrections for the "aurora" theme. Copied to dist/themes/aurora/_fix.css by build-themes.mjs. */
+
+/* the "Zalo" word sits in a child of the brand-blue floating button; keep it white (the generator tinted it, about 3.3:1) */
+html[data-theme=aurora] .sc-zalo-w{color:#fff}
+
+/* /hanh-trinh/: the still shown until the 3D scene is ready is taken from the scene in this theme's tint (journey.css has the nebula one) */
+html[data-theme=aurora] .jr-cabin.is-live:not([data-still=off])::after{background-image:url(/assets/journey/poster-wide-aurora.webp)}
+@media(min-width:600px) and (max-width:999.98px) and (min-height:520px){html[data-theme=aurora] .jr-cabin.is-live:not([data-still=off])::after{background-image:url(/assets/journey/poster-tablet-aurora.webp)}}
+@media(max-width:599.98px){html[data-theme=aurora] .jr-cabin.is-live:not([data-still=off])::after{background-image:url(/assets/journey/poster-phone-aurora.webp)}}

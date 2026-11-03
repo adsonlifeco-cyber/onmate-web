@@ -1,0 +1,172 @@
+/* film kit "wcv": see dist/film-kits/wcv.js. The screens of the video Website Doanh nghiệp: the old home page, the tree of the pages, the new home page, the menu, a service page (also on a phone),
+   a project, the page that shows the firm is real, the contact page, and the editor of the staff. Sample data only; the windows come from wsite, dwin and gdocs. Prefix wc-. Theme-free. */
+
+/* shared parts of a page of the site */
+.wc-pg{display:flex;flex-direction:column;gap:10px;padding:14px 26px 16px}
+.wc-cr{display:flex;align-items:center;gap:5px;color:#7a6a58;font-size:10px}
+.wc-cr .on{color:#2a2118;font-weight:600}
+.wc-cr .at-i,.wc-cr .pf-i{width:9px;height:9px}
+.wc-sh h3{margin:0;color:#2a2118;font-size:20px;font-weight:700;line-height:1.2;letter-spacing:0}
+.wc-sh p{margin:4px 0 0;color:#5b4a38;font-size:11.5px}
+.wc-g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.wc-bx{display:flex;flex-direction:column;gap:6px;padding:10px 12px;border:1px solid #e4ddd2;border-radius:10px;background:#fff}
+.wc-li{display:flex;flex-direction:column;gap:4px;margin:0;padding:0;list-style:none;font-size:10.5px}
+.wc-li li{display:flex;align-items:flex-start;gap:6px}
+.wc-li .at-i,.wc-li .pf-i{margin-top:1px;color:#4a9a5c}
+.wc-pg .mk-art{height:62px;border-radius:9px}
+
+/* 1. the old home page */
+.wc-old .wf-nv{gap:10px;font-size:10px}
+.wc-slide{display:grid;grid-template-columns:minmax(0,1fr) 150px;align-items:center;gap:16px;height:128px;padding:0 26px;background:linear-gradient(90deg,#e7d5b9,#f4e6cf)}
+.wc-slide>div{display:flex;flex-direction:column;gap:3px}
+.wc-slide small{color:#9a8a76;font-size:9.5px}
+.wc-slide b{color:#5b4a38;font-size:19px;line-height:1.2}
+.wc-slide span{color:#7a6a58;font-size:11px}
+.wc-slide .mk-art{height:96px;border-radius:12px}
+.wc-old .wf-tiles{padding-top:12px}
+.wc-news{display:flex;flex-direction:column;gap:4px;padding:6px 26px 10px}
+.wc-news>b{font-size:12px}
+.wc-news div{display:flex;gap:10px;color:#5b4a38;font-size:10.5px}
+.wc-news em{flex:none;width:62px;color:#9a8a76;font-style:normal}
+.wc-nofoot{margin:4px 26px 0;padding:8px 0;border-top:1px solid #e4ddd2;color:#9a8a76;font-size:9px}
+
+/* 3. the tree of the pages */
+.wc-tree{display:flex;flex-direction:column;gap:16px;padding:8px 2px}
+.wc-root,.wc-cb,.wc-tf{border:1px solid #dadce0;border-radius:8px;background:#fff}
+.wc-root{position:relative;align-self:center;display:flex;flex-direction:column;align-items:center;min-width:130px;padding:6px 14px;border-color:#b9783a;background:#f6ead9}
+.wc-root::after{content:"";position:absolute;left:50%;top:100%;width:1px;height:12px;background:#9aa0a6}
+.wc-root b{font-size:12px;color:#7a4b1f}
+.wc-root em,.wc-cb em{color:#5f6368;font-size:9.5px;font-style:normal}
+.wc-cols{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px;padding-top:12px}
+.wc-cols::before{content:"";position:absolute;top:0;left:12.5%;right:12.5%;height:1px;background:#9aa0a6}
+.wc-col{position:relative;display:flex;flex-direction:column;gap:6px}
+.wc-col::before{content:"";position:absolute;left:50%;top:-12px;width:1px;height:12px;background:#9aa0a6}
+.wc-cb{display:flex;flex-direction:column;align-items:center;padding:6px 8px}
+.wc-cb b{font-size:11.5px}
+.wc-col ul{display:flex;flex-direction:column;gap:3px;margin:0;padding:0;list-style:none}
+.wc-col li{padding:4px 8px;border-left:2px solid #c9b9a4;background:#fff;border-radius:0 5px 5px 0;color:#3c4043;font-size:10px}
+.wc-tf{display:flex;align-items:center;flex-wrap:wrap;gap:10px;padding:7px 12px;background:#f1f3f4;font-size:10.5px}
+.wc-tf span{color:#5f6368;font-size:9.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.wc-tf b{font-weight:500}
+
+/* 4. the new home page */
+.wc-strip{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px;margin:2px 26px 0;padding:10px 0 0;border-top:1px solid #e4ddd2}
+.wc-strip b{color:#7a6a58;font-size:9.5px;font-weight:600}
+.wc-strip span{color:#9a8a76;font-size:12px;font-weight:700;letter-spacing:.02em}
+
+/* 5. the menu with its drop-down, and the menu on a phone */
+.wc-gh{display:flex;flex-direction:column;gap:9px;padding:22px 26px}
+.wc-gh i{display:block;height:11px;border-radius:5px;background:#eadfce}
+.wc-gh .w8{width:76%;height:18px}.wc-gh .w5{width:48%}.wc-gh .w6{width:62%}
+.wc-gh div{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:6px}
+.wc-gh div i{height:90px;border-radius:10px;background:#f1e9dc}
+.wc-drop{position:absolute;left:176px;top:0;z-index:3;display:flex;flex-direction:column;gap:2px;width:276px;padding:6px;border:1px solid #e4ddd2;border-radius:0 0 10px 10px;background:#fff;box-shadow:0 10px 24px rgba(42,33,24,.18)}
+.wc-dr{display:flex;align-items:flex-start;gap:9px;padding:8px;border-radius:7px}
+.wc-dr>i{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:7px;background:#f6ead9;color:#b9783a}
+.wc-dr>span{display:flex;flex-direction:column;color:#7a6a58;font-size:10px}
+.wc-dr b{color:#2a2118;font-size:11.5px}
+.wc-dr.cur{background:#f6ead9}
+.wc-dr.cur.off{background:transparent}
+.wc-pm{position:absolute;right:22px;top:46px;z-index:2;display:flex;flex-direction:column;gap:2px;width:168px;padding:10px;border:1px solid #e4ddd2;border-radius:10px;background:#fff;box-shadow:0 8px 20px rgba(42,33,24,.12)}
+.wc-pm .wf-k{margin-bottom:3px}
+.wc-pi{display:flex;align-items:center;justify-content:space-between;padding:7px 2px;border-bottom:1px solid #f1e9dc;font-size:11px}
+.wc-pm .wf-bt{margin-top:7px}
+
+/* 6. a service page */
+.wc-sp{display:flex;flex-direction:column;gap:6px}
+.wc-st{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.wc-st>div{display:flex;flex-direction:column;gap:2px;padding:8px 10px;border-radius:9px;background:#f6ead9;color:#5b4a38;font-size:10px}
+.wc-st i{display:grid;place-items:center;width:17px;height:17px;margin-bottom:2px;border-radius:50%;background:#b9783a;color:#fff;font-size:9.5px;font-style:normal;font-weight:700}
+.wc-st b{color:#2a2118;font-size:11px}
+.wc-qb{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;border-radius:10px;background:#2a2118;color:#d8c6ac;font-size:10.5px}
+.wc-qb span{display:flex;flex-direction:column}
+.wc-qb b{color:#fff;font-size:12.5px}
+
+/* 7. the service page on a phone */
+.wc-pv{display:flex;flex-direction:column;gap:7px;padding:10px 12px}
+.wc-pv h3{margin:0;color:#2a2118;font-size:15px;line-height:1.25;letter-spacing:0}
+.wc-pv p{margin:0;color:#5b4a38;font-size:10.5px}
+.wc-pc{display:flex;flex-wrap:wrap;gap:5px}
+.wc-pc span{padding:3px 9px;border-radius:10px;background:#f6ead9;color:#7a4b1f;font-size:9.5px}
+.wc-pv .wf-steps{padding:0}
+.wc-pmn{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;gap:2px;padding:10px 14px;background:#fff}
+.wc-cl{display:grid;place-items:center;width:22px;height:22px}
+.wc-pmh{display:flex;align-items:center;justify-content:space-between;padding-bottom:4px;font-size:12.5px}
+.wc-pmi{display:flex;align-items:center;justify-content:space-between;padding:11px 2px;border-bottom:1px solid #f1e9dc;font-size:12px}
+.wc-pmn .wf-bt{margin-top:10px}
+.wc-pmn.t.on.gone,.wc-x.t.on.gone{opacity:0}
+
+/* 8. a project */
+.wc-meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0}
+.wc-meta div{padding:7px 9px;border:1px solid #e4ddd2;border-radius:8px;background:#fff}
+.wc-meta dt{color:#9a8a76;font-size:9px}
+.wc-meta dd{margin:1px 0 0;color:#2a2118;font-size:10.5px;font-weight:600}
+.wc-gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.wc-q{padding:10px 14px;border-left:3px solid #b9783a;border-radius:0 10px 10px 0;background:#f6ead9}
+.wc-q p{margin:0 0 5px;color:#2a2118;font-size:11.5px;font-style:italic}
+.wc-q small{display:flex;align-items:center;gap:5px;color:#7a6a58;font-size:9.5px}
+.wc-q .at-i,.wc-q .pf-i{color:#4a9a5c}
+
+/* 9. the page that shows the firm is real */
+.wc-ab{display:grid;grid-template-columns:minmax(0,1fr) 190px;align-items:center;gap:16px}
+.wc-ab h3{margin:0 0 4px;color:#2a2118;font-size:18px;line-height:1.2;letter-spacing:0}
+.wc-ab p{margin:0;color:#5b4a38;font-size:11px}
+.wc-abj{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.wc-abj .mk-art{height:74px}
+.wc-fa,.wc-tm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0;padding:0;list-style:none}
+.wc-fa li{display:flex;align-items:baseline;gap:7px;padding:8px 12px;border:1px solid #e4ddd2;border-radius:9px;background:#fff}
+.wc-fa b{color:#7a4b1f;font-size:19px}
+.wc-fa span{color:#7a6a58;font-size:10px}
+.wc-tm li{display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid #e4ddd2;border-radius:9px;background:#fff}
+.wc-tm i{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#f6ead9;color:#7a4b1f;font-size:11px;font-style:normal;font-weight:700}
+.wc-tm span{display:flex;flex-direction:column;color:#7a6a58;font-size:10px}
+.wc-tm b{color:#2a2118;font-size:11px}
+.wc-lg{display:flex;align-items:center;gap:9px;padding:9px 12px;border:1px dashed #c9b9a4;border-radius:9px;background:#fff;color:#7a6a58;font-size:10px}
+.wc-lg>.at-i,.wc-lg>.pf-i{width:16px;height:16px;color:#4a9a5c}
+.wc-lg span{display:flex;flex-direction:column}
+.wc-lg b{color:#2a2118;font-size:11px}
+
+/* 10. the contact page */
+.wc-cg{display:grid;grid-template-columns:minmax(0,1fr) 248px;align-items:start;gap:14px}
+.wc-ci{display:flex;flex-direction:column;gap:8px;padding:12px 14px;border:1px solid #e4ddd2;border-radius:12px;background:#fff}
+.wc-ci>b{font-size:12.5px}
+.wc-ci ul{display:flex;flex-direction:column;gap:7px;margin:0;padding:0;list-style:none}
+.wc-ci li{display:flex;align-items:center;gap:8px;padding:2px;border-radius:6px}
+.wc-ci li>i{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:7px;background:#f6ead9;color:#b9783a}
+.wc-ci li>span{display:flex;flex-direction:column;min-width:0;color:#7a6a58;font-size:10px}
+.wc-ci li b{color:#2a2118;font-size:11px}
+.wc-map{position:relative;height:84px;overflow:hidden;border-radius:9px;background:linear-gradient(90deg,transparent 0 28%,#fff 28% 31%,transparent 31% 68%,#fff 68% 71%,transparent 71%),linear-gradient(0deg,transparent 0 38%,#fff 38% 43%,transparent 43% 78%,#fff 78% 81%,transparent 81%),#e3ebdc}
+.wc-map i{position:absolute;left:49%;top:26%;width:16px;height:16px;border-radius:50% 50% 50% 0;background:#d93025;transform:rotate(-45deg)}
+.wc-map i::after{content:"";position:absolute;left:5px;top:5px;width:6px;height:6px;border-radius:50%;background:#fff}
+
+/* 11. Analytics */
+.dw-cd.wc-flat{flex:none}
+.wc-flat .dw-tb{border:0;border-radius:0}
+
+/* 12. the editor of the staff */
+.wc-ed{position:relative;flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 172px;gap:10px}
+.wc-cv{display:flex;flex-direction:column;gap:8px;padding:12px;border:1px solid #dadce0;border-radius:8px;background:#fff}
+.wc-eb{display:flex;flex-direction:column;gap:2px;padding:8px 10px;border:1px dashed #dadce0;border-radius:6px;color:#3c4043;font-size:11px}
+.wc-eb em{color:#9aa0a6;font-size:8.5px;font-style:normal;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.wc-eb:first-child span{color:#202124;font-size:15px;font-weight:700;line-height:1.25}
+.wc-eb.cur{border-style:solid;border-color:#1a73e8}
+.wc-es{display:flex;flex-direction:column;gap:8px;padding:10px;border:1px solid #dadce0;border-radius:8px;background:#fff;font-size:10.5px}
+.wc-es>b{font-size:12px}
+.wc-es dl{display:flex;flex-direction:column;gap:5px;margin:0}
+.wc-es dt{color:#5f6368;font-size:9.5px}
+.wc-es dd{margin:0;overflow:hidden;font-size:10px;text-overflow:ellipsis;white-space:nowrap}
+.wc-lock{display:flex;align-items:flex-start;gap:6px;padding:6px 8px;border-radius:6px;background:#fef7e0;color:#7a4f00;font-size:9.5px}
+.wc-lock .at-i,.wc-lock .pf-i{margin-top:1px}
+.wc-rev{display:flex;align-items:center;gap:6px;color:#1967d2;font-size:10px}
+.wc-rp{position:absolute;right:182px;top:128px;z-index:3;display:flex;flex-direction:column;gap:2px;width:262px;padding:8px 10px;border-radius:8px;background:#fff;box-shadow:0 1px 3px rgba(60,64,67,.3),0 6px 14px 4px rgba(60,64,67,.15)}
+.wc-rp>b{padding-bottom:4px;font-size:11.5px}
+.wc-rr{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 4px;border-top:1px solid #eceff1;font-size:10px}
+.wc-rr span{display:flex;flex-direction:column;color:#5f6368}
+.wc-rr b{color:#202124;font-weight:500}
+.wc-rr em{color:#1967d2;font-size:10px;font-style:normal;font-weight:500}
+.wc-rr:first-of-type em{color:#5f6368}
+
+/* the plain highlight inside an app window (pf-/wf-app have no .cur rule of their own for these parts) */
+.wf-app [class*="wc-"].cur{outline:2px solid #b9783a;outline-offset:1px;border-radius:6px}
+.wf-app [class*="wc-"].cur.off{outline-color:transparent}
+.wf-app .wc-eb.cur{outline:0}

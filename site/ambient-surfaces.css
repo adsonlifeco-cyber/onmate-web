@@ -1,0 +1,52 @@
+/* Shared lighting for page backgrounds. Illustrations, videos and controls keep
+   their authored colours; light mode already has a bright reading surface. */
+html:root:root:root:root:root:root:root:root:not([data-theme=ice]){
+  --om-lit-base:#0d293f;--om-lit-raised:#12334b;
+  --om-lit-cyan:#237d9b38;--om-lit-blue:#345e9a32;
+  --om-lit-edge-a:#42b7d83b;--om-lit-edge-b:#598be936;
+  --om-lit-grid:#88dceb0a;--om-lit-node:#a3f4ff55;
+  --om-lit-plane:radial-gradient(ellipse 46% 36% at 0% 45%,var(--om-lit-cyan),transparent 82%),radial-gradient(ellipse 46% 36% at 100% 55%,var(--om-lit-blue),transparent 82%);
+  --bp-bg:var(--om-lit-base);--bp-surface:var(--om-lit-raised);
+}
+html:root:root:root:root:root:root:root:root[data-theme=aurora]{
+  --om-lit-base:#202640;--om-lit-raised:#2a3450;
+  --om-lit-cyan:#4f9a9f30;--om-lit-blue:#8770cf30;
+  --om-lit-edge-a:#61c3b82e;--om-lit-edge-b:#9687f238;
+}
+html:root:root:root:root:root:root:root:root[data-theme=ocean]{
+  --om-lit-base:#0c3048;--om-lit-raised:#133e56;
+  --om-lit-cyan:#2da6b432;--om-lit-blue:#3b89ba32;
+  --om-lit-edge-a:#4dcdd83b;--om-lit-edge-b:#5fa6f238;
+}
+html:root:root:root:root:root:root:root:root:not([data-theme=ice]) body:is(.pu-page,.om-inner){
+  background-color:var(--om-lit-base);
+  /* The reading canvas continues through the open gutters. */
+  & main{background-color:var(--om-lit-base)}
+  & :is(.lp-section,.abx-section,.sx-section,.jr-top,.jr-paths,.jr-library,.jr-article-hero,.jr-reading,.ct-page,.po,.bm-lead,.detail-contact,.film-room){background:var(--om-lit-plane),var(--om-lit-base)!important}
+  & :is(.pu-mission,.pu-process,.pu-evidence,.pu-support-grid,#chon-huong){background:var(--om-lit-plane),var(--om-lit-base)!important}
+  /* No fixed canvas, animation or event listener. The faint pattern is confined
+     to the outer margins and cannot intercept clicks or keyboard focus. */
+  &::after{
+    content:"";position:fixed;inset:0;z-index:4;pointer-events:none;
+    --om-lit-margin:clamp(48px,calc((100vw - 1180px)/2),330px);
+    background:
+      radial-gradient(ellipse 28% 62% at -5% 32%,var(--om-lit-edge-a),transparent 80%),
+      radial-gradient(ellipse 28% 62% at 105% 68%,var(--om-lit-edge-b),transparent 80%),
+      radial-gradient(circle at 3% 34%,var(--om-lit-node) 1px,transparent 2px),
+      radial-gradient(circle at 97% 65%,var(--om-lit-node) 1px,transparent 2px),
+      linear-gradient(90deg,var(--om-lit-grid) 1px,transparent 1px),
+      linear-gradient(0deg,var(--om-lit-grid) 1px,transparent 1px);
+    background-size:auto,auto,auto,auto,72px 72px,72px 72px;
+    mask-image:linear-gradient(90deg,#000,transparent var(--om-lit-margin),transparent calc(100% - var(--om-lit-margin)),#000);
+  }
+  &.journal-page{--jr-bg:var(--om-lit-base)}
+  &.contact-page{--ct-bg:var(--om-lit-base)}
+  & :is(.sx-section){--sx-bg:var(--om-lit-base)}
+}
+/* Small screens have little empty gutter; keep only the soft background light. */
+@media(max-width:760px){
+  html:root:root:root:root:root:root:root:root:not([data-theme=ice]) body:is(.pu-page,.om-inner)::after{display:none}
+}
+@media(forced-colors:active){
+  html:root:root:root:root:root:root:root:root body:is(.pu-page,.om-inner)::after{display:none}
+}

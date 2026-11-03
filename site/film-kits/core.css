@@ -1,0 +1,50 @@
+/* Re-creations of the screens a customer already knows (Google, YouTube, Google Play, Google Ads, Zalo, Facebook), drawn in CSS for the film
+   player. They are illustrations with sample data: the names and marks belong to their owners. Theme-free like film-stage.css. */
+.pf,.pf *{box-sizing:border-box}
+.pf{font-family:Roboto,Arial,"Segoe UI","Be Vietnam Pro",sans-serif;color:#202124;line-height:1.4}
+.pf .sp{flex:1}
+.pf-i{flex:none;width:20px;height:20px;fill:currentColor}
+.pf-bd{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:10px;font-size:17px;font-style:normal;font-weight:800;line-height:1}
+
+
+/* ---------- browser window ---------- */
+.pf-win{position:absolute;left:20px;right:20px;top:26px;bottom:26px;display:flex;flex-direction:column;overflow:hidden;border-radius:12px;background:#fff;box-shadow:0 30px 70px #000a,0 0 0 1px #ffffff26}
+.pf-tabs{flex:none;display:flex;align-items:flex-end;gap:12px;height:34px;padding:0 10px;background:#dee1e6}
+.pf-dots{display:flex;align-self:center;gap:6px;margin-right:2px}
+.pf-dots i{width:10px;height:10px;border-radius:50%;background:#bdc1c6}
+.pf-dots i:nth-child(1){background:#ff6b63}.pf-dots i:nth-child(2){background:#ffbd44}.pf-dots i:nth-child(3){background:#34c759}
+.pf-tab{display:flex;align-items:center;gap:7px;min-width:0;max-width:250px;height:28px;padding:0 14px;border-radius:9px 9px 0 0;background:#fff;color:#202124;font-size:12px;white-space:nowrap}
+.pf-tab span{overflow:hidden;text-overflow:ellipsis}
+.pf-fav{flex:none;width:13px;height:13px;border-radius:50%;background:conic-gradient(#ea4335 0 25%,#fbbc05 0 50%,#34a853 0 75%,#4285f4 0)}
+.pf-sample{flex:none;align-self:center;margin-left:auto;padding:2px 10px;border-radius:999px;background:#fff3cd;color:#7a5b00;font-size:10.5px;font-weight:700;white-space:nowrap}
+.pf-sample.abs{position:absolute;z-index:4;bottom:2px;margin:0;transform:translateX(-50%)}
+.pf-tool{flex:none;display:flex;align-items:center;gap:8px;height:36px;padding:0 10px;border-bottom:1px solid #dadce0;background:#fff;color:#5f6368}
+.pf-tool .pf-i{width:18px;height:18px}
+.pf-addr{flex:1;display:flex;align-items:center;gap:6px;min-width:0;height:26px;padding:0 12px;border-radius:13px;background:#f1f3f4;color:#202124;font-size:12.5px;white-space:nowrap;overflow:hidden}
+.pf-addr .pf-i{width:13px;height:13px;color:#5f6368}
+.pf-addr span{overflow:hidden;text-overflow:ellipsis}
+.pf-page{position:relative;flex:1;min-height:0;overflow:hidden;background:#fff}
+
+/* ---------- phone ---------- */
+.pf-phone{position:absolute;top:22px;width:300px;height:581px;overflow:hidden;border:9px solid #0c1220;border-radius:42px;background:#fff;box-shadow:0 30px 70px #000a,0 0 0 1px #ffffff30}
+.pf-phone.center{left:200px}
+.pf-phone.left{left:34px;width:290px}
+.pf-cam{position:absolute;z-index:5;left:50%;top:9px;width:11px;height:11px;margin-left:-5px;border-radius:50%;background:#0c1220}
+.pf-ps{position:absolute;inset:0;display:flex;flex-direction:column;background:#fff}
+.pf-st{flex:none;display:flex;align-items:center;justify-content:space-between;height:32px;padding:6px 22px 0;color:#202124;font-size:12px;font-weight:600}
+.pf-sig{display:flex;align-items:flex-end;gap:2px}
+.pf-sig i{width:3px;border-radius:1px;background:currentColor}
+.pf-sig i:nth-child(1){height:5px}.pf-sig i:nth-child(2){height:8px}.pf-sig i:nth-child(3){height:11px}
+.pf-sig em{width:19px;height:10px;margin-left:5px;border:1.5px solid currentColor;border-radius:3px;background:linear-gradient(90deg,currentColor 70%,transparent 70%)}
+
+
+/* overview hub: the node keeps its brand badge next to the name */
+.hb-n{display:flex;align-items:center;justify-content:center;gap:9px;width:158px;margin-left:-79px;padding:0 12px;font-size:14px;text-align:center}
+.hb-n .pf-bd{width:26px;height:26px;border-radius:8px;font-size:13px}
+
+@keyframes pfblink{50%{opacity:0}}
+@keyframes zlin{from{opacity:0;transform:translateY(8px)}}
+@keyframes zldot{0%,60%,100%{transform:none;opacity:.5}30%{transform:translateY(-3px);opacity:1}}
+@keyframes pfpop{0%{transform:scale(1)}40%{transform:scale(1.5);color:#137333}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.pf *,.zl *{animation:none!important}}
+

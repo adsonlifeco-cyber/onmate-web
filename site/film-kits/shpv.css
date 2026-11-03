@@ -1,0 +1,201 @@
+/* film kit "shpv": see dist/film-kits/shpv.js. The Shopee-style screens of the made-up shop "Nhà Thơm (mẫu)": the seller centre in a window and the customer app on a phone. Drawn look-alikes, sample data only.
+   Built on the library "mkwin" (the orange skin comes from .mw). Prefix sh-. Theme-free like film-stage.css. */
+
+/* the to-do board and the tips of the seller centre */
+.sh-tds{display:grid;grid-template-columns:repeat(4,1fr)}
+.sh-td{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;border-right:1px solid #f0f0f0}
+.sh-td:last-child{border-right:0}
+.sh-td b{color:#2673dd;font-size:21px;font-weight:500;line-height:1.1}
+.sh-td small{color:#555;font-size:10px}
+.sh-tps{display:flex;flex-direction:column;gap:7px;padding:2px 3px}
+.sh-tp{display:flex;align-items:center;gap:10px;padding:8px 2px;transition:background .3s,opacity .5s ease,transform .55s cubic-bezier(.2,.8,.2,1)}
+
+.sh-tp>i{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--k2);color:var(--k)}
+.sh-tp>i .at-i{width:14px;height:14px}
+.sh-tp b{display:block;font-size:11px;font-weight:600}
+.sh-tp small{display:block;color:var(--mu);font-size:10px}
+
+/* the shop page on the phone: banner, four numbers, voucher ticket, shelves */
+.sh-bn{display:flex;align-items:center;gap:9px;padding:10px;background:linear-gradient(135deg,#f53d2d,#f77a4a);color:#fff}
+.sh-bn .mw-sa.big{background:#fff;color:#ee4d2d;box-shadow:0 0 0 2px #ffffff80}
+.sh-bi{flex:1;min-width:0}
+.sh-bi b{display:block;font-size:12px;font-weight:600}
+.sh-bi small{display:block;font-size:9px;opacity:.92}
+.sh-fo{flex:none;padding:3px 9px;border:1px solid #fff;border-radius:2px;font-size:9.5px;white-space:nowrap}
+.sh-s4{display:grid;grid-template-columns:repeat(4,1fr);padding:7px 0;background:#fff;text-align:center}
+.sh-s4>div{display:flex;flex-direction:column;border-right:1px solid #f0f0f0}
+.sh-s4>div:last-child{border-right:0}
+.sh-s4 b{color:var(--k);font-size:11px;font-weight:500;white-space:nowrap}
+.sh-s4 small{color:#777;font-size:8.5px;white-space:nowrap}
+.sh-vc{display:flex;align-items:center;gap:8px;margin:5px 6px;padding:6px 8px;border:1px solid #f9c4b8;border-left:4px solid var(--k);background:#fff8f6}
+.sh-vc>.at-i{width:18px;height:18px;color:var(--k)}
+.sh-vl{flex:1;min-width:0}
+.sh-vl b{display:block;color:var(--k);font-size:11.5px;font-weight:600}
+.sh-vl small{display:block;color:#777;font-size:9px}
+.sh-vb{flex:none;padding:3px 10px;border-radius:2px;background:var(--k);color:#fff;font-size:10px;white-space:nowrap;transition:background .3s,color .3s,box-shadow .3s}
+.sh-vb.on{background:#fff;color:var(--k);box-shadow:inset 0 0 0 1px var(--k)}
+.sh-vc.big{margin:0;padding:9px 11px}
+.sh-sv{display:flex;flex-direction:column;gap:5px;padding-bottom:6px}
+.sh-sf{padding:7px 8px 8px;background:#fff}
+.sh-sf>b{display:block;margin-bottom:5px;font-size:10.5px;font-weight:600}
+.sh-ch{display:flex;flex-wrap:wrap;gap:5px}
+.sh-ch span{padding:3px 9px;border:1px solid #ddd;border-radius:11px;color:#555;font-size:9.5px;white-space:nowrap;transition:border-color .3s,background .3s,color .3s}
+.sh-ch span.on{border-color:var(--k);background:var(--k2);color:var(--k)}
+
+/* the product page on the phone */
+.sh-hero{height:206px;background:linear-gradient(160deg,#fdf1e4,#f2d9bd)}
+.sh-hb{position:absolute;left:0;right:0;top:0;z-index:2;display:flex;align-items:center;gap:8px;padding:8px 9px}
+.sh-hb>.at-i,.sh-hb>.pf-i{box-sizing:content-box;width:13px;height:13px;padding:5px;border-radius:50%;background:#0000008c;color:#fff}
+.sh-pi{display:flex;flex-direction:column;gap:5px;padding-top:7px;background:#fff}
+.sh-pp{padding:0 10px}
+.sh-pp b{font-size:17px}
+.sh-pp s{font-size:10px}
+.sh-pp em{font-size:9.5px}
+.sh-nm{padding:0 10px;font-size:11px;line-height:1.35}
+.sh-yt{position:static;display:inline-block;margin-right:5px;vertical-align:1px}
+.sh-rt{display:flex;gap:12px;padding:0 10px;color:#666;font-size:9.5px}
+.sh-rt span{display:inline-flex;align-items:center;gap:3px}
+.sh-rt .at-i{width:10px;height:10px;color:#f5a623}
+.sh-rw{display:flex;align-items:center;gap:6px;padding:7px 10px;border-top:1px solid #f3f3f3;color:#444;font-size:10px}
+.sh-rw .at-i{color:var(--k)}
+.sh-scrim{position:absolute;inset:0;z-index:5;background:#0000008c}
+.sh-sheet{position:absolute;left:0;right:0;bottom:0;z-index:6;display:flex;flex-direction:column;gap:7px;padding:10px 10px 12px;border-radius:8px 8px 0 0;background:#fff}
+.sh-sheet.t{transform:translateY(70px)}
+.sh-sheet.t.on{transform:none}
+.sh-sh1{display:flex;align-items:flex-end;gap:9px;margin-top:-30px}
+.sh-sh1>div{display:flex;flex-direction:column;gap:2px;min-width:0}
+.sh-sh1 b{color:var(--k);font-size:14px;font-weight:500}
+.sh-sh1 small{color:#777;font-size:9.5px}
+.sh-sp{flex:none;width:62px;height:62px;border:1px solid #eee;border-radius:3px;background:linear-gradient(160deg,#fdf1e4,#f2d9bd)}
+.sh-sl{display:block;font-size:10.5px;font-weight:600}
+.sh-vs{display:flex;flex-wrap:wrap;gap:6px}
+.sh-vr{display:inline-flex;flex-direction:column;align-items:center;min-width:62px;padding:5px 11px;border:1px solid #ddd;border-radius:2px;font-size:10.5px;transition:border-color .3s,background .3s,color .3s}
+.sh-vr small{color:#aaa;font-size:8.5px}
+.sh-vr.dis{background:#f6f6f6;color:#b5b5b5}
+.sh-vr.on{border-color:var(--k);background:var(--k2);color:var(--k)}
+.sh-qt{display:flex;align-items:center;justify-content:space-between;font-size:10.5px}
+.sh-qt span{padding:2px 10px;border:1px solid #ddd;color:#555}
+.sh-go{display:grid;place-items:center;min-height:34px;border-radius:2px;background:var(--k);color:#fff;font-size:11.5px;font-weight:500;transition:filter .2s}
+.sh-go.press{filter:brightness(.9)}
+
+/* the chat queue of the seller centre */
+.sh-g2{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1.08fr;gap:8px}
+.sh-g2.v{grid-template-columns:1.3fr 1fr}
+.sh-g2>*{min-width:0;min-height:0}
+.sh-cs{display:flex;flex-direction:column;overflow:hidden;border-radius:var(--r);background:#fff}
+.sh-cl{display:flex;align-items:center;gap:8px;padding:7px 9px;border-bottom:1px solid #f3f3f3;transition:background .3s,opacity .5s ease,transform .55s cubic-bezier(.2,.8,.2,1)}
+.mw .sh-cl.cur:not(.mw-in):not(.mw-tr):not(.mw-ni){outline:0;background:var(--k2)}
+.mw .sh-cl.cur.off:not(.mw-in):not(.mw-tr):not(.mw-ni){background:transparent}
+.sh-cm{flex:1;min-width:0;display:flex;flex-direction:column}
+.sh-cm b{display:flex;align-items:baseline;gap:6px;font-size:10.5px;font-weight:600}
+.sh-cm b small{color:#999;font-size:9px;font-weight:400}
+.sh-cm>span{overflow:hidden;color:#777;font-size:10px;text-overflow:ellipsis;white-space:nowrap}
+.sh-ow{position:relative;flex:none;min-width:54px;text-align:right}
+.sh-ow>.t{position:absolute;right:0;top:0}
+.sh-ow .gone{display:none}
+.sh-th{display:flex;flex-direction:column;overflow:hidden;border-radius:var(--r);background:#fff}
+.sh-tt{flex:none;display:flex;align-items:center;gap:7px;padding:7px 9px;border-bottom:1px solid #f0f0f0}
+.sh-tt b{font-size:11px;font-weight:600}
+.sh-tb{flex:1;min-height:0;display:flex;flex-direction:column;gap:7px;padding:9px;background:#f6f6f6;overflow:hidden}
+.sh-cp{flex:none;display:flex;align-items:flex-end;gap:6px;padding:7px 9px;border-top:1px solid #f0f0f0}
+.sh-cp .mw-in{flex:1;min-width:0;min-height:46px;align-items:flex-start}
+.sh-cp .mw-v.gone{display:none}
+
+/* the voucher form */
+.sh-fg{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px}
+.sh-fg>:first-child{grid-column:1/-1}
+.sh-pf{flex:none;color:#888;font-size:10.5px;font-weight:600}
+.sh-bt{display:inline-flex;gap:6px}
+.sh-cb{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.sh-cb>:first-child{align-self:stretch;min-width:0}
+.sh-cb>.mw-tag{flex:none;white-space:nowrap}
+.sh-mu{color:var(--mu);font-size:10px}
+
+/* checkout on the phone */
+.sh-ck{flex:none;display:flex;align-items:center;gap:8px;padding:9px 10px;border-bottom:1px solid #eee;background:#fff;font-size:12px}
+.sh-ck .at-i,.sh-ck .pf-i{width:15px;height:15px;color:var(--k)}
+.sh-ad{display:flex;gap:8px;margin-bottom:5px;padding:9px 10px;background:#fff}
+.sh-ad .at-i{flex:none;width:14px;height:14px;color:var(--k)}
+.sh-ad b{display:block;font-size:10.5px;font-weight:600}
+.sh-ad small{display:block;margin-top:1px;color:#777;font-size:9.5px}
+.sh-ln{display:flex;gap:8px;margin-bottom:5px;padding:9px 10px;background:#fff}
+.sh-ln .sh-sp{width:54px;height:54px}
+.sh-ln div>span{display:block;font-size:10px;line-height:1.3}
+.sh-ln small{display:block;margin-top:2px;color:#888;font-size:9.5px}
+.sh-lp{display:flex;align-items:baseline;gap:6px;margin-top:3px}
+.sh-lp s{color:#aaa;font-size:9px}
+.sh-lp b{color:var(--k);font-size:11px;font-weight:500}
+.sh-lp span{margin-left:auto;color:#777;font-size:10px}
+.sh-rw2{display:flex;align-items:center;gap:7px;margin-bottom:1px;padding:9px 10px;background:#fff;font-size:10.5px}
+.sh-rw2 .at-i{color:var(--k)}
+.sh-rw2 b{font-weight:500}
+.sh-rw2>span:not(.mw-fl){color:#888;font-size:10px;transition:color .3s}
+.sh-rw2>span.on{color:var(--k);font-weight:500}
+.sh-sm{display:flex;flex-direction:column;gap:5px;margin-top:5px;padding:8px 10px;background:#fff;color:#555;font-size:10px}
+.sh-sm>div{display:flex;justify-content:space-between}
+.sh-df span:last-child{color:var(--k)}
+.sh-tb2{align-items:center}
+.sh-tt2{flex:1;display:flex;flex-direction:column;align-items:flex-end;padding-right:10px}
+.sh-tt2 small{color:#777;font-size:9px}
+.sh-tt2 b{color:var(--k);font-size:14px;font-weight:500}
+.sh-tb2 .mw-bbi.p{flex:none;width:104px;min-height:40px}
+
+/* the pick-up dialog and the waybill */
+.sh-shade{position:absolute;inset:0;z-index:3;background:#00000073}
+.sh-md{position:absolute;z-index:4;left:50%;top:64px;width:330px;margin-left:-165px;display:flex;flex-direction:column;gap:8px;padding:12px 14px;border-radius:4px;background:#fff;box-shadow:0 8px 28px #0005}
+.sh-md.gone{opacity:0!important;visibility:hidden}
+.sh-mh{display:flex;flex-direction:column}
+.sh-mh b{font-size:12.5px;font-weight:600}
+.sh-mh small{color:var(--mu);font-size:10px}
+.sh-rd{display:flex;align-items:flex-start;gap:8px;padding:7px 9px;border:1px solid #e5e5e5;border-radius:3px;transition:border-color .3s,background .3s}
+.sh-rd>i{flex:none;width:12px;height:12px;margin-top:1px;border:1.5px solid #bbb;border-radius:50%;transition:border-color .3s,background .3s}
+.sh-rd b{display:block;font-size:10.5px;font-weight:500}
+.sh-rd small{display:block;color:var(--mu);font-size:9.5px}
+.sh-rd.on{border-color:var(--k);background:var(--k2)}
+.sh-rd.on>i{border-color:var(--k);background:radial-gradient(var(--k) 42%,#fff 48%)}
+.sh-mf{display:flex;justify-content:flex-end;gap:7px;margin-top:2px}
+.sh-wb{position:absolute;z-index:4;left:50%;top:52px;width:310px;margin-left:-155px;display:flex;flex-direction:column;gap:7px;padding:12px 14px;border-radius:4px;background:#fff;box-shadow:0 8px 28px #0005}
+.sh-wh{display:flex;align-items:baseline;justify-content:space-between}
+.sh-wh b{font-size:12.5px;font-weight:600}
+.sh-wh span{color:#e56a00;font-size:11px;font-weight:700}
+.sh-bc{height:46px;background:repeating-linear-gradient(90deg,#111 0 2px,#fff 2px 4px,#111 4px 5px,#fff 5px 8px,#111 8px 11px,#fff 11px 12px,#111 12px 13px,#fff 13px 16px)}
+.sh-wb code{align-self:center;font-family:Consolas,"Courier New",monospace;font-size:11px;letter-spacing:1.5px}
+.sh-wr{display:flex;justify-content:space-between;gap:10px;font-size:10px}
+.sh-wr span{color:var(--mu)}
+.sh-wr b{font-weight:500}
+.sh-wb .mw-bt{align-self:flex-end}
+
+/* tracking on the phone */
+.sh-tkh{display:flex;align-items:center;gap:9px;margin-bottom:5px;padding:10px;background:linear-gradient(135deg,#f53d2d,#f77a4a);color:#fff}
+.sh-tkh .at-i{width:20px;height:20px}
+.sh-tkh b{display:block;font-size:11.5px}
+.sh-tkh small{display:block;font-size:9.5px;opacity:.92}
+.sh-evs{margin-bottom:5px;padding:10px 12px 2px;background:#fff}
+.sh-ev{position:relative;display:flex;gap:10px;padding-bottom:12px}
+.sh-ev>i{position:relative;z-index:1;flex:none;width:9px;height:9px;margin-top:3px;border-radius:50%;background:#d0d0d0}
+.sh-ev::before{content:"";position:absolute;left:4px;top:12px;bottom:-3px;width:1px;background:#e2e2e2}
+.sh-ev:last-child::before{display:none}
+.sh-ev b{display:block;color:#777;font-size:10.5px;font-weight:500}
+.sh-ev small{display:block;color:#aaa;font-size:9.5px}
+.sh-ev.now b{color:#26aa99}
+.sh-ev.now>i{background:#26aa99;box-shadow:0 0 0 3px #26aa9933}
+
+/* income and shop health */
+.sh-bw{display:flex;align-items:center;gap:7px}
+.sh-bw .mw-br{flex:1}
+.sh-bw em{flex:none;width:26px;color:var(--mu);font-size:9.5px;font-style:normal}
+.sh-os{display:flex;flex-direction:column;gap:5px}
+.sh-os>div{display:flex;justify-content:space-between;font-size:10.5px}
+.sh-os span{color:#555}
+.sh-os .sum{margin-top:2px;padding-top:6px;border-top:1px dashed #ddd}
+.sh-os .sum b{color:#16803c;font-size:13px}
+.sh-hg{flex:none;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.sh-hc{display:flex;flex-direction:column;gap:5px;padding:10px 11px;border-top:3px solid #26aa6e;border-radius:var(--r);background:#fff;box-shadow:0 1px 2px #0000000f}
+.sh-hc.bad{border-top-color:#d93025}
+.sh-hc small{color:var(--mu);font-size:10px}
+.sh-hc b{font-size:21px;font-weight:500;line-height:1.1}
+.sh-hc.bad b{color:#d93025}
+.sh-hc>span{display:flex;flex-direction:column;align-items:flex-start;gap:3px}
+.sh-hc em{color:var(--mu);font-size:9.5px;font-style:normal}
+
+@media (prefers-reduced-motion:reduce){.sh-tp,.sh-cl,.sh-vb,.sh-ch span,.sh-vr,.sh-go,.sh-rd,.sh-rd>i{transition:none}}

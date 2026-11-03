@@ -1,0 +1,83 @@
+/* film kit "smov": see dist/film-kits/smov.js. The two screens of the overview video of the group Chăm sóc Fanpage & Social Media: three small illustrations of the situations
+   of the page, and the map of the ten services in four groups of work (sample data). Prefix ov-. Theme-free like film-stage.css. */
+
+/* ---------- the three situations ---------- */
+.ov-tiles{position:absolute;inset:22px 20px 74px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.ov-tile{display:flex;flex-direction:column;min-height:0;overflow:hidden;border:1px solid #ffffff24;border-radius:16px;background:linear-gradient(160deg,#ffffff14,#ffffff08);color:#eaf4fb}
+.ov-tp{position:relative;flex:1;min-height:0;margin:10px 10px 0;overflow:hidden;border-radius:10px;background:#fff;color:#1d2433}
+.ov-il{position:absolute;inset:0;display:flex;flex-direction:column;gap:8px;padding:10px;font-size:11.5px}
+.ov-ft{padding:10px 12px 12px}
+.ov-ft b{display:block;font-size:14px;line-height:1.3}
+.ov-ft small{display:block;margin-top:3px;color:#a9bccb;font-size:11px;line-height:1.4}
+.ov-ih{display:flex;align-items:baseline;justify-content:space-between;gap:6px}
+.ov-ih b{font-size:12.5px;white-space:nowrap}
+.ov-ih small{color:#6b7686;font-size:10px}
+
+/* 1. a month of irregular posting */
+.ov-cal{flex:1;min-height:0;display:flex;flex-direction:column;gap:4px}
+.ov-wd{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;color:#6b7686;font-size:10px;font-weight:600;text-align:center}
+.ov-gd{flex:1;min-height:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:3px}
+.ov-d{position:relative;display:block;border:1px solid #e3e6eb;border-radius:5px;background:#f8f9fb;transition:background .4s,border-color .4s}
+.ov-dn{position:absolute;left:3px;top:2px;font-size:9px;font-style:normal;color:#8a94a3}
+.ov-pm{position:absolute;left:3px;right:3px;bottom:4px;height:34%;min-height:9px;border-radius:3px;background:#0a7cff}
+.ov-cal .ov-d.on{border-color:#f0b9b4;border-style:dashed;background:#fff1f0}
+.ov-pl{flex:none;display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-height:50px}
+.ov-pl .at-pill{padding:2px 9px;font-size:10.5px}
+
+/* 2. a post that says little, then one that answers a question */
+.ov-post{flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden;border:1px solid #dde1e7;border-radius:10px;background:#fff}
+.ov-ph{flex:none;display:flex;align-items:center;gap:7px;padding:9px 10px 4px}
+.ov-ph b{display:block;font-size:12px}
+.ov-ph small{display:block;color:#65676b;font-size:10px}
+.ov-av{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#0a7cff;color:#fff;font-size:10px;font-style:normal;font-weight:700}
+.ov-tx{flex:none;min-height:52px;margin:0;padding:2px 10px 8px;font-size:12px;line-height:1.4}
+.ov-im{position:relative;flex:1;min-height:60px;overflow:hidden}
+.ov-im .mk-art{height:100%;border-radius:0}
+.ov-rx{flex:none;display:flex;justify-content:space-around;padding:7px;border-top:1px solid #ced0d4;color:#65676b;font-size:11px;font-weight:600}
+.ov-st1{flex:none;display:grid;align-items:center;min-height:46px}
+.ov-st1>*{grid-area:1/1}
+.ov-st1 .out{opacity:0!important}
+.ov-cx{display:block}
+.ov-cx .at-pill{padding:4px 10px;font-size:10.5px;line-height:1.3;white-space:normal}
+
+/* 3. a short vertical video and what is settled before it is made */
+.ov-vw{flex:1;min-height:0;display:grid;place-items:center}
+.ov-vd{position:relative;height:100%;max-height:230px;aspect-ratio:9/16;overflow:hidden;border-radius:10px;background:#000}
+.ov-vd .mk-art{position:absolute;inset:0;height:100%;border-radius:0}
+.ov-sw{position:absolute;left:5px;right:5px;bottom:13px;text-align:center}
+.ov-sb{display:inline-block;padding:2px 6px;border-radius:4px;background:#000000b3;color:#fff;font-size:10px;font-weight:600;line-height:1.3}
+.ov-sb:empty{display:none}
+.ov-vp{position:absolute;left:0;right:0;bottom:0;height:3px;background:#ffffff40}
+.ov-vp s{display:block;width:34%;height:100%;background:#ff3d3d}
+.ov-cl{flex:none;display:flex;flex-direction:column;gap:5px;margin:0;padding:0;list-style:none}
+.ov-ck{display:flex;align-items:center;gap:7px;padding:6px 8px;border:1px solid #dde1e7;border-radius:7px;font-size:11px;line-height:1.25;transition:background .3s,border-color .3s}
+.ov-bx{flex:none;display:grid;place-items:center;width:16px;height:16px;border:1.5px solid #b8c0cc;border-radius:4px;color:transparent;transition:background .3s,border-color .3s,color .3s}
+.ov-bx .at-i{width:11px;height:11px}
+.ov-cl .ov-ck.done{border-color:#bfe3cc;background:#f2fbf5}
+.ov-cl .ov-ck.done .ov-bx{border-color:#16a34a;background:#16a34a;color:#fff}
+
+/* ---------- the map of the ten services ---------- */
+.ov-map{position:absolute;inset:22px 20px 74px;display:flex;flex-direction:column;gap:12px;color:#eaf4fb}
+.ov-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.ov-top b{font-size:16px}
+.ov-top span{color:#a9bccb;font-size:12px}
+.ov-cols{flex:1;min-height:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.ov-gc{display:flex;flex-direction:column;gap:8px;min-width:0;min-height:0}
+.ov-sh{display:flex;align-items:center;gap:7px;padding:8px 10px;border:1px solid #ffffff30;border-radius:10px;background:#3aa0ff26}
+.ov-sh i{flex:none;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#3aa0ff;color:#06121c;font-size:11px;font-style:normal;font-weight:700}
+.ov-sh b{font-size:12.5px;line-height:1.25}
+.ov-sl{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px}
+.ov-sv{flex:1;min-height:0;display:flex;flex-direction:column;gap:5px;padding:11px 10px;border:1px solid #ffffff2a;border-radius:11px;background:#f6f9fc;color:#1d2433;transition:border-color .3s,box-shadow .3s,background .3s}
+.ov-nr{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.ov-no{color:#6b7686;font-size:9.5px;font-weight:700;letter-spacing:.06em}
+.ov-ic{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#e8f2ff;color:#0a65cc}
+.ov-ic .at-i{width:14px;height:14px}
+.ov-sv b{margin-top:2px;font-size:14.5px;line-height:1.3}
+.ov-sv small{flex:1;color:#51607a;font-size:11.5px;line-height:1.45}
+.ov-go{align-self:flex-start;padding:3px 8px;border-radius:999px;background:#e8f2ff;color:#0a65cc;font-size:10px;font-weight:600;opacity:0;transition:opacity .3s}
+.ov-gc .ov-sv.sel{border-color:#3aa0ff;background:#fff;box-shadow:0 0 0 2px #3aa0ff88}
+.ov-gc .ov-sv.sel .ov-go{opacity:1}
+.ov-gc .ov-sv.sel.off{border-color:#ffffff2a;background:#f6f9fc;box-shadow:none}
+.ov-gc .ov-sv.sel.off .ov-go{opacity:0}
+
+@media (prefers-reduced-motion:reduce){.ov-d,.ov-ck,.ov-bx,.ov-sv,.ov-go{transition:none}}

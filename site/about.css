@@ -1,0 +1,73 @@
+/* /gioi-thieu/ and /phan-mem/ — extra blocks on top of pages.css (prefix ab-). Uses the pages.css tokens so every theme twin follows. */
+body.pw .ab-pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+body.pw .ab-pillar{position:relative;display:flex;flex-direction:column;gap:12px;min-width:0;padding:28px 26px 24px;overflow:hidden;border:1px solid var(--accent-line);border-radius:22px;background:radial-gradient(380px circle at 0 0,var(--accent-glow),#0000 68%),var(--card);box-shadow:var(--card-shadow)}
+body.pw .ab-num{position:absolute;top:18px;right:22px;font-size:46px;font-weight:700;line-height:1;letter-spacing:-2px;color:var(--accent);opacity:.18}
+body.pw .ab-ico{width:46px;height:46px}
+body.pw .ab-pillar h3{margin:6px 0 0;font-size:26px;letter-spacing:-.6px}
+body.pw .ab-line{margin:0;font-size:16px;line-height:1.6;color:var(--text-2)}
+body.pw .ab-links{display:grid;gap:6px;margin:10px 0 0;padding:0;list-style:none}
+body.pw .ab-links a{display:flex;align-items:center;gap:10px;min-height:46px;padding:10px 14px;border:1px solid var(--edge);border-radius:12px;font-size:15px;color:var(--text);background:#ffffff08;transition:border-color .2s,background .2s,transform .25s}
+body.pw .ab-links a:hover,body.pw .ab-links a:focus-visible{border-color:var(--accent);background:var(--accent-bg);transform:translateX(3px)}
+body.pw .ab-links a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+body.pw .ab-links em{margin-left:auto;font-style:normal;color:var(--accent)}
+body.pw .ab-dot{flex:none;width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--accent-bg)}
+body.pw .ab-all{display:flex;justify-content:center;margin:30px 0 0}
+
+body.pw .ab-steps{counter-reset:ab;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin:0;padding:0;list-style:none;position:relative}
+body.pw .ab-steps li,body.pw .ab-ask li{position:relative;display:flex;flex-direction:column;gap:8px;padding:22px 20px;border:1px solid var(--card-line);border-radius:18px;background:var(--card);box-shadow:var(--card-shadow)}
+body.pw .ab-steps li+li::before{content:"";position:absolute;left:-15px;top:38px;width:16px;border-top:2px dashed var(--edge-strong)}
+body.pw .ab-step-n{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;font-size:15px;font-weight:700;color:var(--btn-text);background:var(--cyan)}
+body.pw .ab-steps b{font-size:17px;line-height:1.35}
+body.pw .ab-steps li>span:last-child{font-size:14.5px;line-height:1.65;color:var(--text-2)}
+
+body.pw .ab-rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:0;padding:0;list-style:none}
+body.pw .ab-rules li{display:grid;grid-template-columns:46px minmax(0,1fr);gap:16px;align-items:start;padding:22px 24px;border:1px solid var(--card-line);border-radius:18px;background:var(--card);box-shadow:var(--card-shadow)}
+body.pw .ab-rules b{display:block;font-size:17px;line-height:1.35}
+body.pw .ab-rules p{margin:6px 0 0;font-size:15px;line-height:1.7;color:var(--text-2)}
+
+body.pw .ab-roles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0;padding:0;list-style:none}
+body.pw .ab-roles li{display:grid;gap:8px;align-content:start;padding:22px;border:1px solid var(--card-line);border-radius:18px;background:var(--card)}
+body.pw .ab-roles b{font-size:17px}
+body.pw .ab-roles li>span:last-child{font-size:14.5px;line-height:1.65;color:var(--text-2)}
+
+body.pw .ab-needs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+body.pw .ab-need{display:grid;grid-template-rows:auto 1fr;min-width:0;overflow:hidden;border:1px solid var(--accent-line);border-radius:22px;background:var(--card);box-shadow:var(--card-shadow)}
+body.pw .ab-need-art{display:grid;place-items:center;height:196px;overflow:hidden;padding:18px;background:radial-gradient(320px circle at 30% 0,var(--accent-glow),#0000 70%),var(--surface-3);border-bottom:1px solid var(--edge)}
+body.pw .ab-need-art .pa{width:min(100%,300px);margin:0}
+body.pw .ab-need-body{display:flex;flex-direction:column;gap:10px;padding:22px 24px 24px}
+body.pw .ab-need-k{display:flex;align-items:center;gap:10px;margin:0;font-size:12px;font-weight:600;letter-spacing:1.4px;text-transform:uppercase;color:var(--accent)}
+body.pw .ab-need-k .rc-badge{width:34px;height:34px;border-radius:10px}
+body.pw .ab-need h3{margin:0;font-size:22px;line-height:1.3;letter-spacing:-.4px}
+body.pw .ab-need-use{margin:0;font-size:15px;line-height:1.7;color:var(--text-2)}
+body.pw .ab-chips{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 0;padding:0;list-style:none}
+body.pw .ab-chips li{padding:6px 12px;border:1px solid var(--accent-line);border-radius:99px;font-size:13.5px;color:var(--text);background:var(--accent-bg)}
+body.pw .ab-need-links{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:4px}
+body.pw .ab-need-links a{display:inline-flex;align-items:center;min-height:36px;font-size:14px;color:var(--text-4);text-decoration:underline;text-decoration-color:var(--edge-strong);text-underline-offset:4px}
+body.pw .ab-need-links a:hover{color:var(--accent)}
+body.pw .ab-need-go{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:auto;font-size:15px;font-weight:600;color:var(--accent)}
+body.pw .ab-need-go b{transition:transform .25s}
+body.pw .ab-need-go:hover b{transform:translateX(4px)}
+
+body.pw .ab-ask{counter-reset:ab;display:grid;gap:12px;margin:0;padding:0;list-style:none}
+body.pw .ab-ask li{flex-direction:row;align-items:flex-start;gap:16px;padding:18px 22px}
+body.pw .ab-ask b{display:block;font-size:17px;line-height:1.4}
+body.pw .ab-ask p{margin:4px 0 0;font-size:15px;line-height:1.7;color:var(--text-2)}
+body.pw .ab-step-n{flex:none}
+
+@media(max-width:1100px){
+body.pw .ab-steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+body.pw .ab-steps li+li::before{display:none}
+body.pw .ab-roles{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:900px){
+body.pw .ab-pillars,body.pw .ab-needs,body.pw .ab-rules{grid-template-columns:1fr}
+}
+@media(max-width:560px){
+body.pw .ab-steps,body.pw .ab-roles{grid-template-columns:1fr}
+body.pw .ab-steps li{flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px 14px}
+body.pw .ab-steps li>span:last-child{flex-basis:100%}
+body.pw .ab-pillar{padding:24px 20px 20px}
+body.pw .ab-need-body{padding:20px}
+body.pw .ab-rules li{padding:18px;grid-template-columns:42px minmax(0,1fr);gap:14px}
+}
+@media(prefers-reduced-motion:reduce){body.pw .ab-links a,body.pw .ab-need-go b{transition:none}}

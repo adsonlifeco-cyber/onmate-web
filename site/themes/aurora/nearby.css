@@ -1,0 +1,1 @@
+:where(html[data-theme=aurora]) .nearby-space button{color:#e7e3ff;border:1px solid #91cfd84a;background:#120837db;}:where(html[data-theme=aurora]) .nearby-space button:hover,:where(html[data-theme=aurora]) .nearby-space button[aria-pressed=true]{background:#d2cbfc;color:#1f1c3d;}:where(html[data-theme=aurora]) .nearby-space .nearby-caption{color:#c3bde4;}

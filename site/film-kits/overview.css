@@ -1,0 +1,68 @@
+/* film kit "overview": see dist/film-kits/overview.js. Illustrations with sample data; the names and marks belong to their owners. Theme-free like film-stage.css. */
+/* ---------- overview: four mini screens ---------- */
+.pf-tiles{position:absolute;inset:24px 20px;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:14px}
+.pf-tile{display:flex;flex-direction:column;min-height:0;overflow:hidden;border:1px solid #ffffff24;border-radius:16px;background:linear-gradient(160deg,#ffffff14,#ffffff08);color:#eaf4fb}
+.pf-tp{position:relative;flex:1;min-height:0;margin:10px 10px 0;overflow:hidden;border-radius:10px;background:#fff}
+.pf-tl{display:flex;align-items:center;gap:10px;padding:10px 12px}
+.pf-tl b{display:block;font-size:14.5px}
+.pf-tl small{display:block;color:#a9bccb;font-size:11.5px;line-height:1.35}
+.pf.mini{position:absolute;inset:0;display:flex;flex-direction:column;overflow:hidden;font-size:11px}
+.mini .mh{flex:none;display:flex;align-items:center;gap:8px;padding:8px 10px}
+.mini.g .mh{border-bottom:1px solid #ebebeb}
+.mini .pf-sbox.xs{flex:1;height:26px;padding:0 10px;gap:6px;font-size:11px}
+.mini .pf-sbox .pf-mag{width:14px;height:14px}
+.mini .pf-gbody{padding:8px 10px 0}
+.mini .pf-g{margin-bottom:8px}
+.mini .pf-gt{font-size:13px}
+.mini .pf-gd{margin-top:1px;font-size:10.5px;line-height:1.4}
+.mini .pf-gn{font-size:10.5px}
+.mini .pf-gu{font-size:9.5px}
+.mini .pf-gf{width:18px;height:18px;font-size:7px}
+.mini .pf-gs{gap:7px;margin-bottom:1px}
+.mini .pf-adl{margin-bottom:1px;font-size:10px}
+.mini .pf-gm3{display:none}
+.mini.fb{background:#fff}
+.mini.fb .mh{padding:9px 10px 4px}
+.mini.fb .mh div{flex:1;line-height:1.2}
+.mini.fb .mh b{display:block;font-size:11.5px}
+.mini.fb .mh small{color:#65676b;font-size:9.5px}
+.mini.fb .mh .pf-gm3{display:block;width:16px;height:16px}
+.mini .mt{flex:none;margin:0;padding:0 10px 6px;color:#1c1e21;font-size:11px}
+.mini .mi{flex:1;min-height:0;overflow:hidden}
+.mini .mi .mk-art{height:100%;border-radius:0}
+.mini .mc{flex:none;display:flex;align-items:center;gap:8px;padding:6px 10px;background:#f0f2f5}
+.mini .mc>div{flex:1;min-width:0;line-height:1.25}
+.mini .mc small{display:block;color:#65676b;font-size:9px;text-transform:uppercase}
+.mini .mc b{font-size:11px}
+.mini .mc span{padding:5px 9px;border-radius:6px;background:#e4e6eb;font-size:10.5px;font-weight:600}
+.mini .mr{flex:none;display:flex;justify-content:space-around;padding:6px;border-top:1px solid #ced0d4;color:#65676b;font-size:10.5px;font-weight:600}
+.mini.yt{background:#fff}
+.mini .mv{position:relative;flex:1;min-height:0;overflow:hidden;background:#000}
+.mini .pf-vart .mk-art{width:34%;height:60%}
+.mini .pf-vbadge{left:8px;bottom:20px;padding:2px 6px;font-size:9px}
+.mini .pf-skip{bottom:18px;height:26px;padding:0 8px 0 10px;gap:4px;font-size:10.5px}
+.mini .pf-skip .pf-i{width:14px;height:14px}
+.mini .pf-vbar{height:3px}
+.mini .mb{flex:none;display:flex;align-items:center;gap:8px;padding:8px 10px}
+.mini .mb>div{flex:1;min-width:0;line-height:1.25}
+.mini .mb b{display:block;font-size:11.5px}
+.mini .mb small{color:#606060;font-size:9.5px}
+.mini .mb .pf-gf{width:26px;height:26px;font-size:9px}
+.mini .pf-ybtn{padding:5px 10px;font-size:10.5px}
+.pf.mini.zlm{background:#e9eef4}
+.mini.zlm .zl{flex:1}
+.mini.zlm .zl-h{height:40px;padding:0 9px;gap:8px}
+.mini.zlm .zl-h .pf-i{width:17px;height:17px}
+.mini.zlm .zl-av.big{width:28px;height:28px;font-size:10px}
+.mini.zlm .zl-nm b{font-size:12px}
+.mini.zlm .zl-nm small{font-size:9.5px}
+.mini.zlm .zl-chat{padding:6px 8px 0}
+.mini.zlm .zl-flow{gap:5px}
+.mini.zlm .zl-b{padding:6px 9px;font-size:11.5px}
+.mini.zlm .zl-b small{display:none}
+.mini.zlm .zl-m .zl-av{width:22px;height:22px;font-size:8px}
+.mini.zlm .zl-comp{padding:5px 8px 6px}
+.mini.zlm .zl-in{height:26px;font-size:11px}
+.mini.zlm .zl-ics{width:60px}
+.mini.zlm .zl-ics .idle .pf-i{width:17px;height:17px}
+

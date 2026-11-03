@@ -1,0 +1,66 @@
+/* film kit "sdv": see dist/film-kits/sdv.js. The parts of the server-side tracking video that the shared windows (dwin.css) and the Tag Manager kit (gtmv.css) do not have:
+   a document window, the drawing of the flow in it, the box of choices of the shop with its three switches, the columns by day and the small resets of a highlight. Sample data only. Prefix sd-.
+   Theme-free like film-stage.css. */
+
+/* a document window (a lean copy of the one in gdocs.css) */
+.sd-doc{position:absolute;inset:0;display:flex;flex-direction:column;overflow:hidden;background:#f1f3f4;color:#202124}
+.sd-tb{flex:none;display:flex;align-items:center;gap:9px;padding:6px 12px 5px;border-bottom:1px solid #eceff1;background:#fff}
+.sd-ic{flex:none;position:relative;width:19px;height:25px;border-radius:3px;background:#4285f4}
+.sd-ic b{position:absolute;left:4px;right:4px;top:9px;bottom:6px;border:solid #fff;border-width:1.5px 0}
+.sd-tt{display:flex;flex-direction:column;gap:1px;min-width:0}
+.sd-tt b{font-size:13.5px;font-weight:500;white-space:nowrap}
+.sd-mn{display:flex;gap:9px;color:#444;font-size:10.5px;white-space:nowrap}
+.sd-mn em{font-style:normal}
+.sd-sf{flex:1;min-width:0}
+.sd-shr{flex:none;padding:4px 12px;border-radius:14px;background:#c2e7ff;color:#001d35;font-size:11px;font-weight:500}
+.sd-pp{flex:1;min-height:0;padding:10px 26px 0;overflow:hidden}
+.sd-paper{height:100%;display:flex;flex-direction:column;gap:6px;padding:14px 22px;overflow:hidden;border:1px solid #dadce0;border-bottom:0;background:#fff;font-size:12px;line-height:1.4}
+
+/* the flow drawn in a document: three boxes and two arrows */
+.sd-dh{flex:none;color:#202124;font-size:17px;font-weight:500}
+.sd-dp{flex:none;margin:0;color:#5f6368;font-size:11px}
+.sd-fl{flex:none;display:grid;grid-template-columns:minmax(0,1fr) 26px minmax(0,1.15fr) 26px minmax(0,1fr);align-items:center;margin:16px 0 10px}
+.sd-nd{display:flex;flex-direction:column;align-items:center;gap:3px;padding:14px 10px;border:1px solid #dadce0;border-radius:10px;background:#fff;text-align:center;transition:background .3s,border-color .3s,opacity .5s ease,transform .55s cubic-bezier(.2,.8,.2,1)}
+.sd-nd .at-i{width:22px;height:22px;color:#1a73e8}
+.sd-nd b{color:#202124;font-size:12px;font-weight:600}
+.sd-nd small{color:#5f6368;font-size:10px}
+.sd-nd.mid{border-color:#aecbfa;background:#f4f8fe}
+.sd-nd.cur,.sd-nd.mid.cur{border-color:#f9ab00;background:#fff3c4}
+.sd-nd.cur.off{border-color:#dadce0;background:#fff}
+.sd-nd.mid.cur.off{border-color:#aecbfa;background:#f4f8fe}
+.sd-ar{display:grid;place-items:center}
+.sd-ar .at-i{width:18px;height:18px;color:#80868b}
+.sd-ck{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin:5px 0 0}
+
+/* the list of fields, the parameters to keep back, and a small grey line */
+.sd-more{flex:none;padding:3px 10px;color:#80868b;font-size:10px}
+.sd-pr{display:flex;align-items:center;gap:6px}
+.sd-sm{color:#5f6368;font-size:10px}
+
+/* the box of choices of the shop: switches in a row, the buttons at the right; it goes away after "Lưu lựa chọn" */
+.dw-ban.sd-bn{flex-direction:column;align-items:stretch;gap:9px;padding:12px 16px}
+.dw-ban.sd-bn>div{flex:none}
+.sd-tgs{display:flex;align-items:center;gap:14px}
+.sd-op{display:inline-flex;align-items:center;gap:6px;padding:3px 7px;border-radius:6px;font-size:10.5px;font-weight:500;transition:background .3s}
+.sd-op.cur{background:#fff1d0}
+.sd-op.cur.off{background:transparent}
+.sd-bn .dw-tg.on{background:#b9783a}
+.sd-bn .dw-bb{justify-content:flex-end}
+.dw-ban.sd-bn.t.on.gone{opacity:0;transform:translateY(14px)}
+
+/* the columns by day: the events the server held back */
+.sd-cc{display:flex;align-items:flex-end;gap:10px;height:104px;padding:8px 14px 6px}
+.sd-cl{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px;height:100%;border-radius:5px;transition:background .3s}
+.sd-cl b{color:#3c4043;font-size:10.5px;font-weight:500}
+.sd-cl u{display:block;width:100%;max-width:34px;height:var(--h);border-radius:3px 3px 0 0;background:#8ab4f8;text-decoration:none;transition:background .3s}
+.sd-cl em{color:#5f6368;font-size:9.5px;font-style:normal}
+.sd-cl.hi{background:#fef7e0}
+.sd-cl.hi u{background:#f29900}
+.sd-cl.hi b{font-weight:700}
+
+/* highlights that go away again */
+.dw-kv.cur.off{background:transparent}
+.dw-ta-tag.cur.off{border-color:#dadce0;background:#fff}
+.gm-toast.t.on.off{opacity:0}
+
+@media (prefers-reduced-motion:reduce){.sd-nd,.sd-op,.sd-cl,.sd-cl u{transition:none}}

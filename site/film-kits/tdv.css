@@ -1,0 +1,90 @@
+/* Film kit "tdv": the screens of the digital-strategy video. Built on sdoc, gdocs and atoms; only what those do not give. Prefix sz-. */
+/* every block that comes in with tl.at and has a state of its own lists the transitions of both */
+.sz-br,.sz-ur,.sz-rc,.sz-rl,.sz-pr,.sz-cr,.sz-an,.sz-res,.sz-sg,.sz-kp{transition:opacity .5s ease,transform .55s cubic-bezier(.2,.8,.2,1),background .3s,box-shadow .3s}
+/* a bar of facts laid over the bottom of a sheet */
+.sz-sum{position:absolute;left:34px;right:12px;bottom:32px;z-index:3;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:7px 10px;border:1px solid #dadce0;border-radius:9px;background:#fff;box-shadow:0 3px 10px #0003;color:#3c4043;font-size:11px}
+.sz-st{display:inline-flex;align-items:center;gap:4px;padding:2px 10px;border-radius:999px;background:#f1f3f4;color:#3c4043;font-size:11px;white-space:nowrap}
+.sz-st b{font-weight:700;color:#202124}
+.sz-st.warn{background:#fef7e0;color:#7a4a00}.sz-st.warn b{color:inherit}
+.gd-pg .gd-r .gd-c.sz-lo,.gd-pg .gd-r.cur .gd-c.sz-lo,.gd-pg .gd-r.cur.gone .gd-c.sz-lo{background:#fef7e0;color:#7a4a00;font-weight:600}
+.sz-meta{margin:0;color:#5f6368;font-size:10.5px}
+.gd-paper .sy-tb,.gd-paper .sy-bx,.sz-meta{flex:none}
+/* sdoc gives these no "off" state */
+.sy-nt.cur.off{outline-color:transparent;box-shadow:0 2px 5px #0002}
+.sy-lb.cur.off{box-shadow:none}
+.sy-ev.cur{box-shadow:0 0 0 2px #1a73e8aa}.sy-ev.cur.off{box-shadow:none}
+
+/* the GA4 reports: question, figures, bars */
+.sz-qn{flex:none;color:#3c4043;font-size:12.5px}
+.sz-kps{flex:none;display:flex;gap:8px}
+.sz-kp{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;padding:6px 11px;border-radius:8px;background:#fff;box-shadow:0 1px 2px #0002}
+.sz-kp small{color:#5f6368;font-size:10px}.sz-kp b{font-size:18px;font-weight:500;line-height:1.1;color:#202124}
+.sz-bt{display:flex;align-items:center;gap:6px;padding-right:46px;min-width:0}
+.sz-bt b{flex:none;font-weight:600;color:#202124}
+.sz-bb{display:block;flex:none;height:12px;border-radius:2px;background:#8ab4f8}.sz-bb.lo{background:#f28b82}.sz-bb.hi{background:#1a73e8}
+.sz-br{display:grid;grid-template-columns:112px 1fr 62px;align-items:center;gap:10px;min-height:25px;padding:1px 8px;border-bottom:1px solid #eceff1;color:#3c4043;font-size:11px}
+.sz-br:last-child{border-bottom:0}
+.sz-br .k,.sz-ur .k{text-align:right;color:#5f6368}
+.sz-br.cur,.sz-ur.cur,.sz-cr.cur,.sz-pr.cur{background:#e8f0fe;box-shadow:inset 3px 0 0 #1a73e8}
+.sz-br.cur.off,.sz-ur.cur.off,.sz-cr.cur.off,.sz-pr.cur.off{background:transparent;box-shadow:none}
+.sz-an,.sz-res{flex:none;display:flex;align-items:flex-start;gap:8px;padding:8px 11px;border-left:3px solid #e37400;border-radius:3px;background:#fef7e0;color:#7a4a00;font-size:11px;line-height:1.4}
+.sz-an .at-i,.sz-res .at-i{flex:none;width:15px;height:15px;margin-top:1px}
+.sz-an b,.sz-res b{font-weight:700}
+.sz-an.cur{box-shadow:0 0 0 2px #e3740066}.sz-an.cur.off{box-shadow:none}
+.sz-res{border-left-color:#d93025;background:#fce8e6;color:#a50e0e}
+.sz-ur{display:grid;grid-template-columns:1.5fr 1.7fr .6fr 1.1fr;align-items:center;gap:10px;min-height:38px;padding:3px 8px;border-bottom:1px solid #eceff1;color:#3c4043;font-size:11px}
+.sz-ur:last-child{border-bottom:0}
+.sz-ur.hd{min-height:24px;color:#5f6368;font-size:10px;font-weight:700}
+.sz-ur .nm{display:flex;flex-direction:column;gap:1px;min-width:0}.sz-ur .nm b{font-weight:600;color:#202124}.sz-ur .nm small{color:#5f6368;font-size:9.5px}
+
+/* slides */
+.sz-sx{gap:6px}
+.sz-ld{margin:0;color:#3c4043;font-size:10.5px;line-height:1.35}
+.sz-rcs{flex:1;min-height:0;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding-bottom:2px}
+.sz-rc{display:flex;flex-direction:column;gap:2px;padding:8px 9px;border-top:3px solid #4285f4;border-radius:6px 6px 3px 3px;background:#e8f0fe}
+.sz-rc>b{color:#174ea6;font-size:12px;font-weight:700}.sz-rc>small{color:#3c4043;font-size:9px;line-height:1.3}
+.sz-rc.g{border-top-color:#188038;background:#e6f4ea}.sz-rc.g>b{color:#0d652d}
+.sz-rc.o{border-top-color:#e37400;background:#fef7e0}.sz-rc.o>b{color:#7a4a00}
+.sz-rc.r{border-top-color:#d93025;background:#fce8e6}.sz-rc.r>b{color:#a50e0e}
+.sz-rc.cur{box-shadow:0 0 0 2px #1a73e8}.sz-rc.cur.off{box-shadow:none}
+.sz-rcl{display:flex;flex-direction:column;gap:4px;margin-top:5px}
+.sz-rp{display:flex;flex-direction:column;gap:0;padding:3px 6px;border-radius:5px;background:#ffffffd9;line-height:1.25}
+.sz-rp i{color:#202124;font-size:10px;font-style:normal;font-weight:600}.sz-rp em{color:#5f6368;font-size:8.8px;font-style:normal}
+.sz-rp.none em{color:#a50e0e;font-weight:600}
+.sz-lw{flex:none;display:flex}
+.sz-sp{display:flex;flex-direction:column;gap:4px}
+.sz-sp>small{color:#5f6368;font-size:10px;font-weight:600}
+.sz-sgs{display:flex;gap:3px;height:46px}
+.sz-sg{flex:1;display:flex;align-items:center;justify-content:center;min-width:0;border-radius:4px;background:#8ab4f8;color:#0b2a5b;font-size:10px;font-style:normal;font-weight:600;white-space:nowrap;overflow:hidden}
+.sz-sg.none{background:repeating-linear-gradient(135deg,#fde7b0 0 5px,#fbd37a 5px 10px);color:#7a4a00}
+.sz-sg.r0{background:#8ab4f8}.sz-sg.r1{background:#81c995;color:#0d4a1e}.sz-sg.r2{background:#fdd663;color:#5d4200}
+.sz-sg.cur{box-shadow:0 0 0 2px #e37400}.sz-sg.cur.off{box-shadow:none}
+.sz-hs{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1.15fr;gap:10px}
+.sz-hc{display:flex;flex-direction:column;gap:4px;min-height:0;padding:7px 10px;border:1px solid #dadce0;border-radius:8px;background:#fff}
+.sz-ct{color:#5f6368;font-size:10px;font-weight:700}
+.sz-pr{display:grid;grid-template-columns:24px 76px 1fr;align-items:center;gap:7px;min-height:44px;padding:0 4px}
+.sz-pr .nm{display:flex;flex-direction:column;min-width:0}.sz-pr .nm b{font-size:10.5px;font-weight:600;color:#202124}.sz-pr .nm small{color:#5f6368;font-size:9px}
+.sz-pr .sz-bt{padding-right:40px;font-size:10px}
+.sz-cr{display:grid;grid-template-columns:90px 1fr;align-items:center;gap:7px;min-height:17px;padding:0 4px;color:#3c4043;font-size:9.5px}
+.sz-cr .sz-bb{height:8px}.sz-cr .sz-bt{padding-right:38px;font-size:9.5px}
+
+/* the documents: hand-offs and rules */
+.sz-kv .sy-tr span:first-child{color:#202124}
+.sz-ar{color:#80868b;font-style:normal;font-weight:400}
+.sz-rls{display:flex;flex-direction:column;gap:7px}
+.sz-rl{display:grid;grid-template-columns:24px 1fr auto;align-items:center;gap:10px;padding:8px 11px;border:1px solid #dadce0;border-radius:8px;background:#fff}
+.sz-rn{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#1a73e8;color:#fff;font-size:11px;font-style:normal;font-weight:700}
+.sz-rt{display:flex;flex-direction:column;gap:1px;min-width:0}.sz-rt b{color:#202124;font-size:12px;font-weight:700}.sz-rt small{color:#5f6368;font-size:10px;line-height:1.3}
+.sz-ex{padding:3px 8px;border-radius:5px;background:#f1f3f4;color:#174ea6;font-family:ui-monospace,Consolas,monospace;font-size:10px;white-space:nowrap}
+.sz-rl.cur{box-shadow:0 0 0 2px #1a73e8}.sz-rl.cur.off{box-shadow:none}
+
+/* the roadmap and the calendar, in the window of a planning tool */
+.sz-pj{position:absolute;inset:0;display:flex;flex-direction:column;background:#f6f8fa}
+.sz-ph{flex:none;display:flex;align-items:center;gap:8px;height:38px;padding:0 12px;border-bottom:1px solid #dadce0;background:#fff;color:#202124;font-size:13px}
+.sz-ph b{font-weight:700}
+.sz-pi{display:block;width:16px;height:16px;border-radius:4px;background:#7c4dff}
+.sz-pb{flex:1;min-height:0;display:flex;flex-direction:column;gap:9px;padding:12px;overflow:hidden}
+.sz-cw{position:absolute;inset:0;display:flex;padding:10px;background:#f6f8fa}
+.sz-cw .sy-cl{flex:1;min-width:0}.sz-cw .sy-cg{flex:1;min-height:0;grid-auto-rows:minmax(40px,1fr)}
+.sz-cw .sy-cc{padding:5px 4px}.sz-cw .sy-ev{padding:2px 4px;font-size:9.3px}
+.sz-pb .sy-gr{min-height:46px}.sz-pb .sy-gb{top:15px}

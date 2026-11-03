@@ -1,0 +1,13 @@
+{
+  "title": "AI Agent có thể thay đổi quy trình Marketing như thế nào?",
+  "date": "2026-09-05",
+  "cover": "ai-agent",
+  "coverAlt": "Luồng từ việc lặp lại qua AI Agent tới người duyệt",
+  "excerpt": "Chọn công việc có đầu vào rõ, đặt điểm kiểm tra và xác định khi nào hệ thống cần bàn giao cho con người.",
+  "service": "/dich-vu/ai-tu-dong-hoa/ai-agent/",
+  "serviceName": "AI Agent",
+  "categoryId": "ai-tu-dong-hoa",
+  "draft": false,
+  "image": "",
+  "body": "## Chọn một công việc có phạm vi rõ\n\nMột điểm bắt đầu phù hợp là công việc lặp lại, có đầu vào xác định và có thể kiểm tra đầu ra: phân loại yêu cầu, tóm tắt trao đổi hoặc chuẩn bị bản nháp nội dung. Đừng bắt đầu bằng yêu cầu tự động làm mọi hoạt động marketing.\n\nViết quy trình hiện tại thành các bước. Ở mỗi bước, ghi người phụ trách, dữ liệu cần dùng, kết quả mong đợi và ngoại lệ thường gặp. Bản mô tả này giúp phân biệt phần nên tự động với phần cần quyết định của người có chuyên môn.\n\n## Thiết kế nguồn thông tin\n\nHệ thống cần biết thông tin nào được dùng và phiên bản nào còn hiệu lực. Chuẩn bị tài liệu dịch vụ, câu hỏi thường gặp và quy tắc phân loại đã được người phụ trách xác nhận.\n\nGiới hạn quyền truy cập theo công việc. Nếu nhiệm vụ chỉ cần phân loại nhu cầu, không cần cấp quyền thay đổi ngân sách hoặc xuất toàn bộ dữ liệu khách hàng. Tách dữ liệu thử nghiệm khỏi dữ liệu đang vận hành.\n\n## Đặt điểm kiểm tra trước hành động\n\nMột bản nháp có thể được tạo tự động, nhưng nội dung gửi khách, thay đổi dữ liệu hoặc xuất bản vẫn cần điều kiện phê duyệt phù hợp. Hãy làm rõ ai kiểm tra và thông tin nào giúp họ quyết định.\n\nKhi thiếu dữ liệu, có yêu cầu ngoài phạm vi hoặc kết quả không rõ, hệ thống phải chuyển cho người phụ trách. Không dùng câu trả lời đoán để giữ cho luồng chạy liên tục.\n\n## Thử trên những tình huống khó\n\nChuẩn bị ví dụ gồm yêu cầu rõ, yêu cầu thiếu thông tin, nội dung mâu thuẫn và yêu cầu ngoài dịch vụ. So sánh kết quả với cách xử lý đã thống nhất trước khi dùng trong công việc thực tế.\n\nGhi lại lỗi phân loại, bước cần sửa thủ công và lý do bàn giao. Đánh giá thời gian kiểm tra cùng thời gian tiết kiệm được, vì một hệ thống tạo nhiều lỗi có thể làm đội ngũ bận hơn.\n\n## Vận hành với trách nhiệm rõ ràng\n\nChỉ định người sở hữu quy trình, người cập nhật tài liệu và người xử lý sự cố. Giữ lịch sử hành động đủ để hiểu điều đã xảy ra, đồng thời giới hạn việc lưu dữ liệu không cần thiết.\n\nTriển khai từng phần, theo dõi chất lượng đầu ra và giữ cách quay lại quy trình thủ công. AI Agent hữu ích khi được đặt trong một quy trình có mục tiêu, nguồn thông tin và trách nhiệm rõ."
+}

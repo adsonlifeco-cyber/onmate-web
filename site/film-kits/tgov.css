@@ -1,0 +1,70 @@
+/* film kit "tgov": see dist/film-kits/tgov.js. The two screens of the overview video of the group Tư vấn chiến lược: three small illustrations of the situations, and the map of the eleven services
+   in four groups of work (sample data). Prefix fz-. Theme-free like film-stage.css. */
+
+/* ---------- the three situations ---------- */
+.fz-tiles{position:absolute;inset:22px 20px 74px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.fz-tile{display:flex;flex-direction:column;min-height:0;overflow:hidden;border:1px solid #ffffff24;border-radius:16px;background:linear-gradient(160deg,#ffffff14,#ffffff08);color:#eaf4fb}
+.fz-tp{position:relative;flex:1;min-height:0;margin:10px 10px 0;overflow:hidden;border-radius:10px;background:#fff;color:#1d2433}
+.fz-il{position:absolute;inset:0;display:flex;flex-direction:column;gap:8px;padding:10px;font-size:11.5px}
+.fz-ft{padding:10px 12px 12px}
+.fz-ft b{display:block;font-size:14px;line-height:1.3}
+.fz-ft small{display:block;margin-top:3px;color:#a9bccb;font-size:11px;line-height:1.4}
+.fz-ih{flex:none;display:flex;align-items:baseline;justify-content:space-between;gap:6px}
+.fz-ih b{font-size:12px;white-space:nowrap}
+.fz-st1{flex:none;display:grid;align-items:center;min-height:46px}
+.fz-st1>*{grid-area:1/1}
+.fz-st1 .fz-out{opacity:0!important}
+.fz-cx{display:block}
+.fz-cx .at-pill{padding:4px 10px;font-size:10.5px;line-height:1.3;white-space:normal}
+.fz-ch,.fz-fr,.fz-fq{transition:opacity .5s ease,transform .55s cubic-bezier(.2,.8,.2,1),background .3s,border-color .3s}
+
+/* 1. four channels, four messages */
+.fz-cg{flex:1;min-height:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:6px}
+.fz-ch{display:flex;flex-direction:column;justify-content:center;gap:4px;padding:6px 8px;border:1.5px solid #dde1e7;border-radius:8px;background:#f8f9fb}
+.fz-ch small{color:#6b7686;font-size:9px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.fz-ch p{margin:0;font-size:11px;font-weight:600;line-height:1.3}
+.fz-ch.fz-mix{border-color:#f0b9b4;border-style:dashed;background:#fff1f0}
+
+/* 2. a shared folder, nobody keeps it */
+.fz-fl{flex:1;min-height:0;display:flex;flex-direction:column;gap:5px}
+.fz-fr{flex:1;min-height:0;display:flex;align-items:center;gap:7px;padding:0 8px;border:1.5px solid #dde1e7;border-radius:7px;background:#f8f9fb;font-size:10.5px}
+.fz-fr b{flex:1;min-width:0;font-weight:600;line-height:1.2}
+.fz-fi{flex:none;display:grid;place-items:center;width:20px;height:20px;border-radius:5px;background:#e8eaff;color:#3f4bbf}.fz-fi .at-i{width:12px;height:12px}
+.fz-kp{flex:none;color:#3c4043;font-size:9.5px;font-weight:700}
+.fz-nk{flex:none;padding:1px 7px;border-radius:999px;background:#fce8e6;color:#c5221f;font-size:9.5px;font-weight:700;white-space:nowrap}
+.fz-fr.fz-mix{border-color:#f0b9b4;border-style:dashed;background:#fff1f0}
+
+/* 3. a funnel of five steps */
+.fz-fb{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:space-around;gap:5px}
+.fz-fq{display:grid;grid-template-columns:66px minmax(0,1fr) 34px;align-items:center;gap:6px;color:#1d2433;font-size:10px}
+.fz-fs{font-weight:600;line-height:1.15}
+.fz-ct{height:12px;border-radius:6px;background:#eef0f2;overflow:hidden}
+.fz-bf{display:block;min-width:3px;height:100%;border-radius:6px;background:#aab4ff;transform:scaleX(0);transform-origin:left;transition:transform .7s cubic-bezier(.2,.8,.2,1)}.fz-bf.fz-gr{transform:scaleX(1)}
+.fz-fq>b{text-align:right;font-weight:700}
+.fz-fq.fz-lw .fz-bf{background:#d93025}.fz-fq.fz-lw .fz-fs,.fz-fq.fz-lw>b{color:#c5221f}
+
+/* ---------- the map of the eleven services ---------- */
+.fz-map{position:absolute;inset:22px 20px 74px;display:flex;flex-direction:column;gap:12px;color:#eaf4fb}
+.fz-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.fz-top b{font-size:16px}
+.fz-top span{color:#a9bccb;font-size:12px}
+.fz-cols{flex:1;min-height:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.fz-gc{display:flex;flex-direction:column;gap:8px;min-width:0;min-height:0}
+.fz-sh{display:flex;align-items:center;gap:7px;padding:8px 10px;border:1px solid #ffffff30;border-radius:10px;background:#9aa8ff26}
+.fz-sh i{flex:none;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#9aa8ff;color:#0b1020;font-size:11px;font-style:normal;font-weight:700}
+.fz-sh b{font-size:12.5px;line-height:1.25}
+.fz-sl{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px}
+.fz-sv{flex:1;min-height:0;display:flex;flex-direction:column;gap:5px;padding:10px 10px;border:1px solid #ffffff2a;border-radius:11px;background:#f6f9fc;color:#1d2433;transition:opacity .5s ease,transform .55s cubic-bezier(.2,.8,.2,1),border-color .3s,box-shadow .3s,background .3s}
+.fz-nr{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.fz-no{color:#6b7686;font-size:8.5px;font-weight:700;letter-spacing:.05em;white-space:nowrap}
+.fz-ic{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#e8eaff;color:#3f4bbf}
+.fz-ic .at-i{width:13px;height:13px}
+.fz-sv b{margin-top:1px;font-size:13.5px;line-height:1.3}
+.fz-sv small{flex:1;color:#51607a;font-size:11px;line-height:1.4}
+.fz-go{align-self:flex-start;padding:3px 8px;border-radius:999px;background:#e8eaff;color:#3f4bbf;font-size:10px;font-weight:600;opacity:0;transition:opacity .3s}
+.fz-gc .fz-sv.fz-sel{border-color:#9aa8ff;background:#fff;box-shadow:0 0 0 2px #9aa8ffaa}
+.fz-gc .fz-sv.fz-sel .fz-go{opacity:1}
+.fz-gc .fz-sv.fz-sel.off{border-color:#ffffff2a;background:#f6f9fc;box-shadow:none}
+.fz-gc .fz-sv.fz-sel.off .fz-go{opacity:0}
+
+@media (prefers-reduced-motion:reduce){.fz-ch,.fz-fr,.fz-fq,.fz-bf,.fz-sv,.fz-go{transition:none}}

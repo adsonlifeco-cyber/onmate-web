@@ -1,0 +1,57 @@
+/* One contact-form presentation for every page. Imported by lead-form.css.
+   These explicit palettes and the selector priority isolate controls from legacy page skins.
+   Contact owns its outer heading/card; fields and responsive rules belong only here. */
+:root:root:root:root:root:root:root body .lf-wrap{
+ --lf-ui-bg:var(--om-lit-base,#081d2c);--lf-ui-panel:#102b3e;--lf-ui-raised:#16364a;--lf-ui-text:#eff7fc;--lf-ui-muted:#a6bfcd;--lf-ui-faint:#7896a9;--lf-ui-line:#b1ddf526;--lf-ui-accent:#8ae5ed;--lf-ui-button-ink:#0b3542;--lf-ui-shadow:#00101f80;
+ --lf-a:var(--lf-ui-accent);--btn:var(--lf-ui-accent);--btn-text:var(--lf-ui-button-ink);--btn-border:var(--lf-ui-accent);
+ font-family:'Be Vietnam Pro',Arial,sans-serif;font-size:16px;font-weight:400;line-height:normal;letter-spacing:normal;text-align:left;text-shadow:none;
+ width:100%;min-width:0;border:1px solid var(--lf-ui-line);border-radius:18px;overflow:visible;background:var(--lf-ui-panel);color:var(--lf-ui-text);box-shadow:0 28px 50px -30px var(--lf-ui-shadow);
+ &{--lf-r:18px;--text:var(--lf-ui-text);--text-2:var(--lf-ui-muted);--text-4:var(--lf-ui-faint);--muted:var(--lf-ui-faint);--surface:var(--lf-ui-panel);--surface-2:var(--lf-ui-raised);--surface-3:var(--lf-ui-panel);--edge:var(--lf-ui-line);--edge-strong:var(--lf-ui-line)}
+ &:before,&:after{display:none}
+ & .lf,& .lf-done{padding:25px 28px 27px;background:transparent!important;box-shadow:none;border:0;gap:19px;color:var(--lf-ui-text)}
+ & .lf-f label,& .lf-set legend{font-size:12px;line-height:1.4;color:var(--lf-ui-text)}
+ & .lf-f label em,& .lf-set legend em{font-size:9px;color:var(--lf-ui-faint)}
+ & .lf-box input,& .lf-box textarea{color:var(--lf-ui-text);font-size:14px;border-radius:9px;border-color:var(--lf-ui-line);background:var(--lf-ui-bg);height:49px}
+ & .lf-box textarea{height:auto;min-height:94px;padding:13px 15px}
+ & .lf-box input::placeholder,& .lf-box textarea::placeholder{color:var(--lf-ui-faint)}
+ & .lf-box input:focus,& .lf-box textarea:focus{border-color:var(--lf-ui-accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--lf-ui-accent) 12%,transparent)}
+ & .lf-f.is-bad .lf-box input{border-color:var(--bad,#ff9b9b);box-shadow:0 0 0 3px color-mix(in srgb,var(--bad,#ff9b9b) 15%,transparent)}
+ & .lf-err{font-size:11px}
+ & .lf-sel{min-height:49px;border-radius:9px;color:var(--lf-ui-text);background:var(--lf-ui-bg);border-color:var(--lf-ui-line);font-size:13px;box-shadow:none}
+ & .lf-sel-val{color:var(--lf-ui-text);font-weight:450}
+ & .lf-sel-ico{width:30px;height:30px;border-radius:7px}
+ & .lf-sel-list{background:var(--lf-ui-panel)!important;border-color:var(--lf-ui-line);border-radius:12px;box-shadow:0 15px 40px var(--lf-ui-shadow)}
+ & .lf-sel-list .lf-opt span{font-size:13px;border-radius:7px;color:var(--lf-ui-muted)}
+ & .lf-sel:focus-visible,& .lf-select.is-open .lf-sel{border-color:var(--lf-ui-accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--lf-ui-accent) 12%,transparent)}
+ & .lf-sel-list .lf-opt:hover span,& .lf-sel-list .lf-opt.is-active span{background:var(--lf-ui-raised);color:var(--lf-ui-text)}
+ & .lf-sel-list .lf-opt input:checked+span{background:color-mix(in srgb,var(--lf-ui-accent) 12%,var(--lf-ui-panel));color:var(--lf-ui-text);box-shadow:inset 2px 0 0 var(--lf-ui-accent)}
+ & .lf-chip>span{font-size:11px;border-color:var(--lf-ui-line);background:var(--lf-ui-bg);color:var(--lf-ui-muted);box-shadow:none}
+ & .lf-chip input:checked+span{border-color:var(--lf-ui-accent);color:var(--lf-ui-text);background:color-mix(in srgb,var(--lf-ui-accent) 12%,var(--lf-ui-panel));box-shadow:none}
+ & .lf-go{min-height:51px;border-radius:9px;background:var(--lf-ui-accent)!important;border:1px solid var(--lf-ui-accent);color:var(--lf-ui-button-ink)!important;box-shadow:0 4px 0 color-mix(in srgb,var(--lf-ui-accent) 30%,var(--lf-ui-panel));font-size:14px;letter-spacing:-.01em}
+ & .lf-go:hover{filter:brightness(1.07);transform:translateY(-1px)}
+ & .lf-fine{font-size:10px;line-height:1.7;color:var(--lf-ui-faint)}
+ & .lf-done h3{font-size:26px;line-height:1.2;color:var(--lf-ui-text)}
+ & .lf-done-lead{font-size:13px;color:var(--lf-ui-muted)}
+
+ & .lf-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+ & .lf-f{gap:8px}
+ & .lf-f label,& .lf-set legend{font-weight:500;letter-spacing:normal}
+ & .lf-box input,& .lf-box textarea{font-family:inherit;font-weight:400;letter-spacing:normal;box-shadow:inset 0 2px 6px #00132628}
+ & .lf-sel{height:54px;font-family:inherit;font-weight:400;line-height:1.3;letter-spacing:normal}
+ & .lf-chips{gap:9px}
+ & .lf-chips.is-budget .lf-chip>span{padding:9px 16px;border-radius:999px;font-weight:500;line-height:1.2}
+ & .lf-go{height:60px;font-family:inherit;font-weight:700;line-height:normal}
+ & .lf-go::after{display:none}
+ & .lf-title{font-size:13px;font-weight:600;line-height:1.5;letter-spacing:.08em;color:var(--lf-ui-accent)}
+ & .lf-status{font-size:13px;line-height:1.7;color:var(--lf-ui-muted)}
+ & [hidden]{display:none!important}
+}
+:root:root:root:root:root:root:root[data-theme=ice] body .lf-wrap{--lf-ui-bg:#f1f6f8;--lf-ui-panel:#fff;--lf-ui-raised:#e7f1f5;--lf-ui-text:#163344;--lf-ui-muted:#536f80;--lf-ui-faint:#617d8e;--lf-ui-line:#2d526825;--lf-ui-accent:#087b8e;--lf-ui-button-ink:#f3fcff;--lf-ui-shadow:#29465a33}
+:root:root:root:root:root:root:root[data-theme=aurora] body .lf-wrap{--lf-ui-bg:var(--om-lit-base,#121028);--lf-ui-panel:#211d39;--lf-ui-raised:#302b4b;--lf-ui-text:#f3f0fc;--lf-ui-muted:#bdb4d1;--lf-ui-faint:#a095b8;--lf-ui-line:#cdbdf52b;--lf-ui-accent:#b7d8fa;--lf-ui-shadow:#09041888}
+:root:root:root:root:root:root:root[data-theme=ocean] body .lf-wrap{--lf-ui-bg:var(--om-lit-base,#07283c);--lf-ui-panel:#10394f;--lf-ui-raised:#19485e;--lf-ui-text:#f0faff;--lf-ui-muted:#aecbd9;--lf-ui-faint:#85afc4;--lf-ui-line:#b1e6fa2b;--lf-ui-accent:#8ee8ef;--lf-ui-shadow:#00121e77}
+:root:root:root:root:root:root:root body .ct-form > .lf-wrap{border:0;background:transparent;box-shadow:none;border-radius:0 0 18px 18px}
+@media(max-width:1100px){:root:root:root:root:root:root:root body .lf-wrap{& .lf,& .lf-done{padding:23px}}}
+@media(max-width:640px){:root:root:root:root:root:root:root body .lf-wrap{& .lf-row{grid-template-columns:minmax(0,1fr);gap:17px}& .lf-go{height:58px}}}
+@media(max-width:540px){:root:root:root:root:root:root:root body .lf-wrap{border-radius:15px;& .lf,& .lf-done{padding:21px 19px;gap:18px}& .lf-box input,& .lf-box textarea{font-size:16px}& .lf-sel{font-size:14px}& .lf-chips.is-budget .lf-chip>span{font-size:10px}& .lf-go{font-size:13px}}}
+@media(max-width:360px){:root:root:root:root:root:root:root body .lf-wrap{& .lf,& .lf-done{padding:19px 16px}}}
+@media(prefers-reduced-motion:reduce){:root:root:root:root:root:root:root body .lf-wrap{& .lf-go:hover{transform:none}}}

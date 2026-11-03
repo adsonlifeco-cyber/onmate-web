@@ -1,0 +1,87 @@
+# ONMATE website và CMS
+
+Website: https://onmate.vn · Trang quản trị: https://onmate.vn/admin/
+
+Kho riêng tư: https://github.com/adsonlifeco-cyber/onmate-web
+
+## Viết bài, không cần sửa code
+
+1. Mở trang quản trị, đăng nhập GitHub bằng tài khoản `adsonlifeco-cyber`.
+2. Chọn **Bài viết → Tạo bài**. Điền tiêu đề, chuyên mục, ngày đăng, tóm tắt và nội dung. Ảnh có thể tải từ máy; nếu để trống, website dùng minh họa có sẵn.
+3. Dùng **Heading 2** cho các mục chính. Website tự tạo mục lục. Hỗ trợ chữ đậm, danh sách, liên kết, bảng, ảnh.
+4. Lưu bản nháp. CMS tạo nhánh và pull request trong GitHub; Cloudflare xây bản xem trước. Kiểm tra nội dung trước khi chuyển sang trạng thái sẵn sàng và **Công bố**.
+5. Khi công bố, nội dung được hợp nhất vào `main`; Cloudflare tự kiểm thử, build và cập nhật website. Chờ deployment báo thành công rồi mở trang bài viết.
+
+**Chuyên mục** cho phép thêm tên nhóm và liên kết dịch vụ mặc định. Nút **Tạm ẩn bài khỏi website** gỡ bài khỏi trang công khai ở lần build tiếp theo. Đây khác với trạng thái bản nháp đang soạn trong CMS. CMS không bật xóa bài để tránh thao tác nhầm; dùng tạm ẩn khi cần.
+
+CMS chỉ quản lý Blog và Chuyên mục. Giao diện, trang chủ, dịch vụ, menu và tính năng cần sửa mã nguồn bên dưới.
+
+## Sơ đồ hệ thống
+
+```mermaid
+flowchart LR
+  Editor[Người viết bài] --> CMS[Decap CMS /admin]
+  CMS --> Auth[Pages Functions /auth]
+  Auth --> GitHub[GitHub OAuth]
+  CMS --> Content[JSON bài viết và ảnh trong GitHub]
+  Dev[Sửa code trên máy] --> Repo[Kho onmate-web]
+  Content --> Repo
+  Repo --> Checks[Cloudflare chạy test và build]
+  Checks --> Preview[Bản xem trước theo nhánh]
+  Checks --> Main[Nhánh main]
+  Main --> Website[Cloudflare Pages: onmate.vn]
+  Website --> Form[Form liên hệ hiện có]
+  Form --> Sheets[Google Apps Script và Sheets]
+```
+
+## Sửa web trên máy
+
+Nguồn chính là thư mục `onmate-cms`, không phải `dist` hay bản đóng gói `cloudflare-pages/site` cũ.
+
+Cần Node.js 24 và Git. Lần đầu: `npm ci`. Các lần sau luôn kéo nội dung mới do CMS tạo trước khi sửa:
+
+```sh
+git switch main
+git pull --ff-only
+git switch -c sua-web
+npm run dev
+```
+
+Mở http://127.0.0.1:4187 và http://127.0.0.1:4187/admin/. CMS local chỉ sửa các file trên máy, không cần GitHub đăng nhập. Giữ terminal mở, kết thúc bằng Ctrl+C. Không đưa máy chủ local ra Internet.
+
+- `site/`: giao diện và tài nguyên các trang hiện có; ảnh tải lên ở `site/uploads/`.
+- `content/posts/`: bài viết JSON; tên file chính là slug URL, giữ nguyên khi chỉ đổi tiêu đề.
+- `content/categories/`: chuyên mục JSON.
+- `scripts/pages/blog*.mjs`: giao diện Blog; `scripts/onmate-inner-skin.mjs`: lớp giao diện trang trong.
+- `admin/`: cấu hình và giao diện quản trị.
+- `functions/`: đăng nhập OAuth, kiểm tra tài khoản và quyền ghi repo.
+- `build/`: bản xuất tự sinh, không sửa và không đưa vào Git.
+
+## Kiểm tra và đưa phiên bản mới lên
+
+```sh
+npm test
+npm run build
+npm run check
+git add .
+git commit -m "Mô tả thay đổi"
+git push -u origin sua-web
+```
+
+Cloudflare tạo bản xem trước cho nhánh. Kiểm tra rồi mở pull request vào `main` trên GitHub. Hợp nhất khi bản kiểm thử/build thành công. `main` là website thật; push/merge vào nhánh này sẽ tự deploy.
+
+Cloudflare Pages project: `onmate-web`. Build command: `npm test && npm run build && npm run check`; output: `build`; root: thư mục gốc repo; Node 24. Build thất bại sẽ không thay thế phiên bản đang hoạt động.
+
+Có thể deploy thủ công sau khi đăng nhập `npx wrangler login`: `npm run deploy:preview` hoặc `npm run deploy:production`. Dùng Git làm quy trình mặc định để mã nguồn và website cùng phiên bản.
+
+## Quyền truy cập và khôi phục
+
+Tài khoản được cấp quyền CMS: `adsonlifeco-cyber`. Để thêm biên tập viên: mời collaborator có quyền Write vào repo và thêm username vào `CMS_ALLOWED_USERS` trong `wrangler.jsonc`, sau đó deploy. Người viết bài không cần quyền quản trị Cloudflare.
+
+OAuth app **ONMATE CMS** thuộc GitHub của bạn; callback cố định `https://onmate.vn/auth/callback`. `GITHUB_CLIENT_SECRET` được lưu dạng Secret trong Cloudflare, không có trong repo. Không chia sẻ secret qua chat. Khi phiên GitHub hết hạn, đăng nhập lại CMS.
+
+Muốn quay về phiên bản cũ: chọn deployment production thành công trước đó trong Cloudflare → Rollback, rồi revert commit tương ứng trên GitHub để lần build tiếp theo không ghi đè lại. Mỗi lần sửa bài đều có lịch sử Git.
+
+## Phạm vi kiểm tra
+
+Build kiểm tra nội dung, đường dẫn ảnh, liên kết nội bộ, giới hạn Cloudflare, file riêng tư bị lẫn vào upload và giữ nguyên HTML ngoài Blog. Test kiểm tra Markdown, lọc mã độc, bài ẩn/chuyên mục và OAuth state, PKCE, cookie, allowlist, quyền repo. Decap là phần mềm bên thứ ba; kiểm tra `npm audit` khi nâng phiên bản, không tự dùng `npm audit fix --force`.

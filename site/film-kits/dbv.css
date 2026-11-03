@@ -1,0 +1,77 @@
+/* film kit "dbv": see dist/film-kits/dbv.js. The screens of the Dashboard video (sample data only); the Looker Studio window comes from the library "lwin" (lw-), the sheet and the document from "gdocs" (gd-). Prefix db-. Theme-free like film-stage.css. */
+.db-w .lw-sheet{padding-bottom:46px}
+.db-w .lw-sc b{font-size:21px}
+.db-w .lw-sc small.db-or{color:#b06000}
+.db-w .lw-sc.dbw{border-color:#f29900;box-shadow:0 0 0 2px #f2990033}
+.db-w .lw-sc.dbw.off{border-color:#e3e5e8;box-shadow:none}
+.db-w .lw-nt{transition:opacity .5s ease,transform .55s cubic-bezier(.2,.8,.2,1),background .3s,color .3s}
+.db-w .lw-nt.good{background:#e6f4ea;color:#137333}
+.db-ord .lw-lf{width:106px}
+.db-ord .lw-rt{width:142px}
+.db-ord .lw-sc b{font-size:16px}
+.db-hd{flex:none;display:flex;align-items:baseline;gap:10px}
+.db-hd b{font-size:15px;font-weight:500}
+.db-hd small{color:#5f6368;font-size:10px}
+.db-bar{flex:none;display:flex;align-items:center;gap:8px;height:36px;padding:0 10px;border-bottom:1px solid #e3e5e8;background:#fff}
+.db-bar small{color:#5f6368;font-size:9.5px}
+.db-role{font-size:15px;font-weight:500}
+.db-line{margin:0;min-height:16px;color:#5f6368;font-size:11px}
+
+/* the board nobody can read: eight tiles and the note of the owner */
+.db-g{flex:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:84px;gap:8px}
+.db-g .lw-ch{justify-content:center;min-height:0;overflow:hidden}
+.db-num{font-size:20px;font-weight:400;line-height:1.2;white-space:nowrap}
+.db-sticky{position:absolute;left:18px;bottom:58px;z-index:2;width:262px;display:flex;flex-direction:column;gap:4px;padding:9px 12px;border-radius:2px;background:#fff59d;color:#3c3a00;font-size:10.5px;box-shadow:0 3px 10px #0004;transition:opacity .5s ease,transform .55s cubic-bezier(.2,.8,.2,1)}
+.db-sticky b{font-size:10px;font-weight:700;letter-spacing:.02em}
+.db-sticky span::before{content:"• "}
+
+/* the text box under the board and the fields of a form */
+.db-tx{flex:none;display:flex;flex-direction:column;gap:6px;padding:8px 10px;border:1.5px dashed transparent;border-radius:4px;color:#3c4043;font-size:10.5px;transition:opacity .5s ease,transform .55s cubic-bezier(.2,.8,.2,1),border-color .3s,background .3s}
+.db-tx small{color:#5f6368;font-size:9.5px}
+.db-tx.cur{border-color:#1a73e8;background:#f8fbff}
+.db-tx .db-ty{min-height:29px;padding:0;border:0;background:none;font-size:10.5px;white-space:normal}
+.db-fds{display:flex;flex-direction:column;gap:8px}
+.db-fd{display:flex;flex-direction:column;gap:3px}
+.db-fd em{color:#5f6368;font-size:9.5px;font-style:normal}
+.db-ty{display:block;min-height:27px;padding:6px 9px;overflow:hidden;border:1px solid var(--bd,#dadce0);border-radius:4px;background:#fff;font-size:11px;white-space:nowrap;transition:border-color .3s}
+.db-ty.typing{border-color:#1a73e8}
+.db-ty.typing::after{content:"";display:inline-block;width:1px;height:12px;margin-left:1px;background:#202124;vertical-align:-2px}
+
+/* the rules of the alerts and the mail, inside the paper of a document */
+.db-dt{margin:0;font-size:17px;font-weight:500}
+.db-dp{margin:0;color:#5f6368;font-size:11px}
+.db-ds{margin:8px 0 0;font-size:12.5px;font-weight:600}
+.db-rt{display:flex;flex-direction:column;border:1px solid #dadce0;border-radius:3px}
+.db-rr{display:grid;grid-template-columns:1.25fr 1.35fr 1fr;gap:10px;padding:7px 9px;border-bottom:1px solid #eceff1;font-size:11px;transition:opacity .5s ease,transform .55s cubic-bezier(.2,.8,.2,1),background .3s}
+.db-rr:last-child{border-bottom:0}
+.db-rr.hd{background:#f1f3f4;font-weight:600}
+.db-rr.cur{background:#e8f0fe}
+.db-rr.cur.off{background:none}
+.db-mail{display:flex;flex-direction:column;border:1px solid #dadce0;border-radius:6px;box-shadow:0 1px 3px #0002;transition:opacity .5s ease,transform .55s cubic-bezier(.2,.8,.2,1)}
+.db-mail p{margin:0;display:grid;grid-template-columns:84px 1fr;gap:8px;padding:7px 10px;border-bottom:1px solid #eceff1;font-size:11px;transition:background .3s}
+.db-mail p:last-child{border-bottom:0}
+.db-mail em{color:#5f6368;font-style:normal}
+.db-mail p.cur{background:#e8f0fe}
+
+/* the Analytics window: the top bar, the rail, the page of insights */
+.db-ga{--a:#1a73e8}
+.db-gt{flex:none;display:flex;align-items:center;gap:10px;height:34px;padding:0 12px;border-bottom:1px solid #e3e5e8;background:#fff}
+.db-gt b{color:#e37400;font-size:13px;font-weight:500}
+.db-pr{padding:3px 10px;border-radius:4px;background:#f1f3f4;color:#3c4043;font-size:10px;white-space:nowrap}
+.db-gs{display:flex;align-items:center;gap:6px;width:150px;height:20px;padding:0 10px;border-radius:10px;background:#f1f3f4;color:#5f6368;font-size:10px}
+.db-rail{flex:none;width:44px;display:flex;flex-direction:column;align-items:center;gap:6px;padding-top:10px;border-right:1px solid #e3e5e8;background:#fff}
+.db-nv{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;color:#5f6368}
+.db-nv .at-i,.db-nv .pf-i{width:16px;height:16px}
+.db-nv.cur{background:#fde7c0;color:#b06000}
+.db-gm{flex:1;min-width:0;display:flex;flex-direction:column;gap:10px;padding:14px 16px;background:#f8f9fa}
+.db-gh{flex:none;display:flex;align-items:center;gap:8px}
+.db-gh b{font-size:15px;font-weight:500}
+.db-gc{flex:none;display:flex;flex-direction:column;gap:6px;padding:10px 12px;border:1px solid #e3e5e8;border-radius:6px;background:#fff}
+.db-gc h6{margin:0;color:#5f6368;font-size:10px;font-weight:500}
+.db-sl{position:relative;height:44px}
+.db-sl>*{position:absolute;left:0;right:0;top:0}
+.db-em{display:grid;place-items:center;height:44px;color:#80868b;font-size:11px;transition:opacity .4s ease}
+.db-em.off{opacity:0!important}
+.db-ir{display:grid;grid-template-columns:1.4fr 1fr auto;align-items:center;gap:10px;height:34px;padding:0 8px;border-bottom:1px solid #eceff1;font-size:11px;transition:opacity .5s ease,transform .55s cubic-bezier(.2,.8,.2,1)}
+.db-ir b{font-weight:500}
+@media (prefers-reduced-motion:reduce){.db-sticky,.db-tx,.db-rr,.db-mail,.db-mail p,.db-ty,.db-em,.db-ir,.db-w .lw-nt{transition:none}}

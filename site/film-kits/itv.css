@@ -1,0 +1,116 @@
+/* film kit "itv": see dist/film-kits/itv.js. The screens of the Data Integration video (sample data only); the sheets and the documents come from the library "gdocs" (gd-); the windows of the CRM and of the slides are drawn here. Prefix it-. Theme-free like film-stage.css. */
+.it-pg{position:absolute;inset:0;display:flex;flex-direction:column;overflow:hidden;background:#fff;color:#202124;font-family:Roboto,"Segoe UI",Arial,sans-serif;font-size:11px;line-height:1.35}
+.it-row{flex:1;min-height:0;display:flex}
+.it-sp{flex:1;min-width:0}
+
+/* the window of the CRM */
+.it-ct{flex:none;display:flex;align-items:center;gap:10px;height:42px;padding:0 14px;background:#0f766e;color:#fff}
+.it-ct b{font-size:13px;font-weight:600;white-space:nowrap}
+.it-ct .at-i,.it-ct .pf-i{width:16px;height:16px;color:#d5f0ec}
+.it-cl{display:grid;place-items:center;flex:none;width:24px;height:24px;border-radius:6px;background:#fff;color:#0f766e;font-size:12px;font-style:normal;font-weight:800}
+.it-cs{flex:0 1 240px;display:flex;align-items:center;gap:8px;height:26px;margin-left:12px;padding:0 12px;border-radius:13px;background:#ffffff26;color:#e6f6f4;font-size:10.5px;white-space:nowrap;overflow:hidden}
+.it-cs .at-i,.it-cs .pf-i{width:13px;height:13px}
+.it-av{display:grid;place-items:center;flex:none;width:22px;height:22px;border-radius:50%;background:#fff;color:#0f766e;font-size:10px;font-style:normal;font-weight:700}
+.it-cn{flex:none;width:130px;display:flex;flex-direction:column;gap:2px;padding:10px 6px;border-right:1px solid #e0e3e7;background:#f7f9fa}
+.it-ni{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:6px;color:#3c4043;font-size:10.5px;white-space:nowrap}
+.it-ni .at-i,.it-ni .pf-i{width:14px;height:14px;flex:none}
+.it-ni.cur{background:#d9f0ed;color:#0b5f58;font-weight:600}
+.it-m{position:relative;flex:1;min-width:0;display:flex;flex-direction:column;gap:12px;padding:14px 16px;overflow:hidden;background:#fff}
+.it-hd{flex:none;display:flex;align-items:center;gap:8px}
+.it-hd>b{font-size:17px;font-weight:500}
+.it-tt{display:flex;flex-direction:column;gap:1px}
+.it-tt b{font-size:17px;font-weight:500}
+.it-tt small{color:#5f6368;font-size:10.5px}
+.it-bt{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border:1px solid #dadce0;border-radius:6px;background:#fff;color:#3c4043;font-size:10.5px;font-weight:500;white-space:nowrap}
+.it-bt.p{border-color:#0f766e;background:#0f766e;color:#fff}
+.it-bt .at-i,.it-bt .pf-i{width:12px;height:12px}
+.it-tb{flex:none;border:1px solid #dadce0;border-radius:6px;background:#fff;overflow:hidden}
+.it-tr{display:grid;grid-template-columns:var(--cols);align-items:center;gap:8px;min-height:40px;padding:0 12px;border-bottom:1px solid #eceff1;font-size:11px;transition:opacity .5s ease,transform .55s cubic-bezier(.2,.8,.2,1),background .3s}
+.it-tr:last-child{border-bottom:0}
+.it-tr>span{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.it-tr.warn{background:#fef7e0}
+.it-th{min-height:32px;background:#f8f9fa;color:#5f6368;font-size:10px;font-weight:600}
+.it-no{color:#b06000;font-size:11px;font-style:normal;font-weight:600}
+.it-how{color:#5f6368;font-size:10px}
+.it-sticky{margin:14px 0 0 26px;width:290px;display:flex;flex-direction:column;gap:4px;padding:10px 13px;border-radius:2px;background:#fff59d;color:#3c3a00;font-size:10.5px;box-shadow:0 3px 10px #0004;transition:opacity .5s ease,transform .55s cubic-bezier(.2,.8,.2,1)}
+.it-sticky b{font-size:10px;font-weight:700;letter-spacing:.02em}
+.it-sticky span::before{content:"• "}
+
+/* the card of the new customer and the lines of the rules: a label on the left, the value on the right */
+.it-cd{display:flex;flex-direction:column;gap:2px;max-width:480px;padding:12px 14px;border:1px solid #dadce0;border-radius:8px;background:#fff}
+.it-cd h4{margin:0 0 6px;font-size:12px;font-weight:600}
+.it-fd{display:grid;grid-template-columns:118px 1fr;align-items:center;gap:8px;min-height:36px;padding:2px 8px;border-radius:4px;transition:opacity .5s ease,transform .55s cubic-bezier(.2,.8,.2,1),background .3s}
+.it-fd em{color:#5f6368;font-size:10.5px;font-style:normal}
+.it-fd b{min-height:16px;font-size:11.5px;font-weight:500}
+.it-fd.cur{background:#e6f4f1}
+.it-fd.cur.off{background:none}
+.it-in .it-fd b{padding:7px 9px;border:1px solid #dadce0;border-radius:4px;background:#fff}
+.it-in .it-fd.cur b{border-color:#0f766e;background:#f1faf8}
+.it-in .it-fd.cur.off b{border-color:#dadce0;background:#fff}
+.it-fl{display:flex;flex-direction:column;border:1px solid #dadce0;border-radius:3px}
+.it-fl .it-fd{grid-template-columns:132px 1fr;min-height:0;padding:9px 10px;border-radius:0;border-bottom:1px solid #eceff1}
+.it-fl .it-fd:last-child{border-bottom:0}
+.it-fl .it-fd.cur{background:#e8f0fe}
+.it-fl .it-fd.cur.off{background:none}
+.it-fl .it-fd b{font-size:11px}
+.it-stop{margin-top:6px;border-color:#f0c36d;transition:opacity .5s ease,transform .55s cubic-bezier(.2,.8,.2,1)}
+.it-sth{margin:0;padding:7px 10px;background:#fef7e0;border-bottom:1px solid #f0c36d;font-size:11px;font-weight:600;color:#7a4a00;transition:opacity .5s ease,transform .55s cubic-bezier(.2,.8,.2,1)}
+
+/* inside the paper of a document: the title, the table, the tiles and the line of the rule */
+.it-dc{margin:0;font-size:17px;font-weight:500}
+.it-dp{margin:0;color:#5f6368;font-size:11px}
+.it-rt{display:flex;flex-direction:column;border:1px solid #dadce0;border-radius:3px}
+.it-rr{display:grid;grid-template-columns:1.2fr 1.5fr .9fr;gap:10px;align-items:center;padding:7px 9px;border-bottom:1px solid #eceff1;font-size:11px;transition:opacity .5s ease,transform .55s cubic-bezier(.2,.8,.2,1),background .3s}
+.it-rr.it-r3{grid-template-columns:1.4fr 1fr 1fr}
+.it-rr:last-child{border-bottom:0}
+.it-rr.hd{background:#f1f3f4;font-weight:600}
+.it-rr.cur{background:#e8f0fe}
+.it-rr.cur.off{background:none}
+.it-code{font-family:Consolas,"Roboto Mono",monospace;font-size:10.5px}
+.it-rule{margin:8px 0 0;padding:8px 12px;border-left:3px solid #1a73e8;background:#f8fbff;font-size:11.5px;transition:opacity .5s ease,transform .55s cubic-bezier(.2,.8,.2,1),background .3s}
+.it-rule.cur{background:#e8f0fe}
+.it-kp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.it-kt{display:flex;flex-direction:column;gap:2px;padding:9px 11px;border:1px solid #dadce0;border-radius:8px;background:#fff;transition:opacity .5s ease,transform .55s cubic-bezier(.2,.8,.2,1),border-color .3s,box-shadow .3s}
+.it-kt em{color:#5f6368;font-size:10px;font-style:normal}
+.it-kt b{font-size:21px;font-weight:400;line-height:1.2}
+.it-kt.cur{border-color:#f0a30a;box-shadow:0 0 0 2px #f0a30a44}
+.it-kt.cur.off{border-color:#dadce0;box-shadow:none}
+
+/* the slide: the pages on the left, the slide with three boxes and two arrows, the notes of the speaker under it */
+.it-sd{background:#fff}
+.it-sh{flex:none;display:flex;align-items:center;gap:10px;height:46px;padding:0 12px;border-bottom:1px solid #dadce0;background:#fff}
+.it-sli{position:relative;flex:none;width:22px;height:28px;border-radius:3px;background:#f4b400}
+.it-sli::after{content:"";position:absolute;left:4px;right:4px;top:10px;bottom:6px;border:2px solid #fff;border-radius:2px}
+.it-stt{display:flex;flex-direction:column;min-width:0}
+.it-stt b{overflow:hidden;font-size:13px;font-weight:400;white-space:nowrap;text-overflow:ellipsis}
+.it-mn{display:flex;gap:10px;color:#3c4043;font-size:10px}
+.it-mn em{font-style:normal;white-space:nowrap}
+.it-shr{padding:6px 14px;border-radius:16px;background:#c2e7ff;color:#001d35;font-size:10.5px;font-weight:500;white-space:nowrap}
+.it-sf{flex:none;width:94px;display:flex;flex-direction:column;gap:10px;padding:12px 10px;border-right:1px solid #dadce0;background:#f8f9fa}
+.it-tn{display:flex;align-items:flex-start;gap:6px;color:#5f6368;font-size:9px}
+.it-tn i{flex:1;aspect-ratio:16/9;border:1px solid #dadce0;border-radius:2px;background:#fff}
+.it-tn.cur i{border:2px solid #f4b400}
+.it-cvw{flex:1;min-width:0;display:flex;flex-direction:column;gap:10px;padding:14px 16px;overflow:hidden;background:#f1f3f4}
+.it-slide{flex:none;display:flex;flex-direction:column;gap:14px;padding:16px 18px;aspect-ratio:16/9;background:#fff;box-shadow:0 1px 4px #0004;overflow:hidden}
+.it-sti{margin:0;font-size:16px;font-weight:500}
+.it-fr{display:flex;align-items:stretch}
+.it-nd{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:3px;padding:11px 6px 10px;border:1.5px solid #9aa0a6;border-radius:10px;background:#fff;text-align:center;transition:opacity .5s ease,transform .55s cubic-bezier(.2,.8,.2,1),border-color .3s,box-shadow .3s}
+.it-nd b{font-size:12px;font-weight:600}
+.it-nd small{color:#5f6368;font-size:9px}
+.it-nd em{margin-top:2px;padding:2px 8px;border-radius:9px;background:#e8f0fe;color:#1967d2;font-size:9px;font-style:normal;white-space:nowrap}
+.it-mid{border-color:#1a73e8;background:#f8fbff}
+.it-nd.cur{border-color:#1a73e8;box-shadow:0 0 0 3px #1a73e840}
+.it-nd.cur.off{box-shadow:none}
+.it-nd.cur.off:not(.it-mid){border-color:#9aa0a6}
+.it-ic{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#e8f0fe;color:#1a73e8}
+.it-ic .at-i,.it-ic .pf-i{width:15px;height:15px}
+.it-ar{flex:none;width:38px;display:flex;align-items:center;transition:opacity .5s ease,transform .55s cubic-bezier(.2,.8,.2,1)}
+.it-ar i{position:relative;flex:1;height:2px;background:#5f6368}
+.it-ar i::after{content:"";position:absolute;right:-1px;top:-4px;border-left:7px solid #5f6368;border-top:5px solid transparent;border-bottom:5px solid transparent}
+.it-jobs{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin:4px 0 0}
+.it-jb{padding:2px 7px;border-radius:9px;background:#d2e3fc;color:#174ea6;font-size:9px;font-weight:500;white-space:nowrap;transition:opacity .5s ease,transform .55s cubic-bezier(.2,.8,.2,1)}
+.it-txs{display:flex;flex-direction:column;gap:6px;max-width:62%}
+.it-tx{margin:0;padding:6px 10px;border-left:3px solid #f4b400;background:#fffbeb;font-size:11px;transition:opacity .5s ease,transform .55s cubic-bezier(.2,.8,.2,1)}
+.it-sn{flex:none;margin:0;padding:10px 12px;border:1px solid #dadce0;background:#fff;color:#80868b;font-size:10.5px}
+.it-win .gd-win{font-size:11px}
+@media (prefers-reduced-motion:reduce){.it-tr,.it-sticky,.it-fd,.it-sth,.it-rr,.it-rule,.it-kt,.it-nd,.it-ar,.it-jb,.it-tx,.it-stop{transition:none}}

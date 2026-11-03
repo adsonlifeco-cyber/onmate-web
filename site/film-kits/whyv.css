@@ -1,0 +1,106 @@
+/* Kit "whyv": the evening on the phone, the results page without the shop, and the goal picker (home-page video "Vì sao phải làm marketing online?").
+   Theme-free like the other kit sheets. Prefix wy-. */
+
+/* ---------- phone: the status bar follows the app that is open ---------- */
+.pf-phone.wy-dk .pf-st{background:#0b0b10;color:#fff}
+.pf-phone.wy-dk.lt .pf-st{background:#fff;color:#202124}
+.pf-phone.wy-dk.lt.zalo .pf-st{background:#0068ff;color:#fff}
+.wy-stack{position:relative;flex:1;min-height:0;overflow:hidden;background:#fff}
+.wy-pg{position:absolute;inset:0;display:flex;flex-direction:column;opacity:0;visibility:hidden;overflow:hidden;background:#fff;transition:opacity .3s ease,visibility 0s .3s}
+.wy-pg.on{opacity:1;visibility:visible;transition:opacity .3s ease,visibility 0s}
+.wy-pg.gone{opacity:0;visibility:hidden;transition:opacity .3s ease,visibility 0s .3s}
+
+/* 20:40 a short video */
+.wy-vid{background:#0b0b10;color:#fff}
+.wy-vtop{position:absolute;z-index:2;left:0;right:0;top:0;display:flex;justify-content:center;gap:18px;padding:8px 0;font-size:13px;font-weight:600;background:linear-gradient(#000a,transparent)}
+.wy-vtop span{opacity:.6}
+.wy-vid .mk-art{position:absolute;inset:0;height:auto;border-radius:0;background:radial-gradient(ellipse at 50% 62%,#6a3b1c 0,#2a160c 46%,#0b0b10 82%)}
+.wy-vid .mk-jar{width:38%;height:30%;bottom:26%;margin-left:-19%}
+.wy-vside{position:absolute;z-index:2;right:10px;bottom:76px;display:flex;flex-direction:column;gap:18px}
+.wy-vside .pf-i{width:28px;height:28px;color:#fff;filter:drop-shadow(0 1px 3px #0008)}
+.wy-vcap{position:absolute;z-index:2;left:12px;right:56px;bottom:22px;display:flex;flex-direction:column;gap:3px;text-shadow:0 1px 4px #000a}
+.wy-vcap b{font-size:14px}
+.wy-vcap span{font-size:12.5px;line-height:1.4}
+.wy-vbar{position:absolute;z-index:2;left:0;right:0;bottom:0;height:3px;background:#ffffff40}
+.wy-vbar i{display:block;width:38%;height:100%;background:#fff}
+
+/* 21:05 Google on the phone */
+.wy-gtop{flex:none;display:flex;justify-content:center;padding:16px 0 8px}
+.wy-sbox{flex:none;display:flex;align-items:center;gap:8px;height:40px;margin:2px 12px 10px;padding:0 12px;border:1px solid #dfe1e5;border-radius:20px;background:#fff;box-shadow:0 1px 5px #20212420;font-size:14px;color:#202124}
+.wy-sbox.focus{box-shadow:0 1px 6px #20212438}
+.wy-sbox .wy-mag{width:17px;height:17px;color:#9aa0a6}
+.wy-sbox .wy-mic{width:18px;height:18px;margin-left:auto;color:#4285f4}
+.wy-typed{overflow:hidden;white-space:nowrap}
+.wy-typed.typing::after{content:"";display:inline-block;width:1px;height:16px;margin-left:1px;vertical-align:-3px;background:#202124;animation:pfblink 1s step-end infinite}
+.wy-rl{flex:1;min-height:0;overflow:hidden;padding:0 14px}
+.wy-r{margin-bottom:14px;padding:6px 6px 8px;border-radius:12px}
+.wy-rs{display:flex;align-items:center;gap:8px;margin-bottom:3px}
+.wy-rs .pf-gf{width:24px;height:24px;font-size:9px}
+.wy-rs b{display:block;font-size:12.5px;font-weight:500;color:#202124;line-height:1.15}
+.wy-rs small{display:block;overflow:hidden;max-width:196px;font-size:10.5px;color:#4d5156;text-overflow:ellipsis;white-space:nowrap}
+.wy-rt{color:#1a0dab;font-size:15.5px;line-height:1.3}
+.wy-rd{margin:2px 0 0;color:#4d5156;font-size:12px;line-height:1.45}
+
+/* 21:20 the shop's profile */
+.wy-photos{flex:none;display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:3px;height:128px}
+.wy-photos .mk-art{height:100%;border-radius:0}
+.wy-sb{flex:none;padding:12px 14px 8px}
+.wy-sn{display:block;font-size:19px;font-weight:500;color:#202124}
+.wy-sb small{display:block;margin:2px 0 6px;color:#5f6368;font-size:12px}
+.wy-open{font-size:12.5px;color:#5f6368}
+.wy-open b{color:#188038;font-weight:600}
+.wy-acts{flex:none;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:4px 8px 6px;padding:8px 0 10px;border-bottom:1px solid #ebebeb}
+.wy-ac{display:flex;flex-direction:column;align-items:center;gap:5px;padding:2px 0;border-radius:10px}
+.wy-ac i{display:grid;place-items:center;width:38px;height:38px;border:1px solid #dadce0;border-radius:50%;color:#1a73e8}
+.wy-ac .pf-i{width:19px;height:19px}
+.wy-ac em{font-size:11px;font-style:normal;color:#1a73e8}
+.wy-sec{flex:none;padding:10px 14px}
+.wy-sec b{display:block;margin-bottom:3px;font-size:13.5px;font-weight:500}
+.wy-sec p{margin:0;color:#4d5156;font-size:12.5px;line-height:1.5}
+
+/* 21:30 Zalo (the chat itself comes from the zalo kit) */
+.wy-chat .zl{flex:1}
+
+/* the timeline beside the phone */
+.wy-side{position:absolute;left:346px;right:24px;top:34px}
+.wy-sh{margin-bottom:16px;color:#fff}
+.wy-sh small{display:block;color:var(--ac,#8ee0ef);font-size:11px;font-weight:700;letter-spacing:.14em}
+.wy-sh b{display:block;margin-top:4px;font-size:19px;font-weight:700;line-height:1.3}
+.wy-tl{position:relative;list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.wy-tl::before{content:"";position:absolute;left:33px;top:20px;bottom:20px;width:2px;background:#ffffff30}
+.wy-ti{position:relative;display:flex;align-items:center;gap:14px;min-height:76px;padding:10px 14px;border:2px solid transparent;border-radius:14px;background:#fff;color:#202124;box-shadow:0 14px 34px #0007}
+.wy-tm{flex:none;display:grid;place-items:center;width:58px;height:30px;border-radius:999px;background:#e8f0fe;color:#1a56c4;font-size:14px;font-weight:700;font-variant-numeric:tabular-nums}
+.wy-ti b{display:block;font-size:15px}
+.wy-ti small{display:block;margin-top:1px;color:#5f6368;font-size:12.5px;line-height:1.4}
+.wy-ti.act{border-color:var(--ac,#1a73e8);box-shadow:0 0 0 7px color-mix(in srgb,var(--ac,#1a73e8) 22%,transparent),0 14px 34px #0007}
+.wy-ti.act .wy-tm{background:var(--ac,#1a73e8);color:#04121a}
+.wy-ti.act.past{border-color:transparent;box-shadow:0 14px 34px #0007;background:#eef1f6}
+.wy-ti.act.past .wy-tm{background:#dfe5f3;color:#4a5a7a}
+
+/* ---------- the results page without the shop ---------- */
+.wy-body{padding-right:24px}
+.wy-body .pf-g{margin-bottom:12px}
+.wy-ghost{position:relative;display:flex;align-items:center;gap:12px;max-width:540px;margin:6px 0 0;padding:12px 14px;border:2px dashed #9aa0a6;border-radius:12px;background:#f8f9fa;color:#5f6368}
+.wy-gi{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#e8eaed;color:#9aa0a6;font-size:11px;font-style:normal;font-weight:700}
+.wy-ghost b{display:block;font-size:14px;font-weight:500;color:#5f6368}
+.wy-ghost small{display:block;font-size:12.5px}
+.wy-gx{margin-left:auto;padding:3px 10px;border-radius:999px;background:#fce8e6;color:#c5221f;font-size:11.5px;font-weight:700;white-space:nowrap}
+
+/* ---------- the goal picker ---------- */
+.wy-gp{position:absolute;left:26px;right:26px;top:34px;bottom:40px;padding:22px 24px 0;border:1px solid #ffffff30;border-radius:22px;background:radial-gradient(ellipse at 18% 0,#2a2f78 0,transparent 60%),linear-gradient(165deg,#141a44,#0a0f2c);box-shadow:0 30px 70px #000a;color:#eef1ff;font-family:"Be Vietnam Pro","Segoe UI",Roboto,Arial,sans-serif}
+.wy-gk{display:block;color:var(--ac,#8ee0ef);font-size:11px;font-weight:700;letter-spacing:.16em}
+.wy-gt{display:block;margin:6px 0 16px;font-size:26px;font-weight:700;line-height:1.2}
+.wy-gt em{font-style:normal;color:var(--ac,#8ee0ef)}
+.wy-gg{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.wy-gc{display:flex;align-items:center;gap:12px;min-height:64px;padding:10px 14px;border:1px solid #ffffff2a;border-radius:16px;background:#ffffff12}
+.wy-go{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:linear-gradient(145deg,#6d6bff,#3d3ab0);color:#fff}
+.wy-go .pf-i{width:20px;height:20px}
+.wy-gc b{flex:1;font-size:14.5px;font-weight:600;line-height:1.3}
+.wy-gc em{font-style:normal;color:#ffffff80}
+.wy-gc.sel{border-color:var(--ac,#8ee0ef);background:color-mix(in srgb,var(--ac,#8ee0ef) 16%,#ffffff10);box-shadow:0 0 0 5px color-mix(in srgb,var(--ac,#8ee0ef) 20%,transparent)}
+.wy-gc.sel em{color:var(--ac,#8ee0ef)}
+.wy-gr{margin-top:16px;padding:14px 18px;border:1px solid #ffffff2a;border-radius:16px;background:#ffffff0d}
+.wy-gr small{display:block;color:var(--ac,#8ee0ef);font-size:10.5px;font-weight:700;letter-spacing:.14em}
+.wy-gr b{display:block;margin:3px 0;font-size:18px}
+.wy-gr span{display:block;color:#ffffffc0;font-size:13px;line-height:1.5}
+.wy-sam{position:absolute;left:24px;bottom:10px;margin:0}

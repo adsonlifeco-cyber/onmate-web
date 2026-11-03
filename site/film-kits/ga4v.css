@@ -1,0 +1,81 @@
+/* film kit "ga4v": see dist/film-kits/ga4v.js. The parts of the Google Analytics 4 video that the shared windows (dwin.css) do not have: the empty box, the note of the shop, the rule form, the choice of
+   how an event is counted, DebugView and the bars of the funnel. Sample data only. Prefix g4-. Theme-free like film-stage.css. */
+.g4-two{flex:none;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:8px}
+.g4-col{display:flex;flex-direction:column;gap:5px;min-width:0}
+.g4-sh{font-size:11.5px;font-weight:500}
+.g4-flat{flex:none}
+.g4-flat .dw-tb{border:0;border-radius:0}
+
+/* the box that has nothing to show, and the note of the shop */
+.g4-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:128px;padding:14px;color:#5f6368;text-align:center}
+.g4-empty .at-i{width:22px;height:22px;color:#bdc1c6}
+.g4-empty b{color:#3c4043;font-size:11px;font-weight:500}
+.g4-empty small{font-size:10px}
+.g4-sticky{margin-top:6px;align-self:flex-start;display:flex;flex-direction:column;gap:3px;width:290px;padding:8px 11px;border-radius:3px;background:#fff3a8;box-shadow:0 2px 8px #0003;color:#4a3d00;font-size:10.5px}
+.g4-sticky b{font-size:10px;letter-spacing:0}
+.g4-sticky span::before{content:"– "}
+
+/* the comment in the sheet of the plan */
+.g4-cm{position:absolute;left:14px;top:420px;z-index:3;display:flex;gap:8px;width:300px;padding:8px 10px;border-radius:8px;background:#fff;box-shadow:0 1px 3px rgba(60,64,67,.3),0 4px 8px 3px rgba(60,64,67,.15);font-size:11px;line-height:1.35}
+.g4-cm b{display:block;font-size:11.5px}
+.g4-cm span{color:#3c4043}
+.g4-av{flex:none;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#e37400;color:#fff;font-size:10.5px;font-style:normal;font-weight:500}
+
+/* Admin > Events > Create event */
+.g4-conds{flex:1;display:flex;flex-direction:column;gap:5px;min-width:0}
+.g4-cond{display:grid;grid-template-columns:26px 1fr 52px 1.2fr;align-items:center;gap:6px}
+.g4-cond i{color:#5f6368;font-size:10px;font-style:normal}
+.g4-cp{display:flex;align-items:center;gap:8px;font-size:10.5px}
+.g4-act{display:flex;justify-content:flex-end;gap:8px}
+.g4-toast{position:absolute;left:0;right:0;bottom:18px;z-index:4;display:flex;align-items:center;gap:7px;width:max-content;margin:0 auto;padding:8px 14px;border-radius:6px;background:#323232;color:#fff;font-size:10.5px}
+.g4-toast .at-i{color:#8fdc9f}
+.g4-sel{flex:1;display:flex;align-items:center;justify-content:space-between;gap:6px;padding-right:6px;border:1px solid #dadce0;border-radius:5px}
+.g4-sel .dw-fd{border:0}
+
+/* how a key event is counted */
+.g4-opts{display:flex;flex-direction:column;gap:7px}
+.g4-opt{display:flex;align-items:flex-start;gap:9px;padding:8px 10px;border:1px solid #dadce0;border-radius:7px;font-size:11px;transition:background .3s,border-color .3s}
+.g4-opt i{flex:none;position:relative;width:14px;height:14px;margin-top:1px;border:2px solid #80868b;border-radius:50%;transition:border-color .3s}
+.g4-opt i::after{content:"";position:absolute;inset:2px;border-radius:50%;background:#1a73e8;opacity:0;transition:opacity .3s}
+.g4-opt span{display:flex;flex-direction:column;gap:1px}
+.g4-opt b{font-weight:500}
+.g4-opt small{color:#5f6368;font-size:10px}
+.g4-opt.on i,.g4-opt.pick i{border-color:#1a73e8}
+.g4-opt.on i::after,.g4-opt.pick i::after{opacity:1}
+.g4-opt.look{background:#f1f3f4}
+.g4-opt.pick{border-color:#1a73e8;background:#e8f0fe}
+.g4-opt.off{background:transparent}
+
+/* the product page: the event that leaves with the press */
+.g4-ev{position:absolute;left:22px;bottom:16px;z-index:3;display:flex;align-items:center;gap:7px;padding:7px 12px;border-radius:7px;background:#1e2430;color:#fff;font-size:10.5px;box-shadow:0 6px 20px #0004}
+.g4-ev .at-i{color:#f9ab00}
+.g4-ev code{font-family:"Roboto Mono",Consolas,"Courier New",monospace;color:#fdd663}
+
+/* DebugView: the stream of events and the parameters of the one that is chosen */
+.g4-dbg{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:8px}
+.g4-st{display:flex;flex-direction:column;border:1px solid #dadce0;border-radius:8px;background:#fff;overflow:hidden}
+.g4-es{display:flex;align-items:center;gap:9px;min-height:28px;padding:0 11px;border-bottom:1px solid #eef0f2;font-size:11px;transition:background .3s,opacity .5s ease,transform .55s cubic-bezier(.2,.8,.2,1)}
+.g4-es em{flex:none;color:#5f6368;font-size:10px;font-style:normal}
+.g4-es b{font-family:"Roboto Mono",Consolas,"Courier New",monospace;font-size:10.5px;font-weight:500}
+.g4-es.pick{background:#e8f0fe}
+.g4-pp{display:flex;flex-direction:column;align-content:flex-start;border:1px solid #dadce0;border-radius:8px;background:#fff;overflow:hidden}
+.g4-ph{display:flex;align-items:center;justify-content:space-between;min-height:28px;padding:0 11px;border-bottom:1px solid #eef0f2;font-size:11.5px}
+.g4-ph b{font-family:"Roboto Mono",Consolas,"Courier New",monospace;font-weight:500}
+.g4-ph span{color:#5f6368;font-size:10px}
+.g4-pr{display:grid;grid-template-columns:78px minmax(0,1fr);gap:8px;align-items:center;min-height:26px;padding:0 11px;border-bottom:1px solid #eef0f2;font-size:10.5px;transition:background .3s,opacity .5s ease,transform .55s cubic-bezier(.2,.8,.2,1)}
+.g4-pr em{color:#5f6368;font-style:normal}
+.g4-pr span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.g4-pr.cur{background:#fff3c4}
+
+/* the funnel: a bar for each step */
+.g4-fb{display:flex;flex-direction:column;gap:2px;padding:6px 10px}
+.g4-fr{display:grid;grid-template-columns:150px minmax(0,1fr) 46px 46px;align-items:center;gap:9px;min-height:40px;padding:0 8px;border-radius:6px;font-size:10.5px;transition:background .3s,opacity .5s ease,transform .55s cubic-bezier(.2,.8,.2,1)}
+.g4-fr.cur{background:#fef7e0}
+.g4-fn{overflow:hidden;color:#3c4043;text-overflow:ellipsis;white-space:nowrap}
+.g4-fw{display:block;height:16px;border-radius:3px;background:#eef0f2;overflow:hidden}
+.g4-fw u{display:block;height:100%;width:var(--w);border-radius:3px;background:#8ab4f8;text-decoration:none}
+.g4-fw u.o{background:#f29900}.g4-fw u.g{background:#34a853}
+.g4-fr b{text-align:right;font-weight:500}
+.g4-fr small{color:#5f6368;font-size:9.5px;text-align:right}
+
+@media (prefers-reduced-motion:reduce){.g4-opt,.g4-opt i,.g4-opt i::after,.g4-es,.g4-pr,.g4-fr{transition:none}}

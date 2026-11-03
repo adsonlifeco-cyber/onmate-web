@@ -1,0 +1,96 @@
+/* Film kit "ttv": the screens of the data-and-technology video. Built on sdoc, gdocs and atoms; only what those do not give. Prefix mo-. */
+/* every block that comes in with tl.at and has a state of its own lists the transitions of both */
+.mo-fr,.mo-df,.mo-sc,.mo-ft,.mo-fd,.mo-oc,.mo-qq{transition:opacity .5s ease,transform .55s cubic-bezier(.2,.8,.2,1),background .3s,box-shadow .3s,border-color .3s}
+/* a bar of facts laid over the bottom of a sheet */
+.mo-sum{position:absolute;left:34px;right:12px;bottom:32px;z-index:3;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:7px 10px;border:1px solid #dadce0;border-radius:9px;background:#fff;box-shadow:0 3px 10px #0003;color:#3c4043;font-size:11px}
+.mo-st{display:inline-flex;align-items:center;gap:4px;padding:2px 10px;border-radius:999px;background:#f1f3f4;color:#3c4043;font-size:11px;white-space:nowrap}
+.mo-st b{font-weight:700;color:#202124}
+.mo-st.warn{background:#fef7e0;color:#7a4a00}.mo-st.warn b{color:inherit}
+.gd-pg .gd-r .gd-c.mo-lo,.gd-pg .gd-r.cur .gd-c.mo-lo,.gd-pg .gd-r.cur.gone .gd-c.mo-lo{background:#fef7e0;color:#7a4a00;font-weight:600}
+.mo-meta{margin:0;color:#5f6368;font-size:10.5px}
+.gd-paper .sy-tb,.gd-paper .sy-bx,.mo-meta,.mo-df{flex:none}
+.mo-sx{gap:6px}
+.mo-sg,.mo-fg,.mo-og,.mo-wr{flex:none}
+.mo-kp{display:inline-flex;align-items:center;gap:5px;color:#3c4043;font-size:10px;font-weight:600;white-space:nowrap}
+
+/* the situation: a shared folder, and three people asking which table is right */
+.mo-dr{position:absolute;inset:0;display:flex;flex-direction:column;background:#fff}
+.mo-dh{flex:none;display:flex;align-items:center;gap:9px;height:38px;padding:0 14px;border-bottom:1px solid #dadce0;color:#202124;font-size:13px}
+.mo-dh b{font-weight:700}
+.mo-di{display:grid;place-items:center;width:24px;height:24px;border-radius:6px;background:#e8eaff;color:#3f4bbf}.mo-di .at-i{width:14px;height:14px}
+.mo-db{flex:1;min-height:0;display:flex;flex-direction:column}
+.mo-db>*{flex:none}
+.mo-th{display:grid;grid-template-columns:30px minmax(0,1fr) 78px 112px;align-items:center;gap:8px;height:24px;padding:0 14px;border-bottom:1px solid #eceff1;color:#80868b;font-size:9.5px;font-weight:700;letter-spacing:.03em;text-transform:uppercase}
+.mo-fl{display:flex;flex-direction:column}
+.mo-fr{display:grid;grid-template-columns:30px minmax(0,1fr) 78px 112px;align-items:center;gap:8px;height:30px;padding:0 14px;border-bottom:1px solid #eceff1;background:#fff;color:#202124;font-size:12px}
+.mo-fr b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mo-fr em{font-style:normal;color:#5f6368;font-size:11px}
+.mo-fi{display:grid;place-items:center;width:22px;height:22px;border-radius:5px;background:#f1f3f4;color:#5f6368}.mo-fi .at-i{width:13px;height:13px}
+.mo-fr.cur{background:#e8f0fe;box-shadow:inset 3px 0 0 #1a73e8}.mo-fr.cur.off{background:#fff;box-shadow:none}
+.mo-cb{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px;padding:10px 16px 34px;border-top:1px solid #dadce0;background:#e9edf3;overflow:hidden}
+.mo-cb>*{flex:none}
+.mo-bub{display:flex;align-items:flex-start;gap:8px;max-width:88%}
+.mo-bt{padding:5px 12px 6px;border-radius:10px;background:#fff;box-shadow:0 1px 1px #0001;color:#202124}
+.mo-bt small{display:flex;align-items:center;color:#5f6368;font-size:10px}.mo-bt small b{color:#202124;font-weight:700}
+.mo-bt p{margin:1px 0 0;font-size:12px;line-height:1.35}
+.mo-no{align-self:flex-end;display:flex;align-items:center;gap:5px;padding:4px 11px;border:1px dashed #d93025;border-radius:999px;background:#fff;color:#c5221f;font-size:11px;font-weight:700}.mo-no .at-i{width:12px;height:12px}
+
+/* the card of one question / of the decision (a document) */
+.mo-df{display:flex;gap:14px;align-items:flex-start;padding:30px 16px;border:1px solid #dadce0;border-radius:8px;background:#fff;color:#202124}
+.mo-df b{flex:none;width:92px;color:#3f4bbf;font-size:12px;font-weight:700}
+.mo-df p{margin:0;font-size:13.5px;line-height:1.4}.gd-paper .mo-df+.sy-bx,.gd-paper .mo-df~.sy-bx{padding:14px 14px;font-size:12.5px}
+.mo-df.mo-tall{padding:42px 16px}
+.mo-df.cur{border-color:#1a73e8;box-shadow:0 0 0 2px #1a73e840}.mo-df.cur.off{border-color:#dadce0;box-shadow:none}
+
+/* the whiteboard of four corners */
+.mo-nk{display:block;color:#5f6368;font-size:8.5px;font-weight:700;letter-spacing:.02em}
+.mo-ax{color:#5f6368;font-size:10px;font-weight:600;line-height:1.4}
+
+/* the card of one system (a slide) */
+.mo-sg{display:flex;flex-direction:column;gap:6px}
+.mo-sc{display:flex;gap:10px;align-items:flex-start;padding:12px 10px;border:1px solid #dadce0;border-radius:6px;background:#fff;color:#202124}
+.mo-sc b{flex:none;width:86px;color:#3f4bbf;font-size:10.5px;font-weight:700}
+.mo-sc p{margin:0;font-size:11.5px;line-height:1.4}
+.mo-sc.cur{border-color:#1a73e8;box-shadow:0 0 0 2px #1a73e840}.mo-sc.cur.off{border-color:#dadce0;box-shadow:none}
+.mo-wr{display:flex;flex-wrap:wrap;gap:6px}
+
+/* how an order travels through four systems */
+.mo-fg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:14px}
+.mo-ft{position:relative;display:flex;flex-direction:column;align-items:center;gap:9px;padding:24px 4px 18px;border:1.5px solid #dadce0;border-radius:9px;background:#fff;text-align:center}
+.mo-ft+.mo-ft::before{content:"›";position:absolute;left:-12px;top:50%;margin-top:-10px;color:#80868b;font-size:17px;line-height:1}
+.mo-ft.ok{border-color:#a8dab5;background:#f3fbf5}.mo-ft.warn{border-color:#f5c26b;background:#fffaf0}
+.mo-fn{position:absolute;left:6px;top:4px;color:#80868b;font-size:9.5px;font-weight:700}
+.mo-fc{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#e8eaff;color:#3f4bbf}.mo-fc .at-i{width:15px;height:15px}
+.mo-ft>b{color:#202124;font-size:10.5px;font-weight:700;line-height:1.2}
+.mo-ft.cur{border-color:#5865d8;box-shadow:0 0 0 2px #5865d840}.mo-ft.cur.off{border-color:#dadce0;box-shadow:none}
+.mo-fd{flex:none;display:flex;align-items:center;gap:8px;align-self:flex-start;margin-left:25%;padding:9px 16px 9px 10px;border:1.5px dashed #f29900;border-radius:9px;background:#fff;color:#202124;font-size:10.5px}
+.mo-fd b{display:block;margin-bottom:2px;font-weight:700}
+.mo-fu{color:#f29900;font-size:18px;font-weight:700;line-height:1}
+.mo-fd.cur{border-color:#e37400;box-shadow:0 0 0 2px #e3740040}
+
+/* three options and the effort of each */
+.mo-og{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.mo-oc{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:16px 10px 16px;border:1px solid #dadce0;border-top:3px solid #5865d8;border-radius:8px;background:#fff;color:#202124}
+.mo-oc>b{font-size:12px;font-weight:700;line-height:1.2}
+.mo-oc>small{color:#5f6368;font-size:9.5px;font-weight:700}
+.mo-oc>p{margin:0;font-size:10.5px;line-height:1.3;color:#3c4043}
+.mo-dt{display:flex;gap:3px}
+.mo-dt i{display:block;width:11px;height:11px;border-radius:50%;background:#e3e5e8}.mo-dt i.mo-fl2{background:#5865d8}
+.mo-or{display:flex;flex-direction:column;align-items:flex-start;gap:5px}
+.mo-oc .sy-ch{padding:0 7px;font-size:9px}.mo-oc .mo-kp{font-size:9.5px}
+.mo-oc.cur{border-color:#1a73e8;border-top-color:#1a73e8;box-shadow:0 0 0 2px #1a73e840}.mo-oc.cur.off{border-color:#dadce0;border-top-color:#5865d8;box-shadow:none}
+
+/* the three questions to every supplier (a draft message) */
+.mo-ml{position:absolute;inset:0;display:flex;flex-direction:column;background:#fff}
+.mo-mh{flex:none;display:flex;flex-direction:column}
+.mo-mr{display:flex;align-items:center;gap:7px;padding:9px 16px;border-bottom:1px solid #eceff1;color:#202124;font-size:12.5px}
+.mo-mr small{width:46px;color:#80868b;font-size:10.5px}
+.mo-mr b{font-weight:700}
+.mo-mb{flex:1;min-height:0;display:flex;flex-direction:column;gap:14px;padding:18px 16px 34px;overflow:hidden}
+.mo-mb>*{flex:none}
+.mo-qq{display:flex;gap:12px;align-items:flex-start;padding:17px 14px;border:1px solid #dadce0;border-radius:8px;background:#fff;color:#202124}
+.mo-qn{flex:none;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#e8eaff;color:#3f4bbf;font-size:11px;font-weight:700}
+.mo-qq small{display:block;margin-bottom:2px;color:#3f4bbf;font-size:10px;font-weight:700;letter-spacing:.03em;text-transform:uppercase}
+.mo-qq p{margin:0;font-size:13px;line-height:1.4}
+.mo-qq.cur{border-color:#1a73e8;box-shadow:0 0 0 2px #1a73e840}.mo-qq.cur.off{border-color:#dadce0;box-shadow:none}
+.mo-sn{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#5f6368;font-size:11px}

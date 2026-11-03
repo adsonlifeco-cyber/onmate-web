@@ -1,0 +1,129 @@
+/* film kit "bav": see dist/film-kits/bav.js. The screens of the Automatic Reports video (sample data only); the Looker Studio window comes from the library "lwin" (lw-), the sheets and the document from "gdocs" (gd-); the windows of Gmail, Apps Script and Drive are drawn here. Prefix ba-. Theme-free like film-stage.css. */
+.ba-w .lw-sheet{padding-bottom:46px}
+.ba-w .lw-sc b{font-size:21px}
+.ba-w .lw-sc small{color:#5f6368}
+.ba-w .lw-nt{transition:opacity .5s ease,transform .55s cubic-bezier(.2,.8,.2,1),background .3s,box-shadow .3s}
+.ba-w .lw-nt.cur{box-shadow:0 0 0 2px #f2990055}
+.ba-late b{font-size:17px;color:#b06000}
+.ba-w .ba-late small{color:#b06000}
+
+/* the fields of the dialog that sets the schedule */
+.ba-fr{display:grid;grid-template-columns:92px 1fr;align-items:center;gap:8px;padding:2px 0;transition:opacity .5s ease,transform .55s cubic-bezier(.2,.8,.2,1)}
+.ba-fr em{color:#5f6368;font-size:10px;font-style:normal}
+.ba-fr b{padding:6px 9px;border:1px solid #dadce0;border-radius:4px;background:#fff;font-size:10.5px;font-weight:500;transition:border-color .3s,background .3s,color .3s}
+.ba-fr.cur b{border-color:#1a73e8;background:#e8f0fe;color:#1967d2}
+.ba-fr.cur.off b{border-color:#dadce0;background:#fff;color:inherit}
+
+.ba-toast{position:absolute;left:14px;bottom:50px;z-index:6;padding:9px 16px;border-radius:4px;background:#323232;color:#fff;font-size:11px;box-shadow:0 3px 8px #0005;transition:opacity .5s ease,transform .55s cubic-bezier(.2,.8,.2,1)}
+
+/* the windows of Gmail, Apps Script and Drive */
+.ba-ad{--bn:#d3e3fd;--bc:#001d35;background:#fff;color:#202124;font-size:11px}
+.ba-ad.ba-g{background:#f6f8fc}
+.ba-ad.ba-s{--bn:#e8f0fe;--bc:#1967d2;background:#fff}
+.ba-sp{flex:1;min-width:0}
+.ba-gt{flex:none;display:flex;align-items:center;gap:10px;height:42px;padding:0 12px}
+.ba-g .ba-gt{background:#f6f8fc}
+.ba-gt b{font-size:15px;font-weight:400;color:#5f6368;white-space:nowrap}
+.ba-gt .at-i,.ba-gt .pf-i{width:16px;height:16px;color:#5f6368}
+.ba-gl{display:grid;place-items:center;width:24px;height:18px;border-radius:3px;background:#fff;box-shadow:inset 0 0 0 1px #dadce0;color:#ea4335;font-size:14px;font-style:normal;font-weight:700;line-height:1}
+.ba-dl{flex:none;width:22px;height:19px;background:linear-gradient(115deg,#0066da 0 34%,#00ac47 34% 67%,#ffba00 67%);clip-path:polygon(50% 0,100% 82%,82% 100%,18% 100%,0 82%)}
+.ba-gs{flex:0 1 300px;display:flex;align-items:center;gap:8px;height:28px;padding:0 12px;border-radius:14px;background:#e9eef6;color:#5f6368;font-size:11px;white-space:nowrap;overflow:hidden}
+.ba-gs .at-i,.ba-gs .pf-i{width:14px;height:14px}
+.ba-gs .ba-q{flex:1;min-width:0;color:#202124}
+.ba-av{display:grid;place-items:center;flex:none;width:22px;height:22px;border-radius:50%;background:#1a73e8;color:#fff;font-size:10px;font-style:normal;font-weight:600}
+.ba-gn,.ba-rl{flex:none;display:flex;flex-direction:column;gap:2px;padding:6px 6px 10px 0}
+.ba-gn{width:132px}
+.ba-rl{width:142px;border-right:1px solid #dadce0;background:#fff}
+.ba-cp{display:flex;align-items:center;gap:8px;margin:0 0 8px 6px;padding:9px 14px;border-radius:14px;background:#c2e7ff;color:#001d35;font-size:11px;font-weight:500;white-space:nowrap}
+.ba-cp .at-i,.ba-cp .pf-i{width:14px;height:14px}
+.ba-cp.ba-mw{background:#fff;box-shadow:0 1px 3px #0004}
+.ba-ni{display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:0 14px 14px 0;color:#3c4043;font-size:10.5px;white-space:nowrap}
+.ba-ni .at-i,.ba-ni .pf-i{width:14px;height:14px;flex:none}
+.ba-ni.cur{background:var(--bn);color:var(--bc);font-weight:600}
+.ba-gm{position:relative;flex:1;min-width:0;display:flex;flex-direction:column;overflow:hidden;background:#fff}
+.ba-g .ba-gm{margin:0 8px 8px 0;border-radius:12px}
+.ba-tl{flex:none;display:flex;align-items:center;gap:12px;height:36px;padding:0 14px;border-bottom:1px solid #eceff1}
+.ba-tl .at-i,.ba-tl .pf-i{width:15px;height:15px;color:#5f6368}
+.ba-cb{display:block;flex:none;width:12px;height:12px;border:1.5px solid #5f6368;border-radius:2px}
+.ba-ml{display:flex;flex-direction:column}
+.ba-mr{display:grid;grid-template-columns:14px 16px 112px 1fr 54px;align-items:center;gap:8px;min-height:42px;padding:0 14px;border-bottom:1px solid #eceff1;font-size:11px;transition:opacity .5s ease,transform .55s cubic-bezier(.2,.8,.2,1),background .3s}
+.ba-mr .at-i,.ba-mr .pf-i{width:15px;height:15px;color:#c4c7c5}
+.ba-sn{overflow:hidden;font-weight:600;white-space:nowrap;text-overflow:ellipsis}
+.ba-sj{overflow:hidden;color:#3c4043;white-space:nowrap;text-overflow:ellipsis}
+.ba-tm{color:#5f6368;font-size:10px;font-style:normal;text-align:right;white-space:nowrap}
+.ba-mr.ba-un .ba-sj{color:#202124;font-weight:600}
+.ba-mr.warn{background:#fef7e0}
+.ba-mr.warn .ba-tm{color:#b06000;font-weight:600}
+.ba-sticky{margin:20px 0 0 26px;width:290px;display:flex;flex-direction:column;gap:4px;padding:10px 13px;border-radius:2px;background:#fff59d;color:#3c3a00;font-size:10.5px;box-shadow:0 3px 10px #0004;transition:opacity .5s ease,transform .55s cubic-bezier(.2,.8,.2,1)}
+.ba-sticky b{font-size:10px;font-weight:700;letter-spacing:.02em}
+.ba-sticky span::before{content:"• "}
+
+/* the mail the receiver sees */
+.ba-ms{flex:1;min-height:0;display:flex;flex-direction:column;gap:12px;padding:14px 22px;overflow:hidden}
+.ba-sb{margin:0;display:flex;align-items:center;gap:10px;padding:2px 4px;border-radius:4px;font-size:16px;font-weight:400;line-height:1.3;transition:opacity .5s ease,transform .55s cubic-bezier(.2,.8,.2,1),background .3s}
+.ba-sb.cur{background:#e8f0fe}
+.ba-sb.cur.off{background:none}
+.ba-lb{flex:none;padding:1px 7px;border-radius:4px;background:#ddd;color:#444;font-size:9.5px;font-weight:500;white-space:nowrap}
+.ba-who{flex:none;display:flex;align-items:center;gap:10px}
+.ba-who>span{flex:1;min-width:0;display:flex;flex-direction:column}
+.ba-who b{font-size:11px;font-weight:600}
+.ba-who small{color:#5f6368;font-size:10px;font-weight:400}
+.ba-who>em{color:#5f6368;font-size:10px;font-style:normal;white-space:nowrap}
+.ba-pic{display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:50%;background:#188038;color:#fff;font-size:13px;font-style:normal;font-weight:600}
+.ba-mb{margin:0;font-size:11.5px}
+.ba-kp{flex:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.ba-kt{display:flex;flex-direction:column;gap:2px;padding:9px 11px;border:1px solid #dadce0;border-radius:8px;background:#fff;transition:opacity .5s ease,transform .55s cubic-bezier(.2,.8,.2,1),border-color .3s,box-shadow .3s}
+.ba-kt em{color:#5f6368;font-size:10px;font-style:normal}
+.ba-kt b{font-size:19px;font-weight:400;line-height:1.2;white-space:nowrap}
+.ba-kt small{color:#5f6368;font-size:9px;line-height:1.35}
+.ba-kt small i{margin-right:4px;color:#5f6368;font-size:8.5px;font-style:normal}
+.ba-kt small i.ba-upn{color:#188038}
+.ba-kt.cur{border-color:#1a73e8;box-shadow:0 0 0 2px #1a73e840}
+.ba-kt.cur.off{border-color:#dadce0;box-shadow:none}
+.ba-ft{margin:0;padding:7px 11px;border-left:3px solid #9aa0a6;background:#f8f9fa;color:#5f6368;font-size:10.5px;transition:opacity .5s ease,transform .55s cubic-bezier(.2,.8,.2,1),background .3s}
+.ba-ft.cur{background:#e8f0fe}
+
+/* the frame of the weekly board, the sources and their days, inside the paper of a document */
+.ba-dc{margin:0;font-size:17px;font-weight:500}
+.ba-dp{margin:0;color:#5f6368;font-size:11px}
+.ba-rt{display:flex;flex-direction:column;border:1px solid #dadce0;border-radius:3px}
+.ba-rr{display:grid;grid-template-columns:1.1fr 1.4fr 1.2fr;gap:10px;align-items:center;padding:7px 9px;border-bottom:1px solid #eceff1;font-size:11px;transition:opacity .5s ease,transform .55s cubic-bezier(.2,.8,.2,1),background .3s}
+.ba-rr:last-child{border-bottom:0}
+.ba-rr.hd{background:#f1f3f4;font-weight:600}
+.ba-rr.cur{background:#e8f0fe}
+.ba-rr.cur.off{background:none}
+.ba-rule{margin:8px 0 0;padding:8px 12px;border-left:3px solid #1a73e8;background:#f8fbff;font-size:11.5px;transition:opacity .5s ease,transform .55s cubic-bezier(.2,.8,.2,1),background .3s}
+.ba-rule.cur{background:#e8f0fe}
+
+/* the run of the functions in Apps Script and the files in Drive */
+.ba-at{flex:none;display:flex;align-items:center;gap:10px;height:40px;padding:0 12px;border-bottom:1px solid #dadce0;background:#fff}
+.ba-at b{font-size:14px;font-weight:500;color:#5f6368;white-space:nowrap}
+.ba-at .at-i,.ba-at .pf-i{width:16px;height:16px;color:#5f6368}
+.ba-sl{display:grid;place-items:center;flex:none;width:22px;height:20px;border-radius:4px;background:#1a73e8;color:#fff;font-size:10px;font-style:normal;font-weight:700;letter-spacing:-.02em}
+.ba-pj{padding:3px 10px;border-radius:12px;background:#f1f3f4;color:#3c4043;font-size:10.5px;white-space:nowrap}
+.ba-ex{flex:1;min-width:0;display:flex;flex-direction:column;gap:12px;padding:14px 16px}
+.ba-eh{margin:0;font-size:18px;font-weight:400}
+.ba-fs{flex:none;display:flex;gap:8px}
+.ba-fp{display:flex;align-items:center;gap:6px;padding:5px 10px;border:1px solid #dadce0;border-radius:4px;background:#fff;font-size:10.5px;white-space:nowrap}
+.ba-fp .at-i,.ba-fp .pf-i{width:12px;height:12px}
+.ba-tb{flex:none;border:1px solid #dadce0;border-radius:6px;background:#fff;overflow:hidden}
+.ba-tr{display:grid;grid-template-columns:var(--cols);align-items:center;gap:8px;min-height:42px;padding:0 12px;border-bottom:1px solid #eceff1;font-size:11px;transition:opacity .5s ease,transform .55s cubic-bezier(.2,.8,.2,1),background .3s}
+.ba-tr:last-child{border-bottom:0}
+.ba-tr>span{min-width:0}
+.ba-tr.cur{background:#e8f0fe}
+.ba-tr.cur.off{background:none}
+.ba-tr.warn{background:#fef7e0}
+.ba-th{min-height:32px;background:#f8f9fa;color:#5f6368;font-size:10px;font-weight:600}
+.ba-fn{font-family:Consolas,"Roboto Mono",monospace;font-size:10.5px}
+.ba-st{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.ba-st::before{content:"";width:8px;height:8px;border-radius:50%;background:#188038}
+.ba-st.ba-bad{color:#c5221f;font-weight:600}
+.ba-st.ba-bad::before{background:#d93025}
+.ba-dv{margin:0 14px}
+.ba-bc{flex:none;display:flex;align-items:center;gap:6px;height:40px;padding:0 14px;font-size:14px;color:#5f6368}
+.ba-bc b{font-weight:500;color:#202124}
+.ba-bc .at-i,.ba-bc .pf-i{width:14px;height:14px}
+.ba-fl{display:flex;align-items:center;gap:9px;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.ba-pdf{display:grid;place-items:center;flex:none;width:18px;height:18px;border-radius:3px;background:#ea4335;color:#fff;font-size:6px;font-style:normal;font-weight:700}
+.ba-pad{display:flex;flex-direction:column;padding:16px 14px 0}
+@media (prefers-reduced-motion:reduce){.ba-toast,.ba-fr,.ba-fr b,.ba-mr,.ba-sticky,.ba-sb,.ba-kt,.ba-ft,.ba-rr,.ba-rule,.ba-tr,.ba-w .lw-nt{transition:none}}

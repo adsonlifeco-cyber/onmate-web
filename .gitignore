@@ -1,0 +1,11 @@
+node_modules/
+build/
+.build-staging/
+.build-previous/
+.wrangler/
+reports/
+.dev.vars*
+.env*
+*.log
+.DS_Store
+Thumbs.db

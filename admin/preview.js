@@ -1,0 +1,2 @@
+CMS.registerPreviewStyle('/admin/preview.css');
+CMS.registerPreviewTemplate('posts',createClass({render:function(){var data=this.props.entry.get('data');var img=data.get('image');return h('article',{className:'article'},h('p',{className:'eyebrow'},'ONMATE JOURNAL'),h('h1',{},data.get('title')),h('p',{className:'excerpt'},data.get('excerpt')),img?h('img',{src:this.props.getAsset(img).toString(),alt:data.get('coverAlt')||''}):null,h('div',{className:'body'},this.props.widgetFor('body')));}}));

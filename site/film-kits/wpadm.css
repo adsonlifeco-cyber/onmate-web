@@ -1,0 +1,83 @@
+/* film kit "wpadm": see dist/film-kits/wpadm.js. The WordPress admin of the made-up site "Nhà Thơm (mẫu)": admin bar, dark menu, title with button, little tabs, list table, notice, box, buttons, pills.
+   Sample data only. Prefix wp-. Theme-free like film-stage.css. */
+
+.wp-site{--ln:#c3c4c7;--bl:#2271b1;--tx:#3c434a;--hd:#1d2327;position:absolute;inset:0;display:flex;flex-direction:column;overflow:hidden;background:#f0f0f1;color:#3c434a;font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:10px;line-height:1.4}
+.wp-site *{box-sizing:border-box}
+.wp-site .at-i,.wp-site .pf-i{flex:none;width:12px;height:12px;fill:currentColor}
+.wp-fl{flex:1}
+
+/* the admin bar and the dark menu */
+.wp-bar{flex:none;display:flex;align-items:center;gap:14px;height:20px;padding:0 8px;background:#1d2327;color:#f0f0f1;font-size:9.5px;white-space:nowrap}
+.wp-bar span{display:flex;align-items:center;gap:5px}
+.wp-bar .at-i,.wp-bar .pf-i{width:11px;height:11px;color:#a7aaad}
+.wp-w{display:grid;place-items:center;width:12px;height:12px;border-radius:50%;background:#a7aaad;color:#1d2327;font-size:8.5px;font-style:normal;font-weight:700}
+.wp-row{flex:1;min-height:0;display:flex}
+.wp-nv{flex:none;width:98px;display:flex;flex-direction:column;padding:6px 0;background:#1d2327}
+.wp-ni{display:flex;align-items:center;gap:6px;height:21px;padding:0 8px;color:#f0f0f1;font-size:10px;white-space:nowrap}
+.wp-ni .at-i,.wp-ni .pf-i{color:#a7aaad}
+.wp-ni.here{background:#2271b1;color:#fff;font-weight:600}
+.wp-ni.here .at-i,.wp-ni.here .pf-i{color:#fff}
+.wp-bub{display:inline-block;min-width:13px;margin-left:auto;padding:0 4px;border-radius:7px;background:#d63638;color:#fff;font-size:8.5px;font-weight:600;line-height:13px;text-align:center;transition:opacity .4s ease,transform .4s ease}
+.wp-bub.gone{opacity:0;transform:scale(.5)}
+
+/* the content: title with button, little tabs */
+.wp-bd{position:relative;flex:1;min-width:0;display:flex;flex-direction:column;gap:7px;padding:9px 12px 10px;overflow:hidden}
+.wp-site.bare{background:#fff}
+.wp-site.bare .wp-bd{padding:0;gap:0}
+.wp-hd{flex:none;display:flex;align-items:center;gap:8px;min-height:22px}
+.wp-hd h1{margin:0;color:#1d2327;font-size:15px;font-weight:400;letter-spacing:0;white-space:nowrap}
+.wp-sub{flex:none;display:flex;flex-wrap:wrap;color:#646970;font-size:10px;white-space:nowrap}
+.wp-su{color:#2271b1}
+.wp-su+.wp-su::before{content:"|";margin:0 6px;color:#a7aaad}
+.wp-su.on{color:#1d2327;font-weight:600}
+.wp-sc{color:#646970;font-weight:400}
+
+/* buttons, fields, check boxes, pills */
+.wp-b{display:inline-flex;align-items:center;justify-content:center;padding:3px 9px;border:1px solid #2271b1;border-radius:3px;background:#f6f7f7;color:#2271b1;font-size:10px;line-height:1.3;white-space:nowrap;transition:background .3s,color .3s,border-color .3s,opacity .5s ease,transform .55s cubic-bezier(.2,.8,.2,1)}
+.wp-b.p,.wp-b.dis.ready{border-color:#2271b1;background:#2271b1;color:#fff}
+.wp-b.dis{border-color:#dcdcde;background:#f6f7f7;color:#a7aaad}
+.wp-b.press{background:#135e96;border-color:#135e96;color:#fff}
+.wp-in{display:inline-flex;align-items:center;min-height:19px;padding:2px 7px;border:1px solid #8c8f94;border-radius:3px;background:#fff;color:#2c3338;font-size:10px;transition:border-color .3s,box-shadow .3s,opacity .5s ease,transform .55s cubic-bezier(.2,.8,.2,1)}
+.wp-in.cur{border-color:#2271b1;box-shadow:0 0 0 1px #2271b1;outline:0}
+.wp-in.cur.off{border-color:#8c8f94;box-shadow:none}
+.wp-ck{position:relative;display:inline-block;flex:none;width:12px;height:12px;border:1px solid #8c8f94;border-radius:2px;background:#fff}
+.wp-ck.on::after{content:"";position:absolute;left:3px;top:0;width:3px;height:7px;border:solid #2271b1;border-width:0 1.6px 1.6px 0;transform:rotate(45deg)}
+.wp-tg{display:inline-block;padding:1px 7px;border-radius:9px;background:#f0f0f1;color:#50575e;font-size:9px;font-weight:600;white-space:nowrap}
+.wp-tg.g{background:#edfaef;color:#007017}
+.wp-tg.o{background:#fcf9e8;color:#8a5a00}
+.wp-tg.r{background:#fcf0f1;color:#b32d2e}
+.wp-tg.b{background:#f0f6fc;color:#0a4b78}
+.wp-tg.b2{background:#f0f6fc;color:#0a4b78}
+.wp-tg.g2{background:#edfaef;color:#007017}
+.wp-tg:empty{display:none}
+
+/* a spot the cursor goes to, lit for a moment */
+.wp-site .cur:not(.wp-in){outline:2px solid #f08a24;outline-offset:1px;transition:outline-color .3s}
+.wp-site .cur.off:not(.wp-in){outline-color:transparent}
+.wp-site .wp-tr.cur{outline-offset:-2px}
+
+/* a notice with a coloured edge, a box */
+.wp-nt{flex:none;display:flex;align-items:center;gap:6px;padding:6px 10px;border:1px solid #c3c4c7;border-left:4px solid #72aee6;background:#fff;color:#3c434a;font-size:10px}
+.wp-nt.is-ok{border-left-color:#00a32a}
+.wp-nt.is-warn{border-left-color:#dba617}
+.wp-nt.is-err{border-left-color:#d63638}
+.wp-nt .at-i,.wp-nt .pf-i{color:#646970}
+.wp-nt.is-ok .at-i,.wp-nt.is-ok .pf-i{color:#00a32a}
+.wp-nt.is-warn .at-i,.wp-nt.is-warn .pf-i{color:#dba617}
+.wp-nt.is-err .at-i,.wp-nt.is-err .pf-i{color:#d63638}
+.wp-box{flex:none;border:1px solid #c3c4c7;background:#fff}
+.wp-box h2{margin:0;padding:6px 10px;border-bottom:1px solid #c3c4c7;color:#1d2327;font-size:11px;font-weight:600;letter-spacing:0}
+.wp-bx{padding:8px 10px}
+
+/* the list table */
+.wp-tb{flex:none;border:1px solid #c3c4c7;background:#fff}
+.wp-th,.wp-tr{display:grid;grid-template-columns:var(--cols);align-items:center}
+.wp-th{border-bottom:1px solid #c3c4c7;color:#2c3338;font-weight:600}
+.wp-tr{max-height:90px;overflow:hidden;transition:max-height .5s ease,opacity .5s ease,transform .55s cubic-bezier(.2,.8,.2,1)}
+.wp-rows .wp-tr.gone,.wp-rows .wp-tr.nw{max-height:0;opacity:0}
+.wp-rows .wp-tr.nw.on{max-height:90px;opacity:1}
+.wp-td{min-width:0;padding:5px 8px}
+.wp-td.r{text-align:right}
+.wp-rows .wp-tr:nth-child(odd){background:#f6f7f7}
+.wp-rows .wp-tr.act{background:#f0f6fc;box-shadow:inset 4px 0 0 #2271b1}
+.wp-rows .wp-tr.sel{background:#f0f6fc}

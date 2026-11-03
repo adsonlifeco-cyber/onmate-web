@@ -1,0 +1,140 @@
+/* Film kit "tov": the screens of the operations video. Built on sdoc, gdocs and atoms; only what those do not give. Prefix nq-. */
+/* every block that comes in with tl.at and has a state of its own lists the transitions of both */
+.nq-q,.nq-sb,.nq-hr,.nq-br,.nq-kd,.nq-oc,.nq-rc,.nq-dl,.nq-ci{transition:opacity .5s ease,transform .55s cubic-bezier(.2,.8,.2,1),background .3s,box-shadow .3s,border-color .3s}
+/* a bar of facts laid over the bottom of a sheet */
+.nq-sum{position:absolute;left:34px;right:12px;bottom:32px;z-index:3;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:7px 10px;border:1px solid #dadce0;border-radius:9px;background:#fff;box-shadow:0 3px 10px #0003;color:#3c4043;font-size:11px}
+.nq-st{display:inline-flex;align-items:center;gap:4px;padding:2px 10px;border-radius:999px;background:#f1f3f4;color:#3c4043;font-size:11px;white-space:nowrap}
+.nq-st b{font-weight:700;color:#202124}
+.nq-st.warn{background:#fef7e0;color:#7a4a00}.nq-st.warn b{color:inherit}
+.gd-pg .gd-r .gd-c.nq-lo,.gd-pg .gd-r.cur .gd-c.nq-lo,.gd-pg .gd-r.cur.gone .gd-c.nq-lo{background:#fef7e0;color:#7a4a00;font-weight:600}
+.nq-meta{margin:0;color:#5f6368;font-size:10.5px}
+.gd-paper .sy-tb,.gd-paper .sy-bx,.nq-meta,.nq-qs,.nq-cs{flex:none}
+.nq-ld{margin:0;color:#3c4043;font-size:10.5px;line-height:1.35}
+.nq-sx{gap:6px}
+.nq-fl,.nq-hs,.nq-bs,.nq-lg,.nq-rm{flex:none}
+
+/* the group chat */
+.nq-ch{position:absolute;inset:0;display:flex;flex-direction:column;background:#e9edf3}
+.nq-chh{flex:none;display:flex;align-items:center;gap:9px;height:42px;padding:0 12px;border-bottom:1px solid #d4dae3;background:#fff;color:#202124;font-size:13px}
+.nq-chh b{display:block;font-weight:700;line-height:1.15}.nq-chh small{color:#5f6368;font-size:10.5px}
+.nq-gi{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#dbe7ff;color:#1967d2}.nq-gi .at-i{width:15px;height:15px}
+.nq-chb{flex:1;min-height:0;display:flex;flex-direction:column;gap:6px;padding:8px 16px 34px;overflow:hidden}
+.nq-chb>*{flex:none}
+.nq-dy{align-self:center;padding:1px 10px;border-radius:999px;background:#d5dbe5;color:#4a5568;font-size:10px;font-weight:600}
+.nq-bub{display:flex;align-items:flex-start;gap:8px;max-width:80%}
+.nq-bub.nq-me{align-self:flex-end;flex-direction:row-reverse}
+.nq-bt{padding:5px 10px 6px;border-radius:10px;background:#fff;box-shadow:0 1px 1px #0001;color:#202124;transition:box-shadow .3s}
+.nq-me .nq-bt{background:#d6e8ff}
+.nq-bt small{display:flex;align-items:center;color:#5f6368;font-size:9.5px}.nq-bt small b{margin-right:0;color:#202124;font-weight:700}
+.nq-bt p{margin:1px 0 0;font-size:11.5px;line-height:1.35}
+.nq-gp{margin-left:6px;padding:0 6px;border-radius:999px;background:#fef7e0;color:#7a4a00;font-size:9px;font-style:normal;font-weight:700}
+.nq-bub.cur .nq-bt{box-shadow:0 0 0 2px #1a73e8}.nq-bub.cur.off .nq-bt{box-shadow:0 1px 1px #0001}
+.nq-no{align-self:flex-end;display:flex;align-items:center;gap:5px;padding:3px 10px;border:1px dashed #d93025;border-radius:999px;background:#fff;color:#c5221f;font-size:10.5px;font-weight:700}.nq-no .at-i{width:12px;height:12px}
+
+/* the words of the people who do the work */
+.nq-qs{display:flex;flex-direction:column;gap:6px}
+.nq-q{display:flex;gap:10px;align-items:flex-start;padding:8px 11px;border:1px solid #dadce0;border-radius:8px;background:#fff}
+.nq-q .at-av{flex:none}
+.nq-qb{flex:1;min-width:0}
+.nq-qb>b{display:block;margin-bottom:2px;color:#202124;font-size:11px;font-weight:700}
+.nq-qb>p{margin:0;color:#3c4043;font-size:11.5px;line-height:1.4;font-style:italic}
+.nq-mk{border-radius:3px;background:transparent;color:inherit;transition:background .3s}.nq-mk.nq-hi{background:#fde293}
+.nq-q.cur{border-color:#1a73e8;box-shadow:0 0 0 2px #1a73e840}.nq-q.cur.off{border-color:#dadce0;box-shadow:none}
+
+/* the map: six boxes in a snake, the arrows say how the work moves */
+.nq-fl{display:grid;grid-template-columns:minmax(0,1fr) 52px minmax(0,1fr) 52px minmax(0,1fr);grid-template-rows:auto 36px auto;align-items:stretch;padding:2px}
+.nq-sb{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:66px;padding:9px 8px 8px 36px;border:1.5px solid #dadce0;border-radius:8px;background:#fff}
+.nq-si{position:absolute;left:7px;top:7px;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#e8f0fe;color:#1967d2}.nq-si .at-i{width:12px;height:12px}
+.nq-sb>b{color:#202124;font-size:11.5px;font-weight:700}
+.nq-sb>small{color:#5f6368;font-size:9.5px}
+.nq-sb>em{color:#5f6368;font-size:9px;font-style:normal;font-weight:700}
+.nq-sb.nq-wt{border-color:#f9ab00;background:#fffbf0}.nq-sb.nq-wt>em{color:#b06000}.nq-sb.nq-wt .nq-si{background:#fef0cd;color:#b06000}
+.nq-sb.nq-rd{border-color:#d93025;border-style:dashed;background:#fef7f6}.nq-sb.nq-rd>em,.nq-sb.nq-rd>small{color:#c5221f}.nq-sb.nq-rd .nq-si{background:#fad2cf;color:#c5221f}
+.nq-sb.cur{box-shadow:0 0 0 2px #1a73e8}.nq-sb.cur.off{box-shadow:none}
+.nq-ar{display:flex;flex-direction:column;align-items:center;justify-content:center;color:#5f6368;font-size:8.5px;font-weight:700;line-height:1.1;text-align:center}
+.nq-ar b{color:#80868b;font-size:15px;font-weight:400;line-height:1}
+.nq-ar.nq-rd{color:#c5221f}.nq-ar.nq-rd b{color:#d93025}
+.nq-lg{display:flex;gap:6px;padding-top:2px}
+
+/* the three hand-offs */
+.nq-hs{display:flex;flex-direction:column;gap:6px}
+.nq-hr{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.2fr) minmax(0,1.45fr);align-items:center;gap:10px;padding:9px 10px;border:1.5px solid #dadce0;border-radius:8px;background:#fff}
+.nq-hr.nq-rd{border-color:#d93025;border-style:dashed;background:#fef7f6}
+.nq-hp{display:flex;flex-wrap:wrap;align-items:center;gap:3px 5px;color:#202124;font-size:10.5px}.nq-hp b{font-weight:700}
+.nq-hq{color:#80868b;font-style:normal}
+.nq-hw span{white-space:nowrap}.nq-hw{display:flex;align-items:center;gap:5px;color:#202124;font-size:10.5px;font-weight:600}
+.nq-em{display:grid;place-items:center;flex:none;width:22px;height:22px;border:1.5px dashed #d93025;border-radius:50%;color:#d93025;font-size:11px;font-style:normal;font-weight:700}
+.nq-hx{display:flex;align-items:flex-start;gap:7px;color:#3c4043;font-size:10px;line-height:1.3}
+.nq-tc{display:grid;place-items:center;flex:none;width:16px;height:16px;border-radius:50%;background:#188038;color:#fff}.nq-tc .at-i{width:10px;height:10px}
+.nq-tc.nq-rd{background:#d93025}
+.nq-hr.cur{box-shadow:0 0 0 2px #1a73e8}.nq-hr.cur.off{box-shadow:none}
+
+/* the hours of waiting as bars */
+.nq-bs{display:flex;flex-direction:column;gap:4px;padding:2px 2px 0}
+.nq-br{display:grid;grid-template-columns:88px minmax(0,1fr) 58px;align-items:center;gap:8px;height:25px;padding:0 6px;border-radius:6px;color:#202124;font-size:10.5px}
+.nq-btk{height:12px;border-radius:6px;background:#eef0f2;overflow:hidden}
+.nq-bf{display:block;height:100%;border-radius:6px;background:#aecbfa;transform:scaleX(0);transform-origin:left;transition:transform .7s cubic-bezier(.2,.8,.2,1)}.nq-bf.nq-gr{transform:scaleX(1)}
+.nq-br>b{text-align:right;font-weight:700}
+.nq-br.nq-wt .nq-bf{background:#f29900}.nq-br.nq-wt>b{color:#b06000}
+.nq-br.nq-rd .nq-bf{background:#d93025}.nq-br.nq-rd>b{color:#c5221f}
+.nq-br.cur{background:#e8f0fe}.nq-br.cur.off{background:transparent}
+
+/* the three kinds of bottleneck */
+.nq-kcs{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.nq-kcl{display:flex;flex-direction:column;gap:6px;min-width:0}
+.nq-kh{display:flex;align-items:center;gap:6px;padding:5px 8px;border-top:3px solid #f29900;border-radius:6px 6px 0 0;background:#fff7e6;color:#202124;font-size:11.5px;font-weight:700}
+.nq-kh em{margin-left:auto;color:#5f6368;font-size:10px;font-style:normal}
+.nq-kh.nq-kb{border-top-color:#4285f4;background:#e8f0fe}.nq-kh.nq-kr{border-top-color:#d93025;background:#fce8e6}
+.nq-kd{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:6px 8px;border:1px solid #dadce0;border-radius:7px;background:#fff;color:#202124;font-size:10.5px;line-height:1.3}
+.nq-kd>b{font-weight:700}.nq-kd .sy-ch{padding:0 7px;font-size:9px}
+.nq-kp{display:inline-flex;align-items:center;gap:5px;color:#3c4043;font-size:10px;font-weight:600}
+.nq-kd.cur{border-color:#1a73e8;box-shadow:0 0 0 2px #1a73e840}.nq-kd.cur.off{border-color:#dadce0;box-shadow:none}
+
+/* who keeps and who stands in */
+.nq-pcs{flex:1;min-height:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.nq-pc{display:flex;flex-direction:column;gap:5px;min-width:0}
+.nq-pch{display:flex;align-items:center;gap:6px;padding:5px 7px;border-radius:7px 7px 0 0;background:#f1f3f4;color:#202124;font-size:11px;font-weight:700}
+.nq-pch.nq-nb{border:1px dashed #d93025;background:#fff;color:#c5221f;font-size:10px}
+.nq-oc{display:flex;flex-direction:column;gap:1px;padding:5px 8px;border:1px solid #dadce0;border-radius:6px;background:#fff}
+.nq-oc>b{color:#202124;font-size:10.5px;font-weight:700}.nq-oc>small{color:#5f6368;font-size:9px}
+.nq-oc.nq-rd{border-style:dashed;border-color:#e8a29c}.nq-oc.nq-rd>small{color:#c5221f}
+.nq-oc.cur{border-color:#1a73e8;box-shadow:0 0 0 2px #1a73e840}.nq-oc.cur.off{border-color:#dadce0;box-shadow:none}.nq-oc.nq-rd.cur.off{border-color:#e8a29c}
+
+/* the rule of one step: what comes in, the step, what goes out; and the deadline below */
+.nq-rm{display:grid;grid-template-columns:minmax(0,1fr) 104px minmax(0,1fr);align-items:stretch}
+.nq-rc{display:flex;flex-direction:column;gap:2px;padding:7px 10px;border:1.5px solid #dadce0;border-radius:8px;background:#fff}
+.nq-rc>small{color:#5f6368;font-size:8.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+.nq-rc>b{color:#202124;font-size:12px;font-weight:700}
+.nq-rl{margin:3px 0 0;padding:0;list-style:none;color:#3c4043;font-size:10.5px;line-height:1.3}
+.nq-rl li{position:relative;padding:1px 3px 1px 15px;border-radius:4px;transition:background .3s}
+.nq-rl li::before{content:"✓";position:absolute;left:2px;color:#188038;font-weight:700}
+.nq-rl li.cur{background:#e8f0fe}.nq-rl li.cur.off{background:transparent}
+.nq-rc.cur{border-color:#1a73e8;box-shadow:0 0 0 2px #1a73e840}.nq-rc.cur.off{border-color:#dadce0;box-shadow:none}
+.nq-rs{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:0 6px}
+.nq-rs::before{content:"";position:absolute;left:0;right:5px;top:50%;height:2px;margin-top:-1px;background:#bdc1c6}
+.nq-rs::after{content:"";position:absolute;right:0;top:50%;margin-top:-5px;border:5px solid transparent;border-left:7px solid #bdc1c6;border-right:0}
+.nq-rp{position:relative;z-index:1;display:inline-flex;align-items:center;gap:4px;padding:4px 9px;border:1.5px solid #1a73e8;border-radius:999px;background:#e8f0fe;color:#1967d2;font-size:10.5px;font-weight:700;white-space:nowrap}.nq-rp .at-i{width:12px;height:12px}
+.nq-rs small{position:relative;z-index:1;display:inline-flex;align-items:center;gap:4px;padding:1px 6px;border-radius:999px;background:#fff;color:#3c4043;font-size:9.5px;font-weight:600}
+.nq-dl{flex:none;display:flex;align-items:center;gap:10px;margin-top:2px;padding:7px 11px;border:1.5px solid #f9ab00;border-radius:8px;background:#fffbf0}
+.nq-dc{display:grid;place-items:center;flex:none;width:26px;height:26px;border-radius:50%;background:#fef0cd;color:#b06000}.nq-dc .at-i{width:14px;height:14px}
+.nq-dl small{display:block;color:#b06000;font-size:8.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+.nq-dl b{color:#202124;font-size:12px;font-weight:700}
+.nq-dl p{margin:0;color:#5f6368;font-size:10px}
+.nq-dl.cur{box-shadow:0 0 0 2px #1a73e8}.nq-dl.cur.off{box-shadow:none}
+
+/* the card of a trial: a table, then three ways to decide */
+.nq-kvt .sy-tr span:first-child{color:#202124}
+.nq-cs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.nq-ci{display:flex;flex-direction:column;gap:2px;padding:6px 9px;border:1.5px solid #dadce0;border-left-width:4px;border-radius:7px;background:#fff;color:#3c4043;font-size:10.5px;line-height:1.3}
+.nq-ci>b{color:#202124;font-size:11.5px;font-weight:700}
+.nq-ci.nq-gn{border-color:#81c995;background:#f3faf5}.nq-ci.nq-wt{border-color:#fdd663;background:#fffbf0}.nq-ci.nq-rd{border-color:#f28b82;background:#fef7f6}
+
+/* the plan in the window of a planning tool */
+.nq-pj{position:absolute;inset:0;display:flex;flex-direction:column;background:#f6f8fa}
+.nq-ph{flex:none;display:flex;align-items:center;gap:8px;height:38px;padding:0 12px;border-bottom:1px solid #dadce0;background:#fff;color:#202124;font-size:13px}
+.nq-ph b{font-weight:700}
+.nq-pi{display:block;width:16px;height:16px;border-radius:4px;background:#34a853}
+.nq-pb{flex:1;min-height:0;display:flex;flex-direction:column;gap:10px;padding:12px;overflow:hidden}
+.nq-qn{flex:none;color:#3c4043;font-size:12.5px}
+.nq-pb>*{flex:none}
+.nq-pj .sy-gr{min-height:46px}.nq-pj .sy-gb{top:11px;height:24px;font-size:10.5px}

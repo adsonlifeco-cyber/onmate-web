@@ -1,0 +1,13 @@
+{
+  "title": "GA4, GTM và dữ liệu chuyển đổi: Doanh nghiệp nên bắt đầu từ đâu?",
+  "date": "2026-08-28",
+  "cover": "ga4",
+  "coverAlt": "Thẻ theo dõi dẫn tới sự kiện rồi tới báo cáo",
+  "excerpt": "Xác định hành vi cần đo, thống nhất tên sự kiện và kiểm chứng trước khi dựa vào dữ liệu để ra quyết định.",
+  "service": "/dich-vu/du-lieu-phan-tich/ga4/",
+  "serviceName": "GA4",
+  "categoryId": "du-lieu-phan-tich",
+  "draft": false,
+  "image": "",
+  "body": "## Viết câu hỏi kinh doanh trước\n\nDoanh nghiệp muốn biết kênh nào tạo yêu cầu phù hợp, trang nào hỗ trợ tìm hiểu dịch vụ hay bước nào khiến khách bỏ dở? Một câu hỏi rõ sẽ dẫn tới tập dữ liệu cần thiết, thay vì lắp nhiều thẻ chỉ vì công cụ cho phép.\n\nChọn vài hành vi quan trọng trong hành trình. Với website tư vấn, có thể gồm xem dịch vụ, bắt đầu biểu mẫu và gửi thành công. Với website bán hàng, hành trình cần phản ánh lựa chọn sản phẩm và hoàn tất đơn theo hệ thống đang dùng.\n\n## Lập bảng sự kiện\n\nMỗi sự kiện cần có tên, điều kiện phát sinh, thông tin đi kèm và người phụ trách kiểm tra. Ghi rõ một lần bấm gửi không tương đương một lần gửi thành công.\n\nVí dụ, sự kiện gửi yêu cầu chỉ nên được ghi nhận sau khi nơi tiếp nhận xác nhận. Nút tải bản yêu cầu về máy phải có tên riêng để không được tính thành khách hàng đã gửi tư vấn.\n\n## Phân biệt vai trò công cụ\n\nGA4 là nơi phân tích hoạt động được thu thập; GTM hỗ trợ quản lý cách các thẻ được triển khai. Hai công cụ không tự quyết định hành vi nào có giá trị đối với doanh nghiệp.\n\nGiữ một danh sách thay đổi và cách kiểm tra trước khi phát hành cấu hình. Khi nhiều người cùng chỉnh, cần thống nhất người chịu trách nhiệm phê duyệt để hạn chế đo lặp hoặc mất dữ liệu.\n\n## Kiểm chứng trước khi báo cáo\n\nThử luồng hoàn chỉnh trên máy tính và điện thoại. Kiểm tra trường hợp lỗi, bấm lặp, tải lại trang và gửi thành công để biết sự kiện có phát sinh đúng điều kiện không.\n\nKhông gửi tên, số điện thoại hoặc nội dung tư vấn vào dữ liệu phân tích. Chỉ thu thập thông tin phù hợp với mục đích đo, cấu hình quyền truy cập và lựa chọn của người dùng theo cách triển khai của doanh nghiệp.\n\n## Đọc dữ liệu với giới hạn của nó\n\nSố liệu phân tích và số yêu cầu trong hệ thống tiếp nhận có thể khác nhau do cách đo hoặc điều kiện sử dụng. Đối chiếu định kỳ để phát hiện sai lệch thay vì mặc định mọi con số là đầy đủ.\n\nBắt đầu bằng một bảng theo dõi nhỏ, có định nghĩa và người kiểm tra rõ. Chỉ mở rộng đo lường khi dữ liệu hiện tại đã giúp trả lời câu hỏi ban đầu."
+}

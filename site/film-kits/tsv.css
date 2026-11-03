@@ -1,0 +1,73 @@
+/* Film kit "tsv": the screens of the marketing-system video. Built on sdoc, gdocs and atoms; only what those do not give. Prefix zk-. */
+/* every block that comes in with tl.at and has a state of its own lists the transitions of both */
+.zk-sc,.zk-ur,.zk-pt,.zk-ln{transition:opacity .5s ease,transform .55s cubic-bezier(.2,.8,.2,1),background .3s,box-shadow .3s,border-color .3s}
+/* a bar of facts laid over the bottom of a sheet */
+.zk-sum{position:absolute;left:34px;right:12px;bottom:32px;z-index:3;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:7px 10px;border:1px solid #dadce0;border-radius:9px;background:#fff;box-shadow:0 3px 10px #0003;color:#3c4043;font-size:11px}
+.zk-st{display:inline-flex;align-items:center;gap:4px;padding:2px 10px;border-radius:999px;background:#f1f3f4;color:#3c4043;font-size:11px;white-space:nowrap}
+.zk-st b{font-weight:700;color:#202124}
+.zk-st.warn{background:#fef7e0;color:#7a4a00}.zk-st.warn b{color:inherit}
+.gd-pg .gd-r .gd-c.zk-lo,.gd-pg .gd-r.cur .gd-c.zk-lo,.gd-pg .gd-r.cur.gone .gd-c.zk-lo{background:#fef7e0;color:#7a4a00;font-weight:600}
+.zk-meta{margin:0;color:#5f6368;font-size:10.5px}
+.gd-paper .sy-tb,.gd-paper .sy-bx,.zk-meta,.zk-lns,.zk-ul{flex:none}
+/* sdoc gives these no "off" state */
+.sy-nt.cur.off{outline-color:transparent;box-shadow:0 2px 5px #0002}
+.sy-lb.cur.off{box-shadow:none}
+.sy-ev.cur{box-shadow:0 0 0 2px #1a73e8aa}.sy-ev.cur.off{box-shadow:none}
+.sy-kc.cur.off{outline-color:transparent;box-shadow:0 1px 1px #091e4240,0 0 0 1px #091e420a}
+
+/* slides */
+.zk-qn{flex:none;color:#3c4043;font-size:12.5px}
+.zk-sx{gap:6px}
+.zk-ld{margin:0;color:#3c4043;font-size:10.5px;line-height:1.35}
+.zk-lw{flex:none;display:flex}
+/* the five steps */
+.zk-scs{flex:1;min-height:0;display:grid;grid-template-columns:repeat(5,1fr);gap:12px;padding:2px 2px 4px}
+.zk-sc{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:9px 8px;border:1.5px solid #81c995;border-radius:8px;background:#e6f4ea}
+.zk-sc:not(:last-child)::after{content:'›';position:absolute;right:-11px;top:50%;margin-top:-10px;color:#80868b;font-size:16px;line-height:1}
+.zk-si{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#fff;color:#188038}
+.zk-si .at-i{width:14px;height:14px}
+.zk-sc>b{color:#202124;font-size:11.5px;font-weight:700}.zk-sc>small{color:#3c4043;font-size:9px;line-height:1.3}
+.zk-sk{display:flex;align-items:center;gap:4px;margin-top:3px;color:#0d652d;font-size:9.5px;font-style:normal;font-weight:600}
+.zk-sc.part{border-color:#fdd663;background:#fef7e0}.zk-sc.part .zk-si{color:#b06000}.zk-sc.part .zk-sk{color:#7a4a00}
+.zk-sc.none{border-style:dashed;border-color:#f28b82;background:#fce8e6}.zk-sc.none .zk-si{color:#c5221f}.zk-sc.none .zk-sk{color:#a50e0e}
+.zk-sc.cur{box-shadow:0 0 0 2px #1a73e8}.zk-sc.cur.off{box-shadow:none}
+/* bars: tools */
+.zk-us{flex:1;min-height:0;display:flex;flex-direction:column;gap:4px;padding:2px 0}
+.zk-ur{display:grid;grid-template-columns:132px 1fr 84px;align-items:center;gap:10px;min-height:36px;padding:0 8px;border:1px solid #dadce0;border-radius:7px;background:#fff;color:#3c4043;font-size:10.5px}
+.zk-ur .nm{color:#202124;font-weight:600}.zk-ur .k{text-align:right;color:#5f6368}
+.zk-bt{display:flex;align-items:center;gap:6px;padding-right:46px;min-width:0}
+.zk-bt b{flex:none;font-weight:600;color:#202124}
+.zk-bb{display:block;flex:none;height:12px;border-radius:2px;background:#8ab4f8}.zk-bb.hi{background:#1a73e8}
+.zk-ur.cur{border-color:#1a73e8;box-shadow:0 0 0 2px #1a73e840}.zk-ur.cur.off{border-color:#dadce0;box-shadow:none}
+/* the pack */
+.zk-pts{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:2px 0 4px}
+.zk-pt{display:grid;grid-template-columns:24px 1fr;align-items:start;gap:8px;padding:8px 10px;border:1px solid #dadce0;border-radius:8px;background:#fff}
+.zk-pn{display:grid;place-items:center;width:22px;height:22px;border-radius:6px;background:#e8f0fe;color:#1967d2}.zk-pn .at-i{width:13px;height:13px}
+.zk-px{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0}
+.zk-px b{color:#202124;font-size:11.5px;font-weight:700}.zk-px small{color:#5f6368;font-size:9.5px}
+.zk-pm{color:#a50e0e;font-size:9.5px;font-style:normal;font-weight:600}
+.zk-pt.miss{border-color:#fdd663;background:#fffbf0}
+.zk-pt.cur{border-color:#1a73e8;box-shadow:0 0 0 2px #1a73e840}.zk-pt.cur.off{border-color:#dadce0;box-shadow:none}
+
+/* the documents: roles, the procedure, the trial */
+.zk-kv .sy-tr span:first-child{color:#202124}
+.zk-ul{margin:0}
+.zk-lns{display:flex;flex-direction:column;gap:6px;margin-bottom:6px}
+.zk-ln{display:flex;align-items:center;gap:10px;padding:7px 11px;border:1px solid #dadce0;border-radius:8px;background:#fff;color:#202124;font-size:11.5px}
+.zk-ln i{display:grid;place-items:center;flex:none;width:22px;height:22px;border-radius:50%;background:#1a73e8;color:#fff;font-size:11px;font-style:normal;font-weight:700}
+.zk-ln.cur{box-shadow:0 0 0 2px #1a73e8}.zk-ln.cur.off{box-shadow:none}
+
+/* the board, the calendar, in the window of a planning tool */
+.zk-pj{position:absolute;inset:0;display:flex;flex-direction:column;background:#f6f8fa}
+.zk-ph{flex:none;display:flex;align-items:center;gap:8px;height:38px;padding:0 12px;border-bottom:1px solid #dadce0;background:#fff;color:#202124;font-size:13px}
+.zk-ph b{font-weight:700}
+.zk-pi{display:block;width:16px;height:16px;border-radius:4px;background:#7c4dff}
+.zk-pb{flex:1;min-height:0;display:flex;flex-direction:column;gap:9px;padding:12px;overflow:hidden}
+.zk-kb{flex:none}
+.zk-kb .sy-kl.g{background:#e6f4ea}.zk-kb .sy-kl.o{background:#fef1d6}.zk-kb .sy-kl.b{background:#e8f0fe}
+.zk-cw{position:absolute;inset:0;display:flex;flex-direction:column;gap:6px;padding:10px;background:#f6f8fa}
+.zk-cw .sy-cl{flex:1;min-width:0;min-height:0}.zk-cw .sy-cg{flex:1;min-height:0;grid-auto-rows:minmax(40px,1fr)}
+.zk-cw .sy-cc{padding:5px 4px}.zk-cw .sy-ev{padding:2px 4px;font-size:9.3px}
+/* tl.at gives every event the class t, which sdoc paints teal: the tones are set again with more weight */
+.zk-cw .sy-ev.g{background:#188038}.zk-cw .sy-ev.o{background:#e37400}.zk-cw .sy-ev.v{background:#8430ce}
+.zk-lg{flex:none;display:flex;gap:6px;padding-bottom:4px}

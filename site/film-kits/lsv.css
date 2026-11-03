@@ -1,0 +1,162 @@
+/* kit "lsv" (prefix ox-), on the library mkwin: improving one product listing, part by part */
+
+/* shared: two nodes in one place, the columns of a page, the category line, the empty photo */
+.ox-pr{display:grid;align-items:center}
+.ox-pr>*{grid-area:1/1}
+.ox-pr>.gone{visibility:hidden}
+.ox-g2{flex:none;display:grid;grid-template-columns:.8fr 1.3fr;gap:8px;align-items:start}
+.ox-g2.w{grid-template-columns:1.5fr 1fr}
+.ox-g2.e{grid-template-columns:1fr 1fr}
+.ox-g2>*{min-width:0}
+.ox-path{display:flex;align-items:center;gap:6px;padding:6px 9px;border-radius:var(--r);background:#f6f6f6;color:#555;font-size:10.5px}
+.ox-path .at-i,.ox-path .pf-i{flex:none;width:12px;height:12px;color:#26aa6e}
+.ox-em{display:grid;place-items:center;border:1px dashed #bbb;border-radius:5px;background:#fafafa;color:#aaa}
+.ox-em .at-i,.ox-em .pf-i{width:14px;height:14px}
+.ox-em.s{width:24px;height:24px}
+.ox-old{color:#333}
+.ox-old.sel{background:#cfe3ff}
+.ox-old.gone{display:none}
+
+/* the situation: the ring and the parts of the page */
+.ox-rg{display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 0 4px;text-align:center}
+.ox-rg b{font-size:11.5px;font-weight:600}
+.ox-rg small{color:var(--mu);font-size:10px}
+.ox-iss{display:flex;flex-direction:column;gap:4px}
+.ox-is{display:flex;align-items:center;gap:9px;padding:6px 8px;border-radius:5px;transition:background .3s}
+.ox-is>.mw-tag{flex:none}
+.ox-ib{flex:none;display:grid;place-items:center;width:18px;height:18px;border-radius:50%;color:#fff;font-style:normal}
+.ox-ib.bad{background:#d93025}
+.ox-ib.good{background:#26aa6e}
+.ox-ib .at-i,.ox-ib .pf-i{width:11px;height:11px}
+.ox-tx{flex:1;min-width:0;display:flex;flex-direction:column}
+.ox-tx b{font-size:11px;font-weight:600}
+.ox-tx small{color:var(--mu);font-size:9.5px;line-height:1.35}
+.ox-is.hl{background:var(--k2)}
+.ox-is.hl.off{background:transparent;outline:0;box-shadow:none}
+
+/* the list of products */
+.ox-sb{display:flex;align-items:center;gap:5px;padding:0 0 6px;color:#555;font-size:10px}
+.ox-sb .at-i,.ox-sb .pf-i{width:11px;height:11px;color:#888}
+.ox-sc{display:flex;align-items:center;gap:7px}
+.ox-sc .mw-br{flex:1;min-width:0}
+.ox-sc b{flex:none;min-width:18px;font-size:10.5px;text-align:right}
+.ox-lk{color:#2673dd;font-size:10.5px}
+
+/* the title */
+.ox-fm{display:flex;flex-direction:column;gap:6px}
+.ox-cn{display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--mu);font-size:9.5px}
+.ox-cn b{flex:none;font-weight:500}
+.ox-pts{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.ox-pt{display:flex;align-items:center;gap:6px;padding:6px 9px;border:1px solid var(--bd);border-radius:var(--r);color:#555;font-size:10.5px;transition:background .3s,border-color .3s,color .3s}
+.ox-pt .at-i,.ox-pt .pf-i{flex:none;width:12px;height:12px;color:#c8c8c8;transition:color .3s}
+.ox-pt.on{border-color:#26aa6e;background:#e9f7ee;color:#16803c;font-weight:600}
+.ox-pt.on .at-i,.ox-pt.on .pf-i{color:#16803c}
+
+/* the results of the customer app */
+.ox-rc{flex:none;padding:7px 10px;border-bottom:1px solid #eee;background:#fff;color:#555;font-size:9.5px}
+.ox-rc b{color:#222;font-weight:600}
+.ox-rl{display:flex;flex-direction:column;gap:1px;background:var(--bg)}
+.ox-rs{display:flex;gap:8px;padding:8px 9px;background:#fff}
+.ox-rb{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.ox-rb .mw-pr{padding:0}
+.ox-rb small{color:#777;font-size:9px}
+.ox-rn{display:-webkit-box;overflow:hidden;font-size:10.5px;line-height:1.3;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.ox-mt{color:var(--k);font-weight:600}
+
+/* the photos */
+.ox-pg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.ox-ps{display:flex;flex-direction:column;gap:3px;min-width:0}
+.ox-ps .mw-pic,.ox-ps .ox-em{width:100%;height:auto;aspect-ratio:1}
+.ox-ps b{margin-top:2px;font-size:10.5px;font-weight:600}
+.ox-ps small{min-height:24px;color:var(--mu);font-size:9px;line-height:1.3}
+.ox-gd{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ox-gd>div{display:flex;flex-direction:column;gap:1px}
+.ox-gd b{display:flex;align-items:center;gap:4px;font-size:10.5px;font-weight:600}
+.ox-gd b .at-i,.ox-gd b .pf-i{width:11px;height:11px;color:#26aa6e}
+.ox-gd small{color:var(--mu);font-size:9.5px}
+
+/* the gallery on a phone */
+.ox-gl{position:relative;flex:none;height:190px;overflow:hidden}
+.mw-hero.ox-fr{position:absolute;inset:0;height:auto}
+.ox-fl{position:absolute;left:8px;bottom:8px;padding:2px 8px;border-radius:9px;background:#0009;color:#fff;font-size:9.5px}
+.ox-gc{position:absolute;right:8px;bottom:8px;z-index:2;padding:1px 7px;border-radius:9px;background:#0007;color:#fff;font-size:9.5px}
+.ox-hb{position:absolute;left:0;right:0;top:0;z-index:3;display:flex;align-items:center;gap:6px;padding:7px 9px}
+.ox-hb .at-i,.ox-hb .pf-i{box-sizing:content-box;width:13px;height:13px;padding:5px;border-radius:50%;background:#0006;color:#fff}
+.ox-pi{display:flex;flex-direction:column;gap:6px;padding-top:8px;background:#fff}
+.ox-tbs{display:flex;gap:5px;padding:0 9px 2px}
+.ox-tb{position:relative;flex:none;display:block;border-radius:5px;outline:2px solid transparent;outline-offset:1px;transition:outline-color .3s}
+.ox-tb.on{outline-color:var(--k)}
+.ox-tb.on.off{outline-color:transparent}
+.mw-pr.ox-pc{padding:0 9px}
+.mw-pr.ox-pc b{font-size:15px;font-weight:600}
+.mw-pr.ox-pc s{font-size:10px}
+.mw-pr.ox-pc em{font-size:9.5px}
+.ox-nm{padding:0 9px;font-size:11px;font-weight:500;line-height:1.35}
+.ox-rw{display:flex;align-items:center;gap:6px;padding:6px 9px;border-top:1px solid #f3f3f3;color:#555;font-size:10px}
+.ox-rw .at-i,.ox-rw .pf-i{flex:none;width:12px;height:12px;color:#8a8a8a}
+
+/* the attributes */
+.ox-fm2{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}
+.ox-fm2>*{min-width:0}
+.ox-af{position:relative}
+.ox-af>.mw-tag,.ox-af>.ox-pr{position:absolute;right:0;top:-2px}
+
+/* the variants */
+.ox-vn{display:flex;align-items:center;gap:7px}
+.ox-vn b{font-size:10.5px;font-weight:600}
+.ox-zero{color:#d93025;font-weight:600}
+.ox-vp{display:flex;flex-direction:column;gap:10px}
+.ox-vv{display:flex;align-items:center;gap:9px}
+.ox-vv>div{display:flex;flex-direction:column}
+.ox-vv b{color:var(--k);font-size:14px;font-weight:500}
+.ox-vv small{color:var(--mu);font-size:9.5px}
+.ox-vcs{display:flex;flex-wrap:wrap;gap:5px}
+.ox-vc{padding:4px 11px;border:1px solid #d0d0d0;border-radius:3px;background:#fff;color:#444;font-size:10.5px;transition:background .3s,border-color .3s,color .3s}
+.ox-vc.on{border-color:var(--k);background:var(--k2);color:var(--k)}
+.ox-vc.on.off{border-color:#d0d0d0;background:#fff;color:#444}
+.ox-vc.dis{border-style:dashed;background:#f5f5f5;color:#b0b0b0}
+
+/* the combo */
+.ox-fm1{display:flex;flex-direction:column;gap:8px}
+.ox-r2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ox-r2>*{min-width:0}
+.ox-pd{display:flex;flex-direction:column;gap:5px}
+.ox-pd>small{color:#555;font-size:10px;font-weight:500}
+.ox-tre{display:flex;flex-direction:column;gap:7px}
+.ox-tr{display:flex;align-items:center;gap:7px;padding:7px 9px;border:1px solid var(--bd);border-radius:var(--r);font-size:10.5px}
+.ox-tr b{flex:none;width:44px;font-weight:600}
+.ox-tr .mw-in{flex:none;width:52px;min-height:24px;padding:3px 8px}
+
+/* the description */
+.ox-ed{display:flex;flex-direction:column;gap:7px;min-height:200px}
+.ox-tbar{display:flex;align-items:center;gap:12px;padding:4px 9px;border:1px solid var(--bd);border-radius:var(--r);background:#fafafa;color:#555;font-size:11px}
+.ox-tbar i{font-family:serif}
+.ox-tbar .at-i,.ox-tbar .pf-i{width:12px;height:12px}
+.ox-ed>p.ox-old{margin:0;padding:2px;font-size:10.5px;line-height:1.4}
+.ox-bl{display:flex;flex-direction:column;gap:2px;padding:6px 10px;border-left:3px solid var(--k);background:#fafafa}
+.ox-bl b{color:var(--k);font-size:10.5px;font-weight:600}
+.ox-bt{color:#333;font-size:10.5px;line-height:1.45}
+
+/* the reviews */
+.ox-rv{flex:none;display:flex;flex-direction:column;gap:4px;padding:9px 11px;border-radius:var(--r);background:#fff;box-shadow:0 1px 2px #0000000f}
+.ox-rv p{margin:0;font-size:10.5px;line-height:1.4}
+.ox-rv small{color:var(--mu);font-size:9.5px}
+.ox-rh{display:flex;align-items:center;gap:8px}
+.ox-rh .mw-sa{width:22px;height:22px;font-size:11px}
+.ox-rw2{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.ox-rw2 b{font-size:10.5px;font-weight:600}
+.ox-sr{display:inline-flex;gap:1px}
+.ox-sr i{display:block;color:#ddd}
+.ox-sr i.on{color:#f5a623}
+.ox-sr .at-i,.ox-sr .pf-i{width:10px;height:10px}
+.ox-ry{flex:none;display:grid;padding:9px 11px;border-radius:var(--r);background:#fff;box-shadow:0 1px 2px #0000000f}
+.ox-ry>.ox-pr{align-items:start}
+.ox-ry .ox-pr>.gone{display:none}
+.ox-cmp{display:flex;flex-direction:column;gap:5px}
+.ox-cmp>small{color:#555;font-size:10px;font-weight:500}
+.ox-cb{display:flex;justify-content:flex-end}
+.ox-pst{padding:7px 9px;border-radius:var(--r);background:#f6f6f6}
+.ox-pst b{color:#555;font-size:10px;font-weight:600}
+.ox-pst p{margin:2px 0 0;font-size:10.5px;line-height:1.4}
+
+@media (prefers-reduced-motion:reduce){.ox-is,.ox-pt,.ox-tb,.ox-vc{transition:none}}

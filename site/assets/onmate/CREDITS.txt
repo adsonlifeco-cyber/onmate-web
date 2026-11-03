@@ -1,0 +1,17 @@
+ONMATE orbital expedition — 26 October 2026
+
+Earth orbit accents — 27 October 2026: two additional inclined rails, moving cyan light arcs and the segmented instrument halo are original procedural geometry in dist/universe/hero-orbit.js. They share the existing pause/reduced-motion controls. The orbit-earth fallback images include these additions; regenerate with scripts/review-hero-earth.cjs.
+
+Mission spacecraft — 27 October 2026: the ONMATE Explorer spacecraft, smooth hull, swept wings, cockpit, reflection environment and ion exhaust are original procedural artwork in dist/universe/mission-spacecraft.js. The Earth, clouds, stars and shooting stars are composed in dist/universe/mission-orbit.js using the existing credited Earth/cloud maps in dist/assets. This is an artistic scene, not a real vehicle or actual space mission. mission-craft.webp, mission-craft-wide.webp, mission-craft-tablet.webp and mission-craft-mobile.webp are fallback captures of this same real-time scene; regenerate using scripts/review-mission-3d.cjs. The earlier astronaut design and old mission artwork are no longer used by the homepage.
+
+Solution explorer, revision 2: the connected observatory nucleus, paths, moving signal dots, orbital arcs and circuit surface are original procedural geometry/texture in dist/universe/solution-system.js and orbital-scene.js. Planet/cloud maps retain their existing credits. solutions.webp, solutions-tablet.webp and solutions-mobile.webp are snapshots of the actual WebGL composition captured with scripts/capture-onmate-solutions.cjs and encoded with scripts/prepare-onmate-solutions.cjs. These scenes illustrate service relationships; they are not astronomical models or live data.
+
+Homepage opening, revision 3: the original Earth, independently rotating clouds, observatory ring, moon and stars are rendered in real time by dist/universe/hero-orbit.js. This revision refines the daylight, ocean color and atmospheric limb, and reduces the observatory ring's width. The geometry and reflection environment are original procedural artwork. orbit-earth.webp, orbit-earth-wide.webp, orbit-earth-tablet.webp and orbit-earth-mobile.webp are fallback captures of the actual scene, created by scripts/review-hero-earth.cjs. Existing Earth/cloud/night maps are reused from dist/assets; moon credits remain in ../solar/CREDITS.txt and ../craft/CREDITS.txt. These are an artistic composition, not live imagery or actual spacecraft positions. Earlier orbit, orbit-tech and orbit-aether variants are not used by the homepage. The older generated hero artwork below remains in contact and interior pages.
+
+hero.webp and hero-mobile.webp: AI-generated orbital background, edited from the approved ONMATE concept using OpenAI imagegen. Earth and station are artwork, not live imagery or real-time 3D. Text, branding and controls are rendered separately in HTML.
+
+mission.webp and mission-mobile.webp: AI-generated astronaut and Earth artwork using OpenAI imagegen. The image has no claim to depict an actual astronaut or mission.
+
+Original generated PNGs and exact generation prompts are preserved in _review/onmate-exploration/ (hero-source.png, mission-source.png, ASSET-PROMPTS.md). Production WebP variants are encoded by scripts/prepare-onmate-art.cjs.
+
+The foreground Voyager model and six service planets are rendered in real time separately. Their existing source credits remain in ../craft/CREDITS.txt and ../solar/CREDITS.txt. Object scale, camera position and planetary arrangement are artistic, not astronomical measurements.

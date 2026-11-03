@@ -1,0 +1,102 @@
+/* film kit "gtmv": see dist/film-kits/gtmv.js. The parts of the Google Tag Manager video that the shared windows (dwin.css) do not have: the tabs under the top line, the empty box, the picture of a tag that runs,
+   the types of trigger, the check boxes of the variables, the form of the shop with the console of the browser, the connection of Tag Assistant and the drawer that sends the changes. Sample data only. Prefix gm-.
+   Theme-free like film-stage.css. */
+.gm-bar{padding:0 12px}
+.gm-bar small{color:#5f6368;font-size:10px}
+.gm-tb{padding:6px 10px 5px;white-space:nowrap;border-bottom:2px solid transparent;color:#5f6368;font-size:10.5px}
+.gm-tb.on{border-bottom-color:#1a73e8;color:#1967d2;font-weight:500}
+.gm-two{flex:none;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:10px;align-items:start}
+.gm-flat{flex:none}
+.gm-flat .dw-tb{border:0;border-radius:0}
+
+/* the box that has nothing to show, and the note of the shop */
+.gm-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:112px;padding:14px;color:#5f6368;text-align:center}
+.gm-empty .at-i{width:22px;height:22px;color:#bdc1c6}
+.gm-empty b{color:#3c4043;font-size:11px;font-weight:500}
+.gm-empty small{font-size:10px}
+.gm-sticky{display:flex;flex-direction:column;gap:3px;padding:8px 11px;border-radius:3px;background:#fff3a8;box-shadow:0 2px 8px #0003;color:#4a3d00;font-size:10.5px}
+.gm-sticky b{font-size:10px;letter-spacing:0}
+.gm-sticky span::before{content:"– "}
+
+/* how a tag runs: what happens, the trigger that notices it, the tag that sends */
+.gm-flow{display:flex;align-items:center;gap:8px;padding:12px}
+.gm-flow .at-i{flex:none;width:14px;height:14px;color:#80868b}
+.gm-fc{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0;padding:8px 10px;border:1px solid #dadce0;border-radius:7px;background:#fff;font-size:10.5px;transition:background .3s,border-color .3s,opacity .5s ease,transform .55s cubic-bezier(.2,.8,.2,1)}
+.gm-fc small{color:#5f6368;font-size:9.5px}
+.gm-fc b{font-weight:500}
+.gm-fc.cur{border-color:#1a73e8;background:#e8f0fe}
+
+/* the forms of tag, trigger and variable */
+.gm-sel{flex:1;display:flex;align-items:center;justify-content:space-between;gap:6px;padding-right:6px;border:1px solid #dadce0;border-radius:5px}
+.gm-sel .dw-fd{border:0}
+.gm-sel .at-i{flex:none;width:14px;height:14px;color:#5f6368}
+.gm-act{flex:none;display:flex;justify-content:flex-end;gap:8px}
+.gm-pad{padding:6px 12px 10px}
+.gm-cond{flex:1;display:grid;grid-template-columns:1.3fr .7fr 1.5fr;gap:6px;min-width:0}
+.gm-cp{display:flex;align-items:center;gap:10px;font-size:10.5px}
+.gm-toast{position:absolute;left:0;right:0;bottom:18px;z-index:4;display:flex;align-items:center;gap:7px;width:max-content;margin:0 auto;padding:8px 14px;border-radius:6px;background:#323232;color:#fff;font-size:10.5px}
+.gm-toast .at-i{width:14px;height:14px;color:#8fdc9f}
+
+/* a check box, and the grid of the built-in variables */
+.gm-cb{display:inline-flex;align-items:center;gap:7px;padding:3px 5px;border-radius:4px;font-size:10.5px;transition:background .3s}
+.gm-cb i{flex:none;position:relative;width:13px;height:13px;border:2px solid #80868b;border-radius:2px;transition:background .2s,border-color .2s}
+.gm-cb i::after{content:"";position:absolute;left:2px;top:-1px;width:3px;height:7px;border:solid #fff;border-width:0 2px 2px 0;opacity:0;transform:rotate(45deg);transition:opacity .2s}
+.gm-cb.on i{border-color:#1a73e8;background:#1a73e8}
+.gm-cb.on i::after{opacity:1}
+.gm-cb.cur{background:#fef7e0}
+.gm-bi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px 10px;padding:8px 10px}
+
+/* the dialog of the types of trigger */
+.gm-tys{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px}
+.gm-tyg{display:flex;flex-direction:column;gap:2px;min-width:0}
+.gm-tyg>b{margin-bottom:2px;padding-bottom:3px;border-bottom:1px solid #eef0f2;color:#5f6368;font-size:10px;font-weight:500}
+.gm-ty{display:flex;align-items:flex-start;gap:8px;padding:4px 7px;border-radius:5px;font-size:11px;transition:background .3s}
+.gm-ty i{flex:none;position:relative;width:13px;height:13px;margin-top:1px;border:2px solid #80868b;border-radius:50%;transition:border-color .3s,background .3s}
+.gm-ty span{display:flex;flex-direction:column;gap:1px;min-width:0}
+.gm-ty small{color:#5f6368;font-size:9.5px}
+.gm-ty.look{background:#f1f3f4}
+.gm-ty.pick{background:#e8f0fe}
+.gm-ty.pick i{border-color:#1a73e8;background:radial-gradient(#1a73e8 0 38%,#fff 42%)}
+.gm-ty.off{background:transparent}
+
+/* the website of the shop and the console of the browser under it */
+.gm-fm{display:flex;flex-direction:column;gap:3px;width:290px;margin:14px auto 0;padding:14px 18px 16px;border-radius:10px;background:#fff;box-shadow:0 2px 14px #7a4b1f22}
+.gm-fm h5{margin:0;font-size:14px;font-weight:600;letter-spacing:0}
+.gm-fm p{margin:0 0 4px;color:#5b4a38;font-size:10px}
+.gm-fm .dw-sbt{margin-top:9px}
+.gm-lb{margin-top:4px;color:#7a5a38;font-size:10px}
+.gm-in{display:flex;align-items:center;min-height:26px;padding:0 9px;border:1px solid #d9c8b4;border-radius:6px;background:#fffdfa;font-size:11px}
+.gm-in.typing::after{content:"";display:inline-block;width:1px;height:11px;margin-left:1px;background:#202124}
+.gm-th{position:absolute;left:0;right:0;top:0;bottom:218px;z-index:2;background:#fbf8f3}
+.gm-con{position:absolute;left:0;right:0;bottom:0;height:218px;z-index:3;display:flex;flex-direction:column;border-top:2px solid #3c4043;background:#1e2430}
+.gm-ct{flex:none;display:flex;gap:2px;padding:0 8px;background:#2a3140;color:#9aa0a6;font-size:10px}
+.gm-ct span{padding:6px 10px 5px;border-bottom:2px solid transparent}
+.gm-ct span.on{border-bottom-color:#8ab4f8;color:#fff}
+.gm-con .dw-code{flex:1;border-radius:0;background:transparent;padding-top:8px}
+
+/* Tag Assistant: the card that connects a site, the hint before a message is chosen, the head of the tag that did not run */
+.gm-st{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:20px 40px;background:#f8f9fa}
+.gm-st .dw-cd,.gm-st .dw-nt{width:100%;max-width:470px}
+.gm-hint{position:absolute;inset:0;z-index:2;display:grid;place-items:center;background:#fff;color:#5f6368;font-size:11px;transition:opacity .4s}
+.gm-hint.off{opacity:0;pointer-events:none}
+.gm-wy{flex:none;display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px}
+.gm-wy b{font-size:12px;font-weight:500}
+.gm-wy small{width:100%;color:#5f6368;font-size:10px}
+
+/* the drawer that sends the changes, and the card of the version that is live */
+.gm-dr{position:absolute;top:30px;right:0;bottom:0;z-index:3;display:flex;flex-direction:column;width:360px;border-left:1px solid #dadce0;background:#fff;box-shadow:-6px 0 18px #0002;overflow:hidden;transition:opacity .5s ease,transform .55s cubic-bezier(.2,.8,.2,1)}
+.gm-dr.t.on.out{opacity:0;transform:translateX(24px);pointer-events:none}
+.gm-dh{flex:none;display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-bottom:1px solid #e3e5e8;font-size:12.5px}
+.gm-dh .at-i{width:14px;height:14px;color:#5f6368}
+.gm-dt{flex:none;padding:8px 14px 4px;color:#5f6368;font-size:10.5px;font-weight:500}
+.gm-dr .dw-kv{flex:none}
+.gm-dr .dw-tb{margin:0 14px;flex:none}
+.gm-dr .gm-act{margin-top:auto;padding:10px 14px}
+.gm-lv{display:flex;flex-direction:column;gap:3px;padding:10px 12px;font-size:11px}
+.gm-lv>b{font-size:13px;font-weight:500}
+.gm-lv small{color:#5f6368;font-size:10px}
+.gm-lr{display:flex;align-items:center;gap:8px}
+.gm-lr b{font-size:13px;font-weight:500}
+.dw-cd.gm-hot{border-color:#34a853;box-shadow:0 0 0 1px #34a853}
+
+@media (prefers-reduced-motion:reduce){.gm-fc,.gm-cb,.gm-cb i,.gm-cb i::after,.gm-ty,.gm-ty i,.gm-hint,.gm-dr{transition:none}}

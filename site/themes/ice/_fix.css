@@ -1,0 +1,99 @@
+/* Hand-written corrections for the light "Băng" theme. Copied to dist/themes/ice/_fix.css by build-themes.mjs. */
+html[data-theme=ice]{color-scheme:light;scrollbar-color:#9db8cf #e6eff8}
+
+/* the planet colour is set inline by journey.js, so the generator cannot see it: darken it for text on the pale panels */
+html[data-theme=ice] .jr-pick-body small{color:oklch(from var(--planet,var(--accent)) .46 min(c,.16) h)}
+
+/* hairline bars are drawn with a background colour, which the generator keeps when it is opaque and pale */
+html[data-theme=ice] .mobile-nav-toggle>span{background:#26435e}
+
+/* the "Zalo" word sits in a child of the brand-blue floating button, so the generator sees no fill behind it */
+html[data-theme=ice] .sc-zalo-w{color:#fff}
+
+/* event log: rows that are not the current one are dimmed with opacity, which is fine for light text on black but leaves dark ink at
+   about 2.5:1 on white. Keep the current/past distinction, with a gentler fade and a darker timestamp. */
+html[data-theme=ice] .sc-log li:not(.is-now):not(.is-past){opacity:.82}
+html[data-theme=ice] .sc-log li.is-past{opacity:.92}
+html[data-theme=ice] .sc-log-t{color:#4d6074}
+html[data-theme=ice] .sc-log li.is-now{background:#e4eef7}
+
+/* mock product screens (Dịch vụ pages): the generator turns every white-on-colour into dark ink, which is wrong on saturated fills
+   such as brand chips, funnel bars and heat-map cells, so these stay white; the paler cells keep the dark ink set in service-ui.css */
+html[data-theme=ice] .sv-lp .rl-rt,
+html[data-theme=ice] .sv-lp .rl-mark,
+html[data-theme=ice] .sv-lp .rz-bl i,
+html[data-theme=ice] .sv-lp .rl-bub.is-u em,
+html[data-theme=ice] .sv-lp .rz-mb.is-a em,
+html[data-theme=ice] .sv-lp .rz-mb.is-h em{color:#fff}
+html[data-theme=ice] .sv-lp .rz-fb u:is([style*="--k:0"],[style*="--k:1"]){color:#fff}
+html[data-theme=ice] .sv-lp .rz-fb u:is([style*="--k:2"],[style*="--k:3"],[style*="--k:4"],[style*="--k:5"],[style*="--k:6"]){color:#10203c}
+html[data-theme=ice] .sv-lp .rz-hr u{color:color-mix(in srgb,#fff calc((var(--v) - .8) * 5000%),#16233a)}
+
+/* Redesign v2 blocks (steps, input → output, asset folder, recap cards): the generator darkens the text and fills that use the page
+   accent but keeps the pale borders, lines and mask colours, which vanish on white. They get the same accent, darkened, here, and the
+   check marks drawn inside the pictures turn white because the shapes under them are dark now. */
+html[data-theme=ice] .ga-lp .ak{--ak-on:#fff}
+html[data-theme=ice] .ga-lp .fl2 .flow-n{border-color:oklch(from var(--accent) .5 min(c,.15) h);box-shadow:0 0 0 5px color-mix(in srgb,var(--accent) 22%,#fff)}
+html[data-theme=ice] .ga-lp .fl2 .fl-node:after{background:oklch(from var(--accent) .56 min(c,.14) h / .6)}
+html[data-theme=ice] .ga-lp .fl2 .flow-ico{border-color:oklch(from var(--accent) .56 min(c,.14) h / .5)}
+html[data-theme=ice] .ga-lp .how-io .v-out li:after{background:oklch(from var(--accent) .5 min(c,.15) h)}
+html[data-theme=ice] .ga-lp .how-io .v-mach-pipe:after{border-color:oklch(from var(--accent) .5 min(c,.15) h)}
+html[data-theme=ice] .ga-lp .how-io .v-mach-pipe{background-image:linear-gradient(oklch(from var(--accent) .56 min(c,.14) h / .55),oklch(from var(--accent) .56 min(c,.14) h / .55))}
+html[data-theme=ice] .ga-lp .how-io .v-core:before{border-color:oklch(from var(--accent) .56 min(c,.14) h / .55)}
+html[data-theme=ice] .ga-lp .how-io .v-mach-col > small,html[data-theme=ice] .ga-lp .how-io .v-subs i{border-color:oklch(from var(--accent) .56 min(c,.14) h / .45)}
+html[data-theme=ice] .ga-lp .rc2:focus-visible,html[data-theme=ice] .ga-lp .fl2 li:focus-visible{outline-color:oklch(from var(--accent) .5 min(c,.15) h)}
+html[data-theme=ice] .ga-lp .rc2:hover,html[data-theme=ice] .ga-lp .af.af2 ul>li:hover{border-color:oklch(from var(--accent) .56 min(c,.14) h)}
+html[data-theme=ice] .ga-lp .ak .k-ck{stroke:#fff}
+html[data-theme=ice] .ga-lp .ak .k-on{fill:#fff}
+
+/* Light page refresh (2026-10): the canvas is now almost white, so floating mock cards need their own edge and a longer, softer shadow
+   to stay readable; the generator only knows the blue-tinted shadow of the old canvas. */
+html[data-theme=ice] .card3d{border-color:#c6d4e3;box-shadow:0 22px 48px -16px rgb(31 55 90 / .3),0 2px 6px rgb(31 55 90 / .09),0 0 0 1px rgb(255 255 255 / .6) inset}
+
+/* P4: about page step numbers — bright cyan disc + white text was unreadable on the light canvas */
+html[data-theme=ice] body.pw .ab-step-n{background:var(--accent);color:#fff;box-shadow:0 6px 14px -6px oklch(from var(--accent) .5 min(c,.15) h / .6)}
+
+/* Dự án hero: the logo wall reads paler on a light page, so let it show more */
+html[data-theme=ice] .pj-wall{opacity:.95}
+
+/* /blog/ (bm-): accent fills and lines. Pale on white by default; they get the same accent, darkened, and white text on fills. */
+html[data-theme=ice] .bm-goal[aria-pressed=true] .bm-goal-ico{background:oklch(from var(--accent) .5 min(c,.15) h);border-color:oklch(from var(--accent) .5 min(c,.15) h);color:#fff}
+html[data-theme=ice] .bm-goal-steps i{border-color:oklch(from var(--accent) .5 min(c,.15) h)}
+html[data-theme=ice] .bm-goal-steps i+i::before{background:oklch(from var(--accent) .56 min(c,.14) h)}
+html[data-theme=ice] .bm-reset{border-color:oklch(from var(--accent) .5 min(c,.15) h)}
+html[data-theme=ice] .bm-reset:hover{background:oklch(from var(--accent) .5 min(c,.15) h);color:#fff}
+html[data-theme=ice] .bm-cat i{background:oklch(from var(--accent) .56 min(c,.14) h)}
+html[data-theme=ice] .bm-link::after{background:oklch(from var(--accent) .56 min(c,.14) h)}
+
+/* ONMATE logo on a light page: same ring + ribbon, a deeper icy blue so the silhouette stays visible (see the Băng switcher colours) */
+html[data-theme=ice]{--om-a:#a9cfee;--om-c:#8ebde3;--om-d:#6fa6d6;--om-e:#4f8ec6;--om-m:#c4e3f9;--om-b:#9bcdf0;--om-c2:#6fb2e4;--om-h1:#a8d3f2;--om-h2:#5f9fd8;--om-w1:#0a9bc4;--om-w2:#2a5fe0}
+
+/* ---- site chrome (footer, top bar, "Dịch vụ" menu): the generator keeps the deep indigo glass of site-footer.css, so Băng gets its own light glass ---- */
+html[data-theme=ice]{--chrome-bg:rgb(244 248 255/.82);--chrome-bg-deep:rgb(251 252 255/.985);--chrome-bg-solid:rgb(251 252 255);--chrome-edge:rgb(60 80 150/.24);--chrome-line:rgb(40 70 120/.14);--chrome-shadow:0 24px 56px rgb(40 60 110/.22)}
+html[data-theme=ice]:root:root body .pow-header{background:linear-gradient(180deg,rgb(246 249 255/.94),rgb(238 244 255/.8));color:#16283c}
+html[data-theme=ice]:root:root body .pow-header.is-scrolled{background:linear-gradient(180deg,rgb(248 250 255/.98),rgb(240 245 255/.94));color:#16283c}
+@media (min-width:1101px){html[data-theme=ice] body #services-mega{background:var(--chrome-bg-deep);color:#16283c}}
+@media (max-width:1100px){html[data-theme=ice] body .pow-header #pow-navigation{background:var(--chrome-bg-deep);color:#16283c}}
+html[data-theme=ice] body .category-art,html[data-theme=ice] body .md-player{background:#eef2ff;color:#16283c}
+html[data-theme=ice] body .category-choice:hover,html[data-theme=ice] body .category-choice:focus-visible{color:#006774;background:linear-gradient(90deg,rgb(0 144 163/.1),transparent 85%);box-shadow:inset 2px 0 0 #0090a3}
+html[data-theme=ice] .site-footer,html[data-theme=ice] body.pw-home .site-footer,html[data-theme=ice] body.pw-journey .site-footer{color:#16283c;background:linear-gradient(180deg,rgb(236 242 255/0) 0,rgb(232 239 255/.75) 32%,rgb(224 233 252/.98) 100%)}
+html[data-theme=ice] body.pw-home .site-footer,html[data-theme=ice] body.pw-journey .site-footer{background:#e4ebfc linear-gradient(180deg,#eaf0ff,#e0e8fb)}
+/* inner pages: the footer gradient starts from the section above (--sf-from) and the home fade strip ends in the footer's light tone */
+html[data-theme=ice] body:not(.pw-home):not(.pw-journey) .site-footer{background:linear-gradient(180deg,var(--sf-from,rgb(236 242 255/0)) 0,rgb(232 239 255/.75) 32%,rgb(224 233 252/.98) 100%)}
+html[data-theme=ice] body.pw-home .site-footer::before{background:linear-gradient(180deg,rgb(234 240 255/0) 0,rgb(234 240 255/.35) 40%,rgb(234 240 255/.8) 75%,#eaf0ff 100%)}
+html[data-theme=ice] .sf-mapbox{background:#e2e9fb}
+
+/* /hanh-trinh/: the still shown until the 3D scene is ready is taken from the scene in this theme's tint (journey.css has the nebula one) */
+html[data-theme=ice] .jr-cabin.is-live:not([data-still=off])::after{background-image:url(/assets/journey/poster-wide-ice.webp)}
+@media(min-width:600px) and (max-width:999.98px) and (min-height:520px){html[data-theme=ice] .jr-cabin.is-live:not([data-still=off])::after{background-image:url(/assets/journey/poster-tablet-ice.webp)}}
+@media(max-width:599.98px){html[data-theme=ice] .jr-cabin.is-live:not([data-still=off])::after{background-image:url(/assets/journey/poster-phone-ice.webp)}}
+
+/* home sky motion (meteors, glows) is made for the dark skies: ice has a light sky */
+html[data-theme=ice] .hx-fx{display:none}
+
+/* /hanh-trinh/ desktop: the dashed orbit ring around the planet is drawn in a dark ink on the pale sky (the generator keeps its near-white line) */
+html[data-theme=ice] .jr-cabin[data-chat=on].is-live[data-layout=side] .jr-ring{border-color:#1f4666c4}
+html[data-theme=ice] .jr-cabin[data-chat=on].is-live[data-layout=side] .jr-ring.is-front{filter:drop-shadow(0 0 2px #ffffffb0) drop-shadow(0 0 8px color-mix(in srgb,var(--planet,var(--accent)) 50%,#0000))}
+
+/* /hanh-trinh/ boarding ring: the planet colour is set inline, so the generator cannot see it; darken it for the labels on the pale cards and pills */
+html[data-theme=ice] .c2-card .c2-tag{color:oklch(from var(--planet,var(--accent)) .42 min(c,.15) h)}

@@ -1,0 +1,92 @@
+/* film kit "wov": see dist/film-kits/wov.js. The two screens of the overview video of the group Website & Landing Page: three small illustrations of the situations, and the map of the ten services
+   in three groups of work (sample data). Prefix wo-. Theme-free like film-stage.css. */
+
+/* ---------- the three situations ---------- */
+.wo-tiles{position:absolute;inset:22px 20px 74px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.wo-tile{display:flex;flex-direction:column;min-height:0;overflow:hidden;border:1px solid #ffffff24;border-radius:16px;background:linear-gradient(160deg,#ffffff14,#ffffff08);color:#eaf4fb}
+.wo-tp{position:relative;flex:1;min-height:0;margin:10px 10px 0;overflow:hidden;border-radius:10px;background:#fff;color:#1d2433}
+.wo-il{position:absolute;inset:0;display:flex;flex-direction:column;gap:8px;padding:10px;font-size:11.5px}
+.wo-ft{padding:10px 12px 12px}
+.wo-ft b{display:block;font-size:14px;line-height:1.3}
+.wo-ft small{display:block;margin-top:3px;color:#a9bccb;font-size:11px;line-height:1.4}
+.wo-ih{flex:none}
+.wo-ih b{display:block;font-size:11.5px;line-height:1.25}
+.wo-st1{flex:none;display:grid;align-items:center;min-height:46px}
+.wo-st1>*{grid-area:1/1}
+.wo-st1 .wo-out{opacity:0!important}
+.wo-cx{display:block}
+.wo-cx .at-pill{padding:4px 10px;font-size:10.5px;line-height:1.3;white-space:normal}
+.wo-ad,.wo-way,.wo-pg,.wo-hr,.wo-dot,.wo-bd,.wo-hero,.wo-wbtn{transition:opacity .5s ease,transform .55s cubic-bezier(.2,.8,.2,1),background .3s,border-color .3s,box-shadow .3s}
+.wo-ln{display:block;height:5px;border-radius:3px;background:#e3e6eb}
+.wo-ln.wo-s{width:62%}
+
+/* 1. an advertisement lands on the home page */
+.wo-ad{flex:none;display:flex;flex-direction:column;align-items:flex-start;gap:5px;padding:9px 10px;border:1.5px solid #c7d2fe;border-radius:9px;background:#eef1ff}
+.wo-ad small{color:#4a55b8;font-size:9px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.wo-ad b{font-size:12.5px;line-height:1.25}
+.wo-cta{padding:3px 10px;border-radius:999px;background:#3f4bbf;color:#fff;font-size:10px;font-weight:600}
+.wo-way{flex:none;display:flex;align-items:center;gap:6px;color:#6b7686;font-size:10px;font-weight:600}
+.wo-way i{display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#eef0f2}.wo-way .at-i{width:11px;height:11px}
+.wo-pg{flex:1;min-height:0;display:flex;flex-direction:column;gap:7px;padding:7px;border:1.5px solid #dde1e7;border-radius:9px;background:#f8f9fb}
+.wo-nav{flex:none;display:flex;flex-wrap:wrap;gap:3px 8px;padding-bottom:6px;border-bottom:1px solid #e3e6eb}
+.wo-nav i{color:#6b7686;font-size:9px;font-style:normal;font-weight:600}
+.wo-hero{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:6px;padding:8px;border:1.5px solid #dde1e7;border-radius:7px;background:#fff}
+.wo-hero b{font-size:12px;line-height:1.25}
+.wo-hero.wo-mix{border-color:#f0b9b4;border-style:dashed;background:#fff1f0}
+.wo-cats{flex:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;height:44px}
+.wo-cats i{display:block;border-radius:6px;background:#e8eaff}
+
+/* 2. where the visitors tap */
+.wo-wf{flex:1;min-height:0;display:flex;flex-direction:column;gap:7px;padding:7px;border:1.5px solid #dde1e7;border-radius:9px;background:#f8f9fb}
+.wo-wnav{position:relative;flex:none;display:flex;align-items:center;gap:6px;height:26px;padding:0 6px;border-radius:6px;background:#e9ebef}
+.wo-wnav>i{display:block;width:18px;height:5px;border-radius:3px;background:#b4bac4}
+.wo-wnav small{color:#6b7686;font-size:9.5px;font-weight:700}
+.wo-wnav .wo-bd{right:5px;margin-top:-9px}
+.wo-wimg{position:relative;flex:1;min-height:0;overflow:hidden;border-radius:7px;background:linear-gradient(150deg,#f6dfc9,#e7b88f 55%,#c98a5a)}
+.wo-wcap{position:absolute;left:8px;top:7px;color:#5b3a1e;font-size:9.5px;font-weight:700}
+.wo-wtx{flex:none;display:flex;flex-direction:column;gap:5px}
+.wo-wbtn{position:relative;flex:none;display:grid;place-items:center;height:32px;border-radius:7px;background:#3f4bbf;color:#fff;font-size:11px}
+.wo-wbtn b{font-weight:700}
+.wo-wbtn.wo-lw{box-shadow:0 0 0 3px #d9302566}
+.wo-dot{position:absolute;display:block;width:12px;height:12px;border-radius:50%;background:#d93025b3;box-shadow:0 0 0 4px #d930252e}
+.wo-bd{position:absolute;right:6px;top:50%;margin-top:-9px;padding:2px 7px;border-radius:999px;background:#fff;box-shadow:0 1px 4px #0003;color:#1d2433;font-size:9px;font-style:normal;font-weight:700;white-space:nowrap}
+.wo-wimg .wo-bd{right:6px;top:auto;bottom:7px;margin-top:0}
+.wo-wbtn .wo-bd{right:-1px;top:-11px;margin-top:0;background:#fce8e6;color:#c5221f}
+
+/* 3. small jobs nobody looks at */
+.wo-hl{flex:1;min-height:0;display:flex;flex-direction:column;gap:6px}
+.wo-hr{flex:1;min-height:0;display:flex;align-items:center;gap:8px;padding:0 9px;border:1.5px solid #dde1e7;border-radius:8px;background:#f8f9fb}
+.wo-hi{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:6px;background:#e8eaff;color:#3f4bbf}.wo-hi .at-i{width:13px;height:13px}
+.wo-hn{min-width:0}
+.wo-hn b{display:block;font-size:11px;line-height:1.25}
+.wo-hn small{display:block;margin-top:2px;color:#6b7686;font-size:10px;font-weight:600}
+.wo-hr.wo-mix{border-color:#f0b9b4;border-style:dashed;background:#fff1f0}
+.wo-hr.wo-mix small{color:#c5221f;font-weight:700}
+
+/* ---------- the map of the ten services ---------- */
+.wo-map{position:absolute;inset:22px 20px 74px;display:flex;flex-direction:column;gap:10px;color:#eaf4fb}
+.wo-top{flex:none;display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.wo-top b{font-size:16px}
+.wo-top span{color:#a9bccb;font-size:12px}
+.wo-rows{flex:1;min-height:0;display:flex;flex-direction:column;gap:10px}
+.wo-row{flex:1;min-height:0;display:flex;gap:10px}
+.wo-gc{flex:1 1 0;display:flex;flex-direction:column;gap:8px;min-width:0;min-height:0}
+.wo-gc.wo-n2{flex:2 1 0}.wo-gc.wo-n3{flex:3 1 0}
+.wo-sh{flex:none;display:flex;align-items:center;gap:7px;padding:8px 10px;border:1px solid #ffffff30;border-radius:10px;background:#9aa8ff26}
+.wo-sh i{flex:none;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#9aa8ff;color:#0b1020;font-size:11px;font-style:normal;font-weight:700}
+.wo-sh b{font-size:12.5px;line-height:1.25}
+.wo-sl{flex:1;min-height:0;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:8px}
+.wo-sv{min-width:0;min-height:0;display:flex;flex-direction:column;gap:5px;padding:10px 9px;border:1px solid #ffffff2a;border-radius:11px;background:#f6f9fc;color:#1d2433;transition:opacity .5s ease,transform .55s cubic-bezier(.2,.8,.2,1),border-color .3s,box-shadow .3s,background .3s}
+.wo-nr{display:flex;align-items:center;justify-content:space-between;gap:4px}
+.wo-no{color:#6b7686;font-size:8.5px;font-weight:700;letter-spacing:.04em;white-space:nowrap}
+.wo-ic{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#e8eaff;color:#3f4bbf}
+.wo-ic .at-i{width:13px;height:13px}
+.wo-sv b{margin-top:2px;font-size:14px;line-height:1.3}
+.wo-sv small{flex:1;color:#51607a;font-size:12px;line-height:1.4}
+.wo-go{align-self:flex-start;padding:3px 8px;border-radius:999px;background:#e8eaff;color:#3f4bbf;font-size:10px;font-weight:600;opacity:0;transition:opacity .3s}
+.wo-gc .wo-sv.wo-sel{border-color:#9aa8ff;background:#fff;box-shadow:0 0 0 2px #9aa8ffaa}
+.wo-gc .wo-sv.wo-sel .wo-go{opacity:1}
+.wo-gc .wo-sv.wo-sel.off{border-color:#ffffff2a;background:#f6f9fc;box-shadow:none}
+.wo-gc .wo-sv.wo-sel.off .wo-go{opacity:0}
+
+@media (prefers-reduced-motion:reduce){.wo-ad,.wo-way,.wo-pg,.wo-hr,.wo-dot,.wo-bd,.wo-hero,.wo-wbtn,.wo-sv,.wo-go{transition:none}}

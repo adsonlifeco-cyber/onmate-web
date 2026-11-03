@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+  <defs><linearGradient id="messenger" x1="10" y1="44" x2="34" y2="4" gradientUnits="userSpaceOnUse"><stop stop-color="#0099FF"/><stop offset=".48" stop-color="#A033FF"/><stop offset=".82" stop-color="#FF5280"/><stop offset="1" stop-color="#FF7061"/></linearGradient></defs>
+  <path fill="url(#messenger)" d="M24 2C11.6 2 2 11.1 2 23.4c0 6.4 2.6 12 6.9 15.8.4.3.6.8.6 1.3l.1 3.9c0 1.2 1.3 1.9 2.3 1.4l4.4-1.9c.4-.2.9-.2 1.4-.1 2 .5 4.1.8 6.3.8 12.4 0 22-9.1 22-21.3C46 11.1 36.4 2 24 2z"/>
+  <path fill="#fff" d="m10.8 28.7 7-11.1c1.1-1.8 3.4-2.2 5.1-.9l5.6 4.2c.5.4 1.2.4 1.7 0l7.5-5.7c1-.8 2.3.5 1.6 1.6l-7 11.1c-1.1 1.8-3.4 2.2-5.1.9l-5.6-4.2c-.5-.4-1.2-.4-1.7 0l-7.5 5.7c-1 .8-2.3-.5-1.6-1.6z"/>
+</svg>

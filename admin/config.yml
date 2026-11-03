@@ -1,0 +1,65 @@
+backend:
+  name: github
+  repo: adsonlifeco-cyber/onmate-web
+  branch: main
+  base_url: https://onmate.vn
+  auth_endpoint: auth
+publish_mode: editorial_workflow
+site_url: https://onmate.vn
+display_url: https://onmate.vn
+logo_url: https://onmate.vn/onmate-favicon.svg
+locale: vi
+media_folder: site/uploads
+public_folder: /uploads
+slug:
+  encoding: ascii
+  clean_accents: true
+  sanitize_replacement: '-'
+collections:
+  - name: posts
+    label: Bài viết
+    label_singular: Bài viết
+    folder: content/posts
+    create: true
+    delete: false
+    extension: json
+    format: json
+    slug: '{{slug}}'
+    preview_path: 'blog/{{slug}}/'
+    summary: '{{title}} — {{date}}'
+    sortable_fields: [date, title]
+    fields:
+      - {label: Tiêu đề, name: title, widget: string}
+      - label: Chuyên mục
+        name: categoryId
+        widget: relation
+        collection: categories
+        search_fields: [title]
+        value_field: '{{slug}}'
+        display_fields: [title]
+      - {label: Ngày đăng, name: date, widget: datetime, format: 'YYYY-MM-DD', date_format: 'DD/MM/YYYY', time_format: false}
+      - {label: Tạm ẩn bài khỏi website, name: draft, widget: boolean, default: false, required: false, hint: 'Bật để gỡ bài khỏi danh sách và trang công khai ở lần xuất bản tiếp theo.'}
+      - {label: Tóm tắt, name: excerpt, widget: text}
+      - {label: Ảnh đại diện, name: image, widget: image, required: false, hint: 'PNG, JPG, WebP, GIF hoặc AVIF. Bỏ trống để dùng minh họa có sẵn.'}
+      - {label: Mô tả ảnh, name: coverAlt, widget: string, required: false}
+      - label: Minh họa có sẵn
+        name: cover
+        widget: select
+        default: content
+        options: [{label: Nội dung, value: content}, {label: Chỉ số, value: chi-so}, {label: Ngân sách, value: ngan-sach}, {label: SEO, value: seo}, {label: AI, value: ai-agent}, {label: Website, value: website}, {label: Dữ liệu, value: ga4}, {label: Kênh bán hàng, value: kenh}]
+      - {label: Liên kết dịch vụ liên quan, name: service, widget: string, required: false, hint: 'Ví dụ /dich-vu/seo/seo-tong-the/. Để trống sẽ lấy từ chuyên mục.'}
+      - {label: Tên dịch vụ liên quan, name: serviceName, widget: string, required: false}
+      - {label: Nội dung, name: body, widget: markdown, hint: 'Dùng Heading 2 cho các mục chính; website tự tạo mục lục. Hỗ trợ ảnh, danh sách, liên kết và chữ đậm.'}
+  - name: categories
+    label: Chuyên mục
+    label_singular: Chuyên mục
+    folder: content/categories
+    create: true
+    delete: false
+    extension: json
+    format: json
+    slug: '{{slug}}'
+    fields:
+      - {label: Tên chuyên mục, name: title, widget: string}
+      - {label: Liên kết dịch vụ, name: service, widget: string, required: false, default: /dich-vu/}
+      - {label: Tên dịch vụ, name: serviceName, widget: string, required: false, default: dịch vụ}

@@ -1,0 +1,101 @@
+/* Film kit "tbv": the screens of the brand-strategy video. Built on sdoc, gdocs and atoms; only what those do not give. Prefix kd-. */
+/* every block that comes in with tl.at and has a state of its own lists the transitions of both */
+.kd-cd,.kd-lr,.kd-rf,.kd-pl,.kd-bp,.kd-rc,.kd-sw,.kd-wc{transition:opacity .5s ease,transform .55s cubic-bezier(.2,.8,.2,1),background .3s,box-shadow .3s,border-color .3s}
+.kd-meta{margin:0;color:#5f6368;font-size:10.5px}
+.gd-paper .sy-tb,.gd-paper .sy-bx,.kd-meta,.kd-cs,.kd-sn,.kd-ba,.kd-wh{flex:none}
+/* a bar of facts laid over the bottom of a sheet */
+.kd-sum{position:absolute;left:34px;right:12px;bottom:32px;z-index:3;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:7px 10px;border:1px solid #dadce0;border-radius:9px;background:#fff;box-shadow:0 3px 10px #0003;color:#3c4043;font-size:11px}
+.kd-st{display:inline-flex;align-items:center;gap:4px;padding:2px 10px;border-radius:999px;background:#f1f3f4;color:#3c4043;font-size:11px;white-space:nowrap}
+.kd-st b{font-weight:700;color:#202124}
+.kd-st.warn{background:#fef7e0;color:#7a4a00}.kd-st.ok{background:#e6f4ea;color:#0d652d}.kd-st.warn b,.kd-st.ok b{color:inherit}
+.gd-pg .gd-r .gd-c.kd-lo,.gd-pg .gd-r.cur .gd-c.kd-lo,.gd-pg .gd-r.cur.gone .gd-c.kd-lo{background:#fef7e0;color:#7a4a00;font-weight:600}
+.gd-pg .gd-r .gd-c.kd-ok,.gd-pg .gd-r.cur .gd-c.kd-ok,.gd-pg .gd-r.cur.gone .gd-c.kd-ok{background:#e6f4ea;color:#0d652d;font-weight:600}
+/* sdoc gives these no "off" state */
+.sy-nt.cur.off{outline-color:transparent;box-shadow:0 2px 5px #0002}
+.sy-mp.cur.off b{box-shadow:0 2px 5px #0003}
+
+/* the three places the shop speaks */
+.kd-cs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.kd-cd{display:flex;flex-direction:column;align-items:flex-start;gap:7px;min-height:150px;padding:14px 14px;border:1px solid #dadce0;border-radius:8px;background:#fff}
+.kd-cd small{color:#5f6368;font-size:9.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.kd-nm{color:#202124;font-size:17px;font-weight:700;line-height:1.2}
+.kd-cd p{margin:0;flex:1;color:#3c4043;font-size:12px;font-style:italic;line-height:1.4}
+.kd-cd.cur{border-color:#1a73e8;box-shadow:0 0 0 2px #1a73e840}.kd-cd.cur.off{border-color:#dadce0;box-shadow:none}
+
+.kd-kv .sy-tr{min-height:50px;font-size:11.5px}.kd-kv .sy-tr.hd{min-height:28px;font-size:10px}
+/* the whiteboard bar */
+.kd-bar{display:flex;align-items:center;gap:8px;padding:8px 12px;border-left:3px solid #e8579a;border-radius:3px;background:#fff;box-shadow:0 2px 6px #0002;color:#202124;font-size:11px;line-height:1.35}
+.kd-bar .at-i{flex:none;width:15px;height:15px}
+
+/* the slides */
+.kd-sx{gap:6px}
+.kd-ld{margin:0;color:#3c4043;font-size:10.5px;line-height:1.35}
+.kd-gx{flex:1;min-height:0;display:grid;grid-template-columns:236px 1fr;gap:10px;align-items:center}
+.kd-gl{display:flex;flex-direction:column;align-items:center;gap:2px}
+.kd-lg{display:flex;gap:12px;color:#5f6368;font-size:9.5px}
+.kd-lg span{display:inline-flex;align-items:center;gap:4px}
+.kd-lg i{display:block;width:12px;height:8px;border-radius:2px;border:1.5px solid #1a73e8;background:#1a73e833}
+.kd-lg i.kd-l2{border:1.5px dashed #9aa0a6;background:transparent}
+.kd-gr{display:flex;flex-direction:column;gap:2px}
+.kd-lr{display:grid;grid-template-columns:62px 72px 1fr;align-items:center;gap:8px;min-height:30px;padding:2px 8px;border-bottom:1px solid #eceff1;color:#3c4043;font-size:10px}
+.kd-lr b{color:#202124;font-size:11px;font-weight:700}
+.kd-lr small{color:#5f6368;font-size:9.5px;line-height:1.25}
+.kd-pp{display:flex;gap:3px}
+.kd-pp i{display:block;width:11px;height:11px;border-radius:50%;background:#e8eaed;transition:background .3s ease}
+.kd-pp i.kd-f{background:#4285f4}.kd-pp.kd-lw i.kd-f{background:#f29900}
+.kd-lr.cur{background:#e8f0fe;box-shadow:inset 3px 0 0 #1a73e8}.kd-lr.cur.off{background:transparent;box-shadow:none}
+.kd-gr .kd-ld{margin-top:4px}
+.kd-mw{flex:1;min-height:0;display:flex;padding-right:6px}
+.kd-mw .sy-mx{flex:1;min-width:0}
+
+/* the positioning sentence */
+.kd-sn{margin:4px 0 0;padding:16px 14px 6px;border:1px solid #dadce0;border-radius:8px;background:#fff;color:#202124;font-size:13.5px;line-height:2.1}
+.kd-pc{position:relative;padding:1px 4px;border-radius:4px;transition:background .4s ease}
+.kd-pc small{position:absolute;left:2px;top:-13px;color:#5f6368;font-size:8px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap}
+.kd-pc.kd-lit.kd-p1{background:#e8f0fe}.kd-pc.kd-lit.kd-p2{background:#e6f4ea}.kd-pc.kd-lit.kd-p3{background:#fde7ef}
+
+/* the brand house */
+.kd-hs{flex:1;min-height:0;display:flex;flex-direction:column;gap:5px}
+.kd-rf{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:1px;height:58px;padding-bottom:6px;background:linear-gradient(#ffe0ea,#ffc4d8);clip-path:polygon(0 100%,50% 0,100% 100%);color:#7a1f47}
+.kd-rf small{font-size:8px;font-weight:700;letter-spacing:.08em}.kd-rf b{font-size:13px;font-weight:700}
+.kd-pls{flex:none;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:0 6px}
+.kd-pl{display:flex;flex-direction:column;gap:2px;padding:7px 10px;border:1px solid #dadce0;border-top:3px solid #e8579a;border-radius:4px;background:#fff}
+.kd-pl small{color:#80868b;font-size:8px;font-weight:700;letter-spacing:.08em}
+.kd-pl b{color:#202124;font-size:12px;font-weight:700}.kd-pl span{color:#3c4043;font-size:10px;line-height:1.3}
+.kd-pl.cur{border-color:#1a73e8;border-top-color:#1a73e8;box-shadow:0 0 0 2px #1a73e840}.kd-pl.cur.off{border-color:#dadce0;border-top-color:#e8579a;box-shadow:none}
+.kd-bw{flex:none;padding:5px 8px 7px;border-radius:6px;background:#f1f3f4}
+.kd-bw>small{display:block;margin-bottom:4px;color:#5f6368;font-size:8px;font-weight:700;letter-spacing:.08em}
+.kd-bs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.kd-bp{display:flex;flex-direction:column;gap:1px;padding:5px 9px;border:1px solid #81c995;border-radius:6px;background:#e6f4ea;color:#0d652d}
+.kd-bp b{font-size:11px;font-weight:700}.kd-bp em{font-size:9.5px;font-style:normal}
+.kd-bp.kd-no{border:1px dashed #e37400;background:#fef7e0;color:#7a4a00}
+.kd-bp.cur{box-shadow:0 0 0 2px #1a73e855}.kd-bp.cur.off{box-shadow:none}
+
+/* the voice: before and after */
+.kd-ba{display:grid;grid-template-columns:1fr 1.15fr;gap:8px}
+.kd-bb{display:flex;flex-direction:column;gap:4px;padding:8px 10px;border:1px solid;border-radius:8px;transition:opacity .5s ease,transform .55s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
+.kd-bb small{font-size:8.5px;font-weight:700;letter-spacing:.08em}
+.kd-bb p{margin:0;color:#202124;font-size:11.5px;line-height:1.4}
+.kd-bb.kd-bad{border-color:#f28b82;background:#fce8e6;color:#a50e0e}.kd-bb.kd-good{border-color:#81c995;background:#e6f4ea;color:#0d652d}
+.kd-bb.cur{box-shadow:0 0 0 2px #1a73e855}.kd-bb.cur.off{box-shadow:none}
+.kd-chs{display:flex;flex-wrap:wrap;gap:5px;min-height:18px}
+
+/* the rules of use */
+.kd-rg{flex:none;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.kd-rc{gap:2px;padding:7px 10px}
+.kd-rc b{color:#202124;font-size:11.5px;font-weight:700}.kd-rc p{margin:0;color:#3c4043;font-size:10.5px;line-height:1.3}
+.kd-rc em{color:#b3265e;font-size:10px;font-style:normal;font-weight:600}
+.kd-rc.cur{border-color:#1a73e8;box-shadow:0 0 0 2px #1a73e840;background:#fff}.kd-rc.cur.off{border-color:#dadce0;box-shadow:none}
+.kd-sl{flex:none;color:#5f6368;font-size:9px;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+.kd-sws{flex:none;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.kd-sw{display:flex;align-items:center;gap:7px;padding:5px 8px;border:1px solid #dadce0;border-radius:8px;background:#fff}
+.kd-sw i{flex:none;display:block;width:22px;height:22px;border-radius:5px;box-shadow:inset 0 0 0 1px #0002}
+.kd-sw b{display:block;color:#202124;font-size:10.5px;font-weight:700}.kd-sw small{display:block;color:#80868b;font-size:9px}
+.kd-sw.cur{border-color:#1a73e8;box-shadow:0 0 0 2px #1a73e840}.kd-sw.cur.off{border-color:#dadce0;box-shadow:none}
+
+/* the reminder about the trademark */
+.kd-wh{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.kd-wc{display:flex;flex-direction:column;gap:1px;padding:7px 10px;border:1px solid #dadce0;border-radius:8px;background:#fff}
+.kd-wc small{color:#5f6368;font-size:8.5px;font-weight:700;letter-spacing:.08em}
+.kd-wc b{color:#202124;font-size:11.5px;font-weight:700}.kd-wc span{color:#3c4043;font-size:10.5px;line-height:1.3}
+.kd-wc.cur{border-color:#1a73e8;box-shadow:0 0 0 2px #1a73e840}.kd-wc.cur.off{border-color:#dadce0;box-shadow:none}

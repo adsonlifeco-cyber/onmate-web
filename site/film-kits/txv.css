@@ -1,0 +1,87 @@
+/* Film kit "txv": the screens of the digital-transformation video. Built on sdoc, gdocs and atoms; only what those do not give. Prefix pz-. */
+/* every block that comes in with tl.at and has a state of its own lists the transitions of both */
+.pz-lv,.pz-wr,.pz-od,.pz-lt,.pz-tl,.pz-br,.pz-cd{transition:opacity .5s ease,transform .55s cubic-bezier(.2,.8,.2,1),background .3s,box-shadow .3s}
+/* a bar of facts laid over the bottom of a sheet */
+.pz-sum{position:absolute;left:34px;right:12px;bottom:32px;z-index:3;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:7px 10px;border:1px solid #dadce0;border-radius:9px;background:#fff;box-shadow:0 3px 10px #0003;color:#3c4043;font-size:11px}
+.pz-st{display:inline-flex;align-items:center;gap:4px;padding:2px 10px;border-radius:999px;background:#f1f3f4;color:#3c4043;font-size:11px;white-space:nowrap}
+.pz-st b{font-weight:700;color:#202124}
+.pz-st.warn{background:#fef7e0;color:#7a4a00}.pz-st.ok{background:#e6f4ea;color:#0d652d}.pz-st.warn b,.pz-st.ok b{color:inherit}
+.gd-pg .gd-r .gd-c.pz-lo,.gd-pg .gd-r.cur .gd-c.pz-lo,.gd-pg .gd-r.cur.gone .gd-c.pz-lo{background:#fef7e0;color:#7a4a00;font-weight:600}
+.gd-pg .gd-r .gd-c.pz-ok,.gd-pg .gd-r.cur .gd-c.pz-ok,.gd-pg .gd-r.cur.gone .gd-c.pz-ok{background:#e6f4ea;color:#0d652d;font-weight:600}
+.pz-meta{margin:0;color:#5f6368;font-size:10.5px}
+.gd-paper .sy-tb,.gd-paper .sy-bx,.pz-meta{flex:none}
+.pz-kv .sy-tr span:first-child{color:#202124}
+/* sdoc gives these no "off" state */
+.sy-nt.cur.off{outline-color:transparent;box-shadow:0 2px 5px #0002}
+.sy-lb.cur.off{box-shadow:none}
+
+/* the report of readiness: four areas with five dots each */
+.pz-lvs{display:flex;flex-direction:column;border:1px solid #dadce0;border-radius:8px;background:#fff;overflow:hidden}
+.pz-lv{display:grid;grid-template-columns:74px 96px 1fr auto;align-items:center;gap:10px;min-height:48px;padding:4px 12px;border-bottom:1px solid #eceff1}
+.pz-lv:last-child{border-bottom:0}
+.pz-la{color:#202124;font-size:12.5px;font-weight:700}
+.pz-pips{display:flex;gap:4px}
+.pz-pips i{display:block;width:15px;height:15px;border-radius:50%;background:#e8eaed;transition:background .3s ease}
+.pz-pips i.pz-f{background:#4285f4}.pz-pips.lo i.pz-f{background:#f29900}
+.pz-lw{display:flex;flex-direction:column;min-width:0}.pz-lw em{color:#202124;font-size:11px;font-style:normal;font-weight:700}.pz-lw small{color:#5f6368;font-size:10px;line-height:1.3}
+.pz-lv.cur,.pz-wr.cur,.pz-br.cur{background:#e8f0fe;box-shadow:inset 3px 0 0 #1a73e8}
+.pz-lv.cur.off,.pz-wr.cur.off,.pz-br.cur.off{background:transparent;box-shadow:none}
+
+/* the dots of the steps of a process */
+.pz-dots{display:flex;gap:4px}
+.pz-dots i{display:block;width:14px;height:14px;border-radius:3px;background:#dadce0}.pz-dots i.pz-dm{background:#f29900}
+
+/* the slides */
+.pz-sx{gap:6px}
+.pz-ld{margin:0;color:#3c4043;font-size:10.5px;line-height:1.35}
+.pz-wm{flex:none;display:flex;flex-direction:column;border:1px solid #dadce0;border-radius:8px;background:#fff;overflow:hidden}
+.pz-wr{display:grid;grid-template-columns:76px repeat(6,1fr) 44px;align-items:center;min-height:32px;padding:0 6px;border-bottom:1px solid #eceff1;color:#3c4043;font-size:10px}
+.pz-wr:last-child{border-bottom:0}
+.pz-wr.hd{min-height:26px;background:#f8f9fa;color:#5f6368;font-size:9px;font-weight:700}
+.pz-wr b{color:#202124;font-size:10.5px;font-weight:600}
+.pz-c{display:flex;align-items:center;justify-content:center;min-width:0;text-align:center}
+.pz-dt{display:block;width:12px;height:12px;border-radius:50%;background:#4285f4}
+.pz-cn{font-style:normal;font-weight:700;color:#3c4043}.pz-cn.hi{padding:1px 8px;border-radius:999px;background:#fef7e0;color:#7a4a00}
+.pz-ods{flex:1;min-height:0;display:grid;grid-template-columns:1.25fr 1fr;gap:10px}
+.pz-ol{display:flex;flex-direction:column;gap:6px}
+.pz-od{display:grid;grid-template-columns:24px 1fr auto;align-items:center;gap:9px;padding:9px 10px;border:1px solid #dadce0;border-radius:8px;background:#fff}
+.pz-on{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#9aa0a6;color:#fff;font-size:11px;font-style:normal;font-weight:700}
+.pz-od.g .pz-on{background:#188038}.pz-od.b .pz-on{background:#1a73e8}
+.pz-od>b{color:#202124;font-size:11.5px;font-weight:600}
+.pz-ot{padding:2px 9px;border-radius:999px;background:#f1f3f4;color:#3c4043;font-size:10px;font-weight:600;white-space:nowrap}
+.pz-od.g .pz-ot{background:#e6f4ea;color:#0d652d}.pz-od.b .pz-ot{background:#e8f0fe;color:#174ea6}
+.pz-od.cur{box-shadow:0 0 0 2px #1a73e8}.pz-od.cur.off{box-shadow:none}
+.pz-lt{display:flex;flex-direction:column;gap:5px;padding:10px 12px;border:2px dashed #bdc1c6;border-radius:8px;background:#f8f9fa}
+.pz-lt small{color:#5f6368;font-size:9px;font-weight:700;letter-spacing:.06em}
+.pz-lt b{color:#202124;font-size:12px;font-weight:700}
+.pz-lt span{color:#a50e0e;font-size:10.5px;font-weight:600}
+.pz-lt em{color:#3c4043;font-size:10px;font-style:normal;line-height:1.4}
+.pz-lt.cur{border-color:#1a73e8;box-shadow:0 0 0 2px #1a73e840}.pz-lt.cur.off{border-color:#bdc1c6;box-shadow:none}
+.pz-gw{flex:none}
+.pz-sx .sy-gr{min-height:44px}.pz-sx .sy-gb{top:14px}
+
+/* the windows of a diagram tool and a dashboard */
+.pz-pj{position:absolute;inset:0;display:flex;flex-direction:column;background:#f6f8fa}
+.pz-ph{flex:none;display:flex;align-items:center;gap:8px;height:38px;padding:0 12px;border-bottom:1px solid #dadce0;background:#fff;color:#202124;font-size:13px}
+.pz-ph b{font-weight:700}
+.pz-pi{display:block;width:16px;height:16px;border-radius:4px;background:#12b5cb}
+.pz-pb{flex:1;min-height:0;display:flex;flex-direction:column;gap:9px;padding:12px;overflow:hidden}
+.pz-qn{flex:none;color:#3c4043;font-size:12.5px}
+.pz-lg{flex:none;display:flex;gap:14px;color:#5f6368;font-size:10.5px}
+.pz-lg span{display:inline-flex;align-items:center;gap:5px}
+.pz-lg i{display:block;width:13px;height:13px;border-radius:3px;border:1.5px solid #4285f4;background:#e8f0fe}
+.pz-lg i.pz-m1{border-color:#e37400;background:#fef7e0}.pz-lg i.pz-m2{border-color:#d93025;background:#fce8e6}
+.pz-pb .sy-lw{flex:none;align-self:flex-start}
+.pz-tls{flex:none;display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.pz-tl{display:flex;flex-direction:column;gap:2px;padding:9px 12px;border-radius:8px;background:#fff;box-shadow:0 1px 2px #0002}
+.pz-tl small{color:#5f6368;font-size:10px}.pz-tl b{color:#202124;font-size:24px;font-weight:500;line-height:1.1}.pz-tl em{color:#5f6368;font-size:10px;font-style:normal}
+.pz-tl.hi b{color:#b06000}
+.pz-tl.cur{box-shadow:0 0 0 2px #1a73e8}.pz-tl.cur.off{box-shadow:0 1px 2px #0002}
+.pz-cd{flex:none;display:flex;flex-direction:column;padding:8px 4px;border-radius:8px;background:#fff;box-shadow:0 1px 2px #0002}
+.pz-ct{padding:0 8px 4px;color:#5f6368;font-size:10px;font-weight:700}
+.pz-br{display:grid;grid-template-columns:112px 1fr 50px;align-items:center;gap:10px;min-height:27px;padding:1px 8px;border-bottom:1px solid #eceff1;color:#3c4043;font-size:11px}
+.pz-br:last-child{border-bottom:0}
+.pz-br .k{text-align:right;color:#5f6368}
+.pz-bt{display:flex;align-items:center;gap:6px;padding-right:46px;min-width:0}
+.pz-bt b{flex:none;font-weight:600;color:#202124}
+.pz-bb{display:block;flex:none;height:12px;border-radius:2px;background:#8ab4f8}.pz-bb.lo{background:#f29900}

@@ -1,0 +1,72 @@
+/* film kit "dov": see dist/film-kits/dov.js. The two screens of the overview video of the group Dữ liệu & Phân tích: three small illustrations of the situations, and the map of the twelve services
+   in four groups of work (sample data). Prefix do-. Theme-free like film-stage.css. */
+
+/* ---------- the three situations ---------- */
+.do-tiles{position:absolute;inset:22px 20px 74px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.do-tile{display:flex;flex-direction:column;min-height:0;overflow:hidden;border:1px solid #ffffff24;border-radius:16px;background:linear-gradient(160deg,#ffffff14,#ffffff08);color:#eaf4fb}
+.do-tp{position:relative;flex:1;min-height:0;margin:10px 10px 0;overflow:hidden;border-radius:10px;background:#fff;color:#1d2433}
+.do-il{position:absolute;inset:0;display:flex;flex-direction:column;gap:8px;padding:10px;font-size:11.5px}
+.do-ft{min-height:94px;padding:10px 12px 12px}
+.do-ft b{display:block;font-size:14px;line-height:1.3}
+.do-ft small{display:block;margin-top:3px;color:#a9bccb;font-size:11px;line-height:1.4}
+.do-ih{flex:none}
+.do-ih b{display:block;font-size:11.5px;line-height:1.25}
+.do-st1{flex:none;display:grid;align-items:center;min-height:46px}
+.do-st1>*{grid-area:1/1}
+.do-st1 .do-out{opacity:0!important}
+.do-cx{display:block}
+.do-cx .at-pill{padding:4px 10px;font-size:10.5px;line-height:1.3;white-space:normal}
+.do-sr,.do-wk,.do-cl,.do-df{transition:opacity .5s ease,transform .55s cubic-bezier(.2,.8,.2,1),background .3s,border-color .3s,box-shadow .3s}
+
+/* 1. two places, two numbers */
+.do-sg{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;gap:8px}
+.do-sr{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:5px;padding:8px 10px;border:1.5px solid #dde1e7;border-radius:9px;background:#f8f9fb}
+.do-sr small{color:#6b7686;font-size:9.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.do-sr b{font-size:28px;font-weight:600;line-height:1.1}
+.do-ct{height:10px;border-radius:5px;background:#e3e6eb;overflow:hidden}
+.do-bf{display:block;min-width:3px;height:100%;border-radius:5px;background:#aab4ff;transform:scaleX(0);transform-origin:left;transition:transform .7s cubic-bezier(.2,.8,.2,1)}.do-bf.do-gr{transform:scaleX(1)}
+.do-sr.do-mix{border-color:#f0b9b4;border-style:dashed;background:#fff1f0}
+.do-df{position:absolute;right:8px;top:50%;margin-top:-11px;padding:3px 9px;border-radius:999px;background:#fff;box-shadow:0 1px 4px #0003;color:#c5221f;font-size:10px;font-style:normal;font-weight:700;white-space:nowrap}
+
+/* 2. the weekly report */
+.do-wl{flex:1;min-height:0;display:flex;flex-direction:column;gap:7px}
+.do-wk{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:6px;padding:0 10px;border:1.5px solid #dde1e7;border-radius:9px;background:#f8f9fb}
+.do-wk b{font-size:12.5px;line-height:1.25}
+.do-wk .at-pill{padding:3px 9px;font-size:10.5px}
+.do-wk.do-mix{border-color:#f0b9b4;border-style:dashed;background:#fff1f0}
+
+/* 3. customers waiting for a call */
+.do-ll{flex:1;min-height:0;display:flex;flex-direction:column;gap:7px}
+.do-cl{flex:1;min-height:0;display:flex;align-items:center;gap:8px;padding:0 9px;border:1.5px solid #dde1e7;border-radius:9px;background:#f8f9fb}
+.do-cn{min-width:0;display:flex;flex-direction:column;gap:3px}
+.do-cn b{font-size:11.5px;line-height:1.25;white-space:nowrap}
+.do-cn span{display:flex;align-items:center;gap:6px}
+.do-cn code{color:#51607a;font-family:ui-monospace,Consolas,monospace;font-size:10.5px}
+.do-cn em{padding:1px 7px;border-radius:999px;background:#fef7e0;color:#b06000;font-size:9px;font-style:normal;font-weight:700;white-space:nowrap}
+.do-cl.do-mix{border-color:#f0b9b4;border-style:dashed;background:#fff1f0}
+
+/* ---------- the map of the twelve services ---------- */
+.do-map{position:absolute;inset:22px 20px 74px;display:flex;flex-direction:column;gap:12px;color:#eaf4fb}
+.do-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.do-top b{font-size:16px}
+.do-top span{color:#a9bccb;font-size:12px}
+.do-cols{flex:1;min-height:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.do-gc{display:flex;flex-direction:column;gap:8px;min-width:0;min-height:0}
+.do-sh{display:flex;align-items:center;gap:7px;padding:8px 10px;border:1px solid #ffffff30;border-radius:10px;background:#9aa8ff26}
+.do-sh i{flex:none;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#9aa8ff;color:#0b1020;font-size:11px;font-style:normal;font-weight:700}
+.do-sh b{font-size:12.5px;line-height:1.25}
+.do-sl{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px}
+.do-sv{flex:1;min-height:0;display:flex;flex-direction:column;gap:5px;padding:10px 10px;border:1px solid #ffffff2a;border-radius:11px;background:#f6f9fc;color:#1d2433;transition:opacity .5s ease,transform .55s cubic-bezier(.2,.8,.2,1),border-color .3s,box-shadow .3s,background .3s}
+.do-nr{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.do-no{color:#6b7686;font-size:8.5px;font-weight:700;letter-spacing:.05em;white-space:nowrap}
+.do-ic{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#e8eaff;color:#3f4bbf}
+.do-ic .at-i{width:13px;height:13px}
+.do-sv b{margin-top:1px;font-size:13.5px;line-height:1.3}
+.do-sv small{flex:1;color:#51607a;font-size:11px;line-height:1.4}
+.do-go{align-self:flex-start;padding:3px 8px;border-radius:999px;background:#e8eaff;color:#3f4bbf;font-size:10px;font-weight:600;opacity:0;transition:opacity .3s}
+.do-gc .do-sv.do-sel{border-color:#9aa8ff;background:#fff;box-shadow:0 0 0 2px #9aa8ffaa}
+.do-gc .do-sv.do-sel .do-go{opacity:1}
+.do-gc .do-sv.do-sel.off{border-color:#ffffff2a;background:#f6f9fc;box-shadow:none}
+.do-gc .do-sv.do-sel.off .do-go{opacity:0}
+
+@media (prefers-reduced-motion:reduce){.do-sr,.do-wk,.do-cl,.do-df,.do-bf,.do-sv,.do-go{transition:none}}

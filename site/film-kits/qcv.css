@@ -1,0 +1,167 @@
+/* kit "qcv" (prefix ek-), on the library mkwin: advertising on an orange marketplace, from the products worth advertising to the decision for next month */
+
+/* shared: two nodes in one place, the columns of a page */
+.ek-pr{display:grid;align-items:center;justify-items:start}
+.ek-pr>*{grid-area:1/1}
+.ek-pr>.gone{visibility:hidden}
+.mw-tr>span.r .ek-pr{justify-items:end}
+.ek-g2{flex:none;display:grid;grid-template-columns:.8fr 1.3fr;gap:8px;align-items:start}
+.ek-g2.e{grid-template-columns:1fr 1fr}
+.ek-g2.w{grid-template-columns:1.3fr 1fr}
+.ek-g2>*{min-width:0}
+.ek-col{display:flex;flex-direction:column;gap:8px;min-width:0}
+.ek-ad{display:inline-block;padding:0 4px;border:1px solid var(--k);border-radius:2px;color:var(--k);font-size:8.5px;font-style:normal;line-height:1.5}
+
+/* the situation: three products, nobody knows which one pays */
+.ek-lns{display:flex;flex-direction:column;gap:4px}
+.ek-ln{display:flex;align-items:center;gap:9px;padding:6px 8px;border-radius:5px;transition:background .3s}
+.ek-ln>.mw-it{flex:1}
+.ek-ln>.mw-tag{flex:none}
+.ek-q{flex:none;display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#fff3e0;color:#d9730d;font-size:11px;font-style:normal;font-weight:600}
+.ek-ln.hl{background:var(--k2)}
+.ek-ln.hl.off{background:transparent;outline:0;box-shadow:none}
+
+/* the products worth advertising */
+.ek-rus{display:flex;gap:8px}
+.ek-ru{flex:1;display:flex;align-items:center;gap:6px;padding:6px 9px;border:1px solid var(--bd);border-radius:var(--r);color:#555;font-size:10.5px;transition:background .3s,border-color .3s,color .3s}
+.ek-ru .at-i,.ek-ru .pf-i{flex:none;width:12px;height:12px;color:#c8c8c8;transition:color .3s}
+.ek-ru.on{border-color:#26aa6e;background:#e9f7ee;color:#16803c;font-weight:600}
+.ek-ru.on .at-i,.ek-ru.on .pf-i{color:#16803c}
+.ek-mk{display:inline-flex;align-items:center;gap:3px}
+.ek-mk .at-i,.ek-mk .pf-i{width:11px;height:11px}
+.ek-mk.ok{color:#16803c}
+.ek-mk.no{color:#d93025}
+
+/* the ceiling of the cost of an order */
+.ek-cls{display:flex;flex-direction:column;gap:2px}
+.ek-cl{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:5px 3px;border-bottom:1px solid #f0f0f0;font-size:10.5px}
+.ek-cl b{font-weight:500}
+.ek-cl.res{margin-top:2px;border:0;border-radius:4px;background:var(--k2)}
+.ek-cl.res span,.ek-cl.res b{color:var(--k);font-weight:600}
+.ek-ce{display:flex;flex-direction:column;align-items:center;gap:6px;padding:6px 0 2px;text-align:center}
+.ek-ce small{color:var(--mu);font-size:10px}
+.ek-big{color:var(--k);font-size:27px;font-weight:500;line-height:1.1}
+.ek-split{align-self:stretch;display:flex;overflow:hidden;border-radius:4px;font-size:10px}
+.ek-split .a,.ek-split .b{flex:1;padding:5px 8px}
+.ek-split .a{background:var(--k);color:#fff}
+.ek-split .b{background:#e9f7ee;color:#16803c}
+
+/* the new ad */
+.ek-fm{display:flex;flex-direction:column;gap:8px}
+.ek-r2{display:grid;grid-template-columns:1fr 1.3fr;gap:8px}
+.ek-r2>*{min-width:0}
+.ek-pd{display:flex;flex-direction:column;gap:5px}
+.ek-pd>small{color:#555;font-size:10px;font-weight:500}
+.ek-pi{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 9px;border:1px solid var(--bd);border-radius:var(--r)}
+.ek-ops{display:flex;flex-direction:column;gap:8px}
+.ek-op{display:flex;align-items:flex-start;gap:9px;padding:9px 10px;border:1px solid var(--bd);border-radius:var(--r);transition:background .3s,border-color .3s}
+.ek-op.dim{opacity:.6}
+.ek-op.on{border-color:var(--k);background:var(--k2)}
+.ek-op b{display:flex;align-items:center;gap:5px;font-size:11px;font-weight:600}
+.ek-op b .at-i,.ek-op b .pf-i{width:12px;height:12px;color:var(--k)}
+.ek-op small{display:block;margin-top:2px;color:var(--mu);font-size:9.5px;line-height:1.35}
+.ek-rd{flex:none;display:block;width:14px;height:14px;margin-top:1px;border:2px solid #c8c8c8;border-radius:50%;background:#fff;transition:border-color .3s,background .3s}
+.ek-op.on .ek-rd{border-color:var(--k);background:radial-gradient(circle,var(--k) 0 35%,#fff 40%)}
+
+/* the keywords */
+.ek-cb{position:relative;display:block;width:14px;height:14px;border:1.5px solid #c8c8c8;border-radius:3px;background:#fff;transition:background .3s,border-color .3s}
+.ek-cb.on{border-color:var(--k);background:var(--k)}
+.ek-cb.on::after{content:"";position:absolute;left:3.5px;top:.5px;width:3px;height:7px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.ek-kt{font-weight:600}
+.ek-rk{color:#555;font-size:10px;line-height:1.3}
+.ek-kw .mw-tr.dim{opacity:.45}
+
+/* the results the customer meets */
+.ek-rc{flex:none;padding:7px 10px;border-bottom:1px solid #eee;background:#fff;color:#555;font-size:9.5px}
+.ek-rc b{color:#222;font-weight:600}
+.ek-rl{display:flex;flex-direction:column;gap:1px;background:var(--bg)}
+.ek-rs{display:flex;gap:8px;padding:8px 9px;background:#fff;transition:background .3s}
+.ek-rs.cur{background:var(--k2)}
+.ek-rb{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.ek-rb .mw-pr{padding:0}
+.ek-rb small{color:#777;font-size:9px}
+.ek-rn{display:-webkit-box;overflow:hidden;font-size:10.5px;line-height:1.3;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.ek-mt{color:var(--k);font-weight:600}
+.ek-rm{display:flex;align-items:center;gap:6px}
+
+/* the places */
+.ek-pls{display:flex;flex-direction:column;gap:8px}
+.ek-pl{display:flex;align-items:center;gap:8px;padding:7px 9px;border:1px solid var(--bd);border-radius:var(--r)}
+.ek-pl .mw-in{flex:none;width:80px}
+.ek-pli{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--k2);color:var(--k);font-style:normal}
+.ek-pli .at-i,.ek-pli .pf-i{width:12px;height:12px}
+.ek-plt{flex:1;min-width:0;display:flex;flex-direction:column}
+.ek-plt b{font-size:11px;font-weight:600}
+.ek-plt small{color:var(--mu);font-size:9.5px}
+.ek-sw{position:relative;flex:none;display:block;width:30px;height:16px;border-radius:8px;background:#ccc;transition:background .3s}
+.ek-sw::after{content:"";position:absolute;left:2px;top:2px;width:12px;height:12px;border-radius:50%;background:#fff;transition:transform .3s}
+.ek-sw.on{background:#26aa6e}
+.ek-sw.on::after{transform:translateX(14px)}
+.ek-st{display:flex;flex-direction:column;gap:6px}
+.ek-st small{color:var(--mu);font-size:9.5px}
+.ek-st>b{font-size:11px;font-weight:600}
+.ek-sr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.ek-mc{display:flex;flex-direction:column;gap:3px;padding:4px;border:1px solid transparent;border-radius:4px;transition:background .3s,border-color .3s}
+.ek-mc .mw-pic{width:100%;height:auto;aspect-ratio:1}
+.ek-mc span{display:-webkit-box;overflow:hidden;font-size:9px;line-height:1.25;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.ek-mc em{align-self:flex-start}
+.ek-mc.cur{border-color:var(--k);background:var(--k2)}
+.ek-mc.cur.off{border-color:transparent;background:transparent}
+
+/* the budget */
+.ek-lds{display:flex;flex-direction:column;gap:6px}
+.ek-ld{display:flex;align-items:center;gap:9px;padding:7px 9px;border-radius:5px;transition:background .3s}
+.ek-ld>i{flex:none;display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#e2e2e2;color:#fff;transition:background .3s}
+.ek-ld>i .at-i,.ek-ld>i .pf-i{width:11px;height:11px}
+.ek-ld b{font-size:11px;font-weight:600}
+.ek-ld small{display:block;color:var(--mu);font-size:9.5px}
+.ek-ld.on{background:#eef5ff}
+.ek-ld.on>i{background:#1a6ad6}
+.ek-ld.on.done{background:#f3faf5}
+.ek-ld.on.done>i{background:#26aa6e}
+.ek-bds{display:flex;flex-direction:column;gap:2px}
+.ek-bd{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:5px 3px;border-bottom:1px solid #f0f0f0;font-size:10.5px}
+.ek-bd b{flex:none;font-weight:600}
+.ek-bd.tot{margin-top:2px;border:0;border-radius:4px;background:#fafafa}
+
+/* the report, the orders placed against the orders completed, the profit */
+.ek-ro{font-weight:600}
+.ek-ro.neg{color:#d93025}
+.ek-ro.pos{color:#16803c}
+.mw-tr.ek-tot{background:#fafafa;font-weight:600}
+.ek-cmp{flex:none;display:flex;align-items:center;gap:10px}
+.ek-tile{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;padding:9px 12px;border:1px solid var(--bd);border-radius:var(--r);background:#fff;font-size:10.5px}
+.ek-tile small{color:var(--mu);font-size:10px;font-weight:500}
+.ek-tile>div{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.ek-tile>div b{font-size:13px;font-weight:600}
+.ek-tile.k{border-color:var(--k);background:var(--k2)}
+.ek-tile.k small{color:var(--k)}
+.ek-ar{flex:none;display:grid;place-items:center;width:22px;color:var(--mu)}
+.ek-ar .at-i,.ek-ar .pf-i{width:16px;height:16px}
+.ek-eq{flex:none;display:flex;align-items:center;gap:8px}
+.ek-bx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;padding:9px 12px;border-radius:var(--r);background:#fff}
+.ek-bx small{color:var(--mu);font-size:10px}
+.ek-bx b{font-size:16px;font-weight:500}
+.ek-bx.g{background:#e9f7ee}
+.ek-bx.g b{color:#16803c;font-weight:600}
+.ek-op2{flex:none;color:var(--mu);font-size:18px;font-style:normal}
+
+/* the decision */
+.ek-dbs{display:flex;flex-direction:column}
+.ek-db{display:grid;grid-template-columns:1.5fr 2fr 1.7fr;gap:12px;align-items:center;padding:9px 4px;border-bottom:1px solid #f0f0f0}
+.ek-db:last-child{border-bottom:0}
+.ek-dc{display:flex;flex-direction:column;gap:6px;min-width:0}
+.ek-dt b{font-size:12px;font-weight:600}
+.ek-dt small{color:var(--mu);font-size:9.5px}
+.ek-trk{position:relative;height:10px;margin-bottom:14px;border-radius:5px;background:#eee}
+.ek-fl{position:absolute;left:0;top:0;bottom:0;display:block;border-radius:5px;transform:scaleX(0);transform-origin:left;transition:transform .8s ease}
+.ek-fl.on{transform:scaleX(1)}
+.ek-fl.ok{background:#26aa6e}
+.ek-fl.over{background:#d93025}
+.ek-cm{position:absolute;top:-3px;bottom:-3px;width:2px;background:#222;text-decoration:none}
+.ek-cm small{position:absolute;left:50%;top:100%;margin-top:2px;color:#555;font-size:9px;white-space:nowrap;transform:translateX(-50%)}
+.ek-dd{display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-width:0}
+.ek-dd small{color:var(--mu);font-size:9.5px;line-height:1.35}
+.ek-dd small.ek-nx{color:#555;font-weight:500}
+
+@media (prefers-reduced-motion:reduce){.ek-ln,.ek-ru,.ek-op,.ek-rd,.ek-cb,.ek-rs,.ek-sw,.ek-sw::after,.ek-mc,.ek-ld,.ek-ld>i,.ek-fl{transition:none}}
