@@ -5,6 +5,7 @@ import {parse,stringify} from 'yaml';
 import {projectRoot as root,loadContent} from './content.mjs';
 import {checkSite} from './check.mjs';
 import {loadTracking,trackingMode,injectTracking} from './tracking.mjs';
+import {filterHomepagePosts} from './homepage-posts.mjs';
 const local=process.argv.includes('--local');
 const mode=trackingMode({local,preview:process.argv.includes('--preview')});
 const includeDrafts=process.argv.includes('--drafts')||process.env.CMS_INCLUDE_DRAFTS==='1';
@@ -23,6 +24,8 @@ for(const theme of ['ice','aurora','ocean'])fs.copyFileSync(path.join(source,'cm
 process.env.ONMATE_OUTPUT_DIR=stage;
 process.env.CMS_INCLUDE_DRAFTS=includeDrafts?'1':'0';
 const {articles}=await import('../scripts/pages/data-articles.mjs');
+const homepage=path.join(stage,'index.html');
+fs.writeFileSync(homepage,filterHomepagePosts(fs.readFileSync(homepage,'utf8'),articles));
 const {blogIndexPage,articlePage}=await import('../scripts/pages/blog.mjs');
 const {styleInnerPage}=await import('../scripts/onmate-inner-skin.mjs');
 const routes=[['/blog/',blogIndexPage()],...articles.map((a,i)=>[`/blog/${a.slug}/`,articlePage(a,i)])];
@@ -52,8 +55,9 @@ for(const file of walk(stage).filter(f=>f.endsWith('.html'))){
 const verification=checkSite(stage);
 const changedSource=sourceFiles.filter(f=>digest(fs.readFileSync(path.join(source,f)))!==before.get(f));
 if(changedSource.length)throw new Error('Build changed source: '+changedSource.join(','));
-// Outside Blog, the only permitted HTML change is the configured tracking insertion.
-const changedOutsideBlog=sourceFiles.filter(f=>f.endsWith('.html')&&!f.startsWith('blog/')&&fs.existsSync(path.join(stage,f))&&digest(fs.readFileSync(path.join(stage,f)))!==digest(injectTracking(fs.readFileSync(path.join(source,f),'utf8'),tracking,{file:f,mode})));
+// Outside Blog, permit only tracking insertion and removal of unavailable homepage post cards.
+const expectedHtml=file=>{let html=fs.readFileSync(path.join(source,file),'utf8');if(file==='index.html')html=filterHomepagePosts(html,articles);return injectTracking(html,tracking,{file,mode});};
+const changedOutsideBlog=sourceFiles.filter(f=>f.endsWith('.html')&&!f.startsWith('blog/')&&fs.existsSync(path.join(stage,f))&&digest(fs.readFileSync(path.join(stage,f)))!==digest(expectedHtml(f)));
 if(changedOutsideBlog.length)throw new Error('Unexpected changes outside Blog: '+changedOutsideBlog.join(','));
 safeRemove(previous);if(fs.existsSync(out))fs.renameSync(out,previous);
 try{fs.renameSync(stage,out);}catch(error){if(fs.existsSync(previous)&&!fs.existsSync(out))fs.renameSync(previous,out);throw error;}

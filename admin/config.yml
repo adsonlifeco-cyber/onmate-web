@@ -51,7 +51,7 @@ collections:
     label_singular: Bài viết
     folder: content/posts
     create: true
-    delete: false
+    delete: true
     extension: json
     format: json
     slug: '{{slug}}'

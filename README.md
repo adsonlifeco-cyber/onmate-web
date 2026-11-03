@@ -12,7 +12,9 @@ Kho riêng tư: https://github.com/adsonlifeco-cyber/onmate-web
 4. Lưu bản nháp. CMS tạo nhánh và pull request trong GitHub; Cloudflare xây bản xem trước. Kiểm tra nội dung trước khi chuyển sang trạng thái sẵn sàng và **Công bố**.
 5. Khi công bố, nội dung được hợp nhất vào `main`; Cloudflare tự kiểm thử, build và cập nhật website. Chờ deployment báo thành công rồi mở trang bài viết.
 
-**Chuyên mục** cho phép thêm tên nhóm và liên kết dịch vụ mặc định. Công bố chuyên mục mới trước khi chọn nó cho bài viết. Nút **Tạm ẩn bài khỏi website** gỡ bài khỏi trang công khai ở lần build tiếp theo. Đây khác với trạng thái bản nháp đang soạn trong CMS. CMS không bật xóa bài để tránh thao tác nhầm; dùng tạm ẩn khi cần.
+**Chuyên mục** cho phép thêm tên nhóm và liên kết dịch vụ mặc định. Công bố chuyên mục mới trước khi chọn nó cho bài viết. Nút **Tạm ẩn bài khỏi website** gỡ bài khỏi trang công khai ở lần build tiếp theo. Đây khác với trạng thái bản nháp đang soạn trong CMS.
+
+**Xoá bài viết:** vào **Bài viết**, mở bài muốn xoá, chọn **Xoá mục đã được công bố này** rồi xác nhận. Bài đã công bố sẽ được xoá khỏi GitHub `main` ngay; Cloudflare tự deploy để gỡ trang bài, mục trong Blog, sitemap và thẻ nổi bật tương ứng trên trang chủ. Không cần công bố thêm một lần. Với bài đang sửa nháp, nút xoá có thể chỉ bỏ thay đổi chưa công bố; quay về bản đã công bố để xoá bài gốc. Có thể khôi phục nội dung qua lịch sử Git. Nếu chỉ cần ẩn tạm, dùng công tắc **Tạm ẩn bài khỏi website**.
 
 CMS quản lý Blog, Chuyên mục và mã theo dõi toàn website. Giao diện, trang chủ, dịch vụ, menu và tính năng cần sửa mã nguồn bên dưới.
 
@@ -104,8 +106,8 @@ Muốn quay về phiên bản cũ: chọn deployment production thành công tr�
 
 ## Phạm vi kiểm tra
 
-Build kiểm tra nội dung, đường dẫn ảnh, liên kết nội bộ, giới hạn Cloudflare và file riêng tư bị lẫn vào upload. Ngoài Blog, HTML chỉ được thay đổi đúng phần chèn mã theo dõi đã cấu hình; nguồn `site/` luôn được giữ nguyên. Test kiểm tra Markdown, lọc mã độc, bài ẩn/chuyên mục, ký tự tiêu đề, bản xem trước Cloudflare và OAuth state, PKCE, cookie, allowlist, quyền repo. Các test tracking kiểm tra vị trí chèn, giữ nguyên mã, loại trừ Admin/OAuth/local/preview, bật/tắt và dữ liệu cấu hình lỗi.
+Build kiểm tra nội dung, đường dẫn ảnh, liên kết nội bộ, giới hạn Cloudflare và file riêng tư bị lẫn vào upload. Ngoài Blog, HTML chỉ được thay đổi phần chèn mã theo dõi và gỡ thẻ bài nổi bật không còn công khai trên trang chủ; nguồn `site/` luôn được giữ nguyên. Test kiểm tra Markdown, lọc mã độc, bài ẩn/chuyên mục, ký tự tiêu đề, bản xem trước Cloudflare và OAuth state, PKCE, cookie, allowlist, quyền repo. Các test tracking kiểm tra vị trí chèn, giữ nguyên mã, loại trừ Admin/OAuth/local/preview, bật/tắt và dữ liệu cấu hình lỗi.
 
-Kiểm tra ngày 03/11/2026: 19 test đạt; 161 trang công khai; 8 bài cũ đã đối chiếu nội dung; đã thử tạo bài mới, ẩn bài và giữ bản dựng trước khi gặp nội dung lỗi. Đã đăng nhập CMS thực tế, lưu bản nháp và nhận bản xem trước từ GitHub/Cloudflare. CMS tự chuyển từ www hoặc pages.dev về onmate.vn để dùng đúng phiên đăng nhập.
+Kiểm tra ngày 03/11/2026: 21 test đạt; 161 trang công khai; 8 bài cũ đã đối chiếu nội dung; đã thử tạo bài mới, ẩn bài và giữ bản dựng trước khi gặp nội dung lỗi. Đã đăng nhập CMS thực tế, lưu bản nháp và nhận bản xem trước từ GitHub/Cloudflare. CMS tự chuyển từ www hoặc pages.dev về onmate.vn để dùng đúng phiên đăng nhập.
 
 Giới hạn đã biết: bản Decap được ghim phiên bản có 38 cảnh báo phụ thuộc npm (11 high), chủ yếu ở chuỗi phụ thuộc trình biên tập và công cụ phát triển. Chưa xử lý hết các cảnh báo upstream; Pages Functions OAuth không dùng các gói này. Kiểm tra `npm audit` khi nâng phiên bản, không tự dùng `npm audit fix --force`. Công cụ tự động trên Chrome chưa được quyền chọn file local; bước chọn file qua giao diện cần kiểm tra thủ công, còn nhánh nội dung và việc render ảnh đã được kiểm tra riêng.
