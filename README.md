@@ -140,4 +140,3 @@ Build kiểm tra nội dung, đường dẫn ảnh, liên kết nội bộ, gi�
 Kiểm tra ngày 03/11/2026: 36 test đạt, gồm đăng nhập, thu hồi phiên, CSRF, giới hạn thử mật khẩu, phân quyền API và chống ghi đè phiên bản cũ. Bản Cloudflare local đã đăng nhập quản trị/biên tập và đọc đủ 8 bài; biên tập bị chặn truy cập tài khoản/cấu hình. Bộ build tiếp tục kiểm tra 161 trang công khai. CMS tự chuyển từ www hoặc pages.dev về onmate.vn để dùng đúng phiên đăng nhập.
 
 Giới hạn đã biết: bản Decap được ghim phiên bản có 38 cảnh báo phụ thuộc npm (11 high), chủ yếu ở chuỗi phụ thuộc trình biên tập và công cụ phát triển. Chưa xử lý hết các cảnh báo upstream; Pages Functions OAuth không dùng các gói này. Kiểm tra `npm audit` khi nâng phiên bản, không tự dùng `npm audit fix --force`. Công cụ tự động trên Chrome chưa được quyền chọn file local; bước chọn file qua giao diện cần kiểm tra thủ công, còn nhánh nội dung và việc render ảnh đã được kiểm tra riêng.
-

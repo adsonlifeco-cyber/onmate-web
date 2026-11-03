@@ -59,7 +59,7 @@ export async function handleCmsApi(context,fetcher=fetch){
   }
   throw new CmsError('Không tìm thấy chức năng.',404);
  }catch(error){
-  if(!(error instanceof CmsError))console.error('CMS API failure:',env.CMS_LOCAL_DEV==='1'?error?.stack:error?.name||'Error');
+  if(!(error instanceof CmsError))console.error('CMS API failure:',env.CMS_LOCAL_DEV==='1'?error?.stack:String(error?.message||error?.name||'Error').replace(/(?:gh[pousr]_[A-Za-z0-9_]+|github_pat_[A-Za-z0-9_]+)/g,'[redacted]').slice(0,600));
   return json({error:error instanceof CmsError?error.message:'Không thể xử lý yêu cầu lúc này. Vui lòng thử lại.'},error instanceof CmsError?error.status:500);
  }
 }
