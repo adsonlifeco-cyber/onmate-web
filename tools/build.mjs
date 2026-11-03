@@ -8,7 +8,7 @@ const local=process.argv.includes('--local');
 const includeDrafts=process.argv.includes('--drafts')||process.env.CMS_INCLUDE_DRAFTS==='1';
 const stage=path.join(root,'.build-staging'),out=path.join(root,'build'),previous=path.join(root,'.build-previous');
 const safeRemove=p=>{const absolute=path.resolve(p);if(![stage,out,previous,path.join(stage,'blog')].includes(absolute))throw new Error('Unsafe build cleanup');fs.rmSync(absolute,{recursive:true,force:true});};
-const walk=(dir,base=dir)=>fs.readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(path.join(dir,e.name),base):[path.relative(base,path.join(dir,e.name)).replaceAll('\\','/')]);
+const walk=(dir,base=dir)=>fs.readdirSync(dir,{withFileTypes:true}).flatMap(e=>{if(e.isSymbolicLink())throw new Error('Symlink in source: '+e.name);return e.isDirectory()?walk(path.join(dir,e.name),base):[path.relative(base,path.join(dir,e.name)).replaceAll('\\','/')];});
 const digest=b=>crypto.createHash('sha256').update(b).digest('hex');
 const source=path.join(root,'site');
 const sourceFiles=walk(source);
@@ -16,6 +16,7 @@ for(const file of sourceFiles)if(fs.lstatSync(path.join(source,file)).isSymbolic
 const before=new Map(sourceFiles.map(file=>[file,digest(fs.readFileSync(path.join(source,file)))]));
 loadContent(root,{includeDrafts}); // validate before touching output
 safeRemove(stage);fs.cpSync(source,stage,{recursive:true});safeRemove(path.join(stage,'blog'));
+for(const theme of ['ice','aurora','ocean'])fs.copyFileSync(path.join(source,'cms-content.css'),path.join(stage,'themes',theme,'cms-content.css'));
 process.env.ONMATE_OUTPUT_DIR=stage;
 process.env.CMS_INCLUDE_DRAFTS=includeDrafts?'1':'0';
 const {articles}=await import('../scripts/pages/data-articles.mjs');
