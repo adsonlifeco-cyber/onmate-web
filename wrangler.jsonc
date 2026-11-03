@@ -1,8 +1,8 @@
 {
   "name": "onmate-web",
   "pages_build_output_dir": "./build",
-  "compatibility_date": "2026-11-03",
-  "compatibility_flags": ["nodejs_compat"],
+  "compatibility_date": "2026-08-03",
+  "compatibility_flags": ["nodejs_compat", "no_nodejs_compat_v2"],
   "d1_databases": [{"binding":"CMS_DB","database_name":"onmate-cms-auth","database_id":"4dc97651-d3ce-4075-98e7-2d4d7d5a2b12"}],
   "vars": {
     "GITHUB_CLIENT_ID": "Ov23lihdfYbRYhDy2zLC",

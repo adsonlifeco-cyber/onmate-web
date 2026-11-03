@@ -1,4 +1,5 @@
 import {scrypt,randomBytes,createHash,createHmac,timingSafeEqual} from 'node:crypto';
+import {Buffer} from 'node:buffer';
 
 export class CmsError extends Error { constructor(message,status=400){super(message);this.status=status;} }
 export const now=()=>Math.floor(Date.now()/1000);

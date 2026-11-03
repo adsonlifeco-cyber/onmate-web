@@ -1,4 +1,5 @@
 import {parse} from 'yaml';
+import {Buffer} from 'node:buffer';
 import {CmsError,originAllowed,requireDatabase,currentSession,login,sessionCookie,manageAccounts,changeOwnPassword,establishGithubSession,rateLimit} from './accounts.js';
 import {contentAction,GitStore,checkPath} from './cms-content.js';
 

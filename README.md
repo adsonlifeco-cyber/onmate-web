@@ -127,6 +127,8 @@ OAuth app **ONMATE CMS** thuộc GitHub của bạn; callback cố định `http
 
 Tài khoản nằm trong D1 `onmate-cms-auth`, binding `CMS_DB`. Mật khẩu được băm scrypt với salt riêng và pepper `CMS_AUTH_SECRET`; kết nối GitHub dùng AES-GCM. Hai secret chỉ lưu trong Cloudflare. Không tự thay `CMS_AUTH_SECRET`: thay khoá sẽ làm mật khẩu và kết nối hiện có không dùng được; cần quy trình đặt lại/kết nối lại có chủ đích. D1 lưu nhật ký thao tác; có thể dùng D1 Time Travel để khôi phục dữ liệu tài khoản. Bản preview không gắn database production.
 
+Pages hiện biên dịch Functions bằng Wrangler 3.114.17. Cấu hình dùng `nodejs_compat` cùng `no_nodejs_compat_v2`, ngày tương thích 2026-08-03, để giữ import `node:crypto` native và tránh polyfill scrypt JavaScript vượt giới hạn CPU. Không bỏ cờ này hoặc đổi ngày tương thích mà chưa kiểm tra bản bundle và đăng nhập/đổi mật khẩu trên Cloudflare thật. `Buffer` được import rõ từ `node:buffer`.
+
 Khi dựng môi trường mới: tạo D1, cập nhật UUID trong `wrangler.jsonc`, chạy `npx wrangler d1 execute onmate-cms-auth --remote --file migrations/0001_cms_accounts.sql`, đặt `CMS_AUTH_SECRET` ngẫu nhiên tối thiểu 32 ký tự qua `wrangler pages secret put`, rồi deploy. Chủ website vào `/auth?mode=accounts` bằng GitHub để có tài khoản quản trị dự phòng và tạo tài khoản/mật khẩu đầu tiên. Không có tài khoản hoặc mật khẩu mặc định trong mã nguồn.
 
 Kiểm thử tài khoản trên máy: `npm run build`, `npm run accounts:migrate:local`, `npm run accounts:dev`. Máy chủ ở `http://127.0.0.1:8788`; `.dev.vars` và D1 local nằm ngoài Git. Chế độ này chặn ghi vào GitHub thật. Quy trình sửa bài local thông thường vẫn là `npm run dev` ở cổng 4187.

@@ -1,4 +1,5 @@
 import {CmsError,unseal,audit,requireAdmin,rateLimit} from './accounts.js';
+import {Buffer} from 'node:buffer';
 
 const postPath=/^content\/posts\/[a-z0-9]+(?:-[a-z0-9]+)*\.json$/;
 const categoryPath=/^content\/categories\/[a-z0-9]+(?:-[a-z0-9]+)*\.json$/;
