@@ -1,4 +1,3 @@
-import {parse} from 'yaml';
 import {Buffer} from 'node:buffer';
 import {CmsError,originAllowed,requireDatabase,currentSession,sessionCookie,manageAccounts,establishGithubSession,rateLimit} from './accounts.js';
 import {startPasswordLogin,finishPasswordLogin,startPasswordRegistration,finishPasswordRegistration} from './password-auth.js';
@@ -53,8 +52,8 @@ export async function handleCmsApi(context,fetcher=fetch){
   if(route==='users'&&(method==='GET'||method==='POST'))return json(await manageAccounts(env,session,method,null,method==='POST'?await readBody(request):{}));
   if(/^users\/[^/]+$/.test(route)&&method==='PATCH')return json(await manageAccounts(env,session,method,decodeURIComponent(route.slice(6)),await readBody(request)));
   if(route==='config'&&method==='GET'){
-   const asset=await env.ASSETS.fetch(new Request(url.origin+'/admin/config.yml'));if(!asset.ok)throw new CmsError('Không tải được cấu hình quản trị.',503);
-   return json(accountConfig(parse(await asset.text()),session.user));
+   const asset=await env.ASSETS.fetch(new Request(url.origin+'/admin/config.json'));if(!asset.ok)throw new CmsError('Không tải được cấu hình quản trị.',503);
+   return json(accountConfig(await asset.json(),session.user));
   }
   if(route==='content'&&method==='POST')return json(await contentAction(env,session,await readBody(request),fetcher));
   if(route==='media'&&method==='GET'){
