@@ -47,7 +47,7 @@ export class GitStore {
   if(this.accessToken)return this.accessToken;
   const row=await this.env.CMS_DB.prepare("SELECT encrypted_value FROM cms_integrations WHERE name='github'").first();
   if(!row)throw new CmsError('Quản trị viên cần kết nối GitHub trong Quản lý tài khoản trước khi cập nhật nội dung.',503);
-  let data;try{data=unseal(row.encrypted_value,this.env);}catch{throw new CmsError('Kết nối nội dung cần được quản trị viên thiết lập lại.',503);}
+  let data;try{data=await unseal(row.encrypted_value,this.env);}catch{throw new CmsError('Kết nối nội dung cần được quản trị viên thiết lập lại.',503);}
   if(data.expires_at&&data.expires_at<Date.now()/1000+60)throw new CmsError('Kết nối GitHub đã hết hạn. Quản trị viên cần kết nối lại trong Quản lý tài khoản.',503);
   return this.accessToken=data.access_token;
  }

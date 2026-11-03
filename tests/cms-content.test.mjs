@@ -6,7 +6,7 @@ import {checkPath,validateImage,validateData,contentAction} from '../functions/_
 
 const post={title:'Bài viết',excerpt:'Nội dung thử',body:'## Mục một\n\nNội dung.',date:'2026-11-03',categoryId:'seo'};
 const session=role=>({user:{id:'test-'+role,role,username:'test-'+role}});
-async function fixture(){const env={CMS_DB:database(),CMS_AUTH_SECRET:'test-secret-long-enough-'.repeat(3),CMS_GITHUB_REPO:'owner/repo'};await env.CMS_DB.prepare('INSERT INTO cms_integrations VALUES (?,?,?)').bind('github',seal({access_token:'private-test-service-token'},env),1).run();return env;}
+async function fixture(){const env={CMS_DB:database(),CMS_AUTH_SECRET:'test-secret-long-enough-'.repeat(3),CMS_GITHUB_REPO:'owner/repo'};await env.CMS_DB.prepare('INSERT INTO cms_integrations VALUES (?,?,?)').bind('github',await seal({access_token:'private-test-service-token'},env),1).run();return env;}
 function github(){
  const calls=[];
  const fetcher=async(url,options={})=>{

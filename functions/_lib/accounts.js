@@ -1,4 +1,4 @@
-import {scrypt,randomBytes,createHash,createHmac,timingSafeEqual,createCipheriv,createDecipheriv} from 'node:crypto';
+import {scrypt,randomBytes,createHash,createHmac,timingSafeEqual} from 'node:crypto';
 
 export class CmsError extends Error { constructor(message,status=400){super(message);this.status=status;} }
 export const now=()=>Math.floor(Date.now()/1000);
@@ -15,8 +15,8 @@ const local=env=>env.CMS_LOCAL_DEV==='1'&&/^http:\/\/(localhost|127\.0\.0\.1)(:\
 const cookieName=env=>local(env)?'onmate-cms-local':'__Host-onmate-cms';
 export const sessionCookie=(token,env,age=28800)=>`${cookieName(env)}=${token}; Path=/; HttpOnly; ${local(env)?'':'Secure; '}SameSite=Strict; Max-Age=${age}`;
 function secretKey(env,purpose){return createHmac('sha256',env.CMS_AUTH_SECRET).update('onmate:'+purpose).digest();}
-export function seal(value,env){const iv=randomBytes(12),cipher=createCipheriv('aes-256-gcm',secretKey(env,'github'),iv);const encrypted=Buffer.concat([cipher.update(JSON.stringify(value),'utf8'),cipher.final()]);return [iv,cipher.getAuthTag(),encrypted].map(v=>v.toString('base64url')).join('.');}
-export function unseal(value,env){const [iv,tag,data]=value.split('.').map(v=>Buffer.from(v,'base64url'));const decipher=createDecipheriv('aes-256-gcm',secretKey(env,'github'),iv);decipher.setAuthTag(tag);return JSON.parse(Buffer.concat([decipher.update(data),decipher.final()]).toString('utf8'));}
+export async function seal(value,env){const iv=randomBytes(12),key=await crypto.subtle.importKey('raw',secretKey(env,'github'),'AES-GCM',false,['encrypt']);const encrypted=Buffer.from(await crypto.subtle.encrypt({name:'AES-GCM',iv},key,new TextEncoder().encode(JSON.stringify(value))));return [iv,encrypted.subarray(-16),encrypted.subarray(0,-16)].map(v=>v.toString('base64url')).join('.');}
+export async function unseal(value,env){const [iv,tag,data]=value.split('.').map(v=>Buffer.from(v,'base64url'));const key=await crypto.subtle.importKey('raw',secretKey(env,'github'),'AES-GCM',false,['decrypt']);return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv},key,Buffer.concat([data,tag]))));}
 export function validatePassword(password){if(typeof password!=='string'||password.length<12||password.length>256)throw new CmsError('Mật khẩu cần từ 12 đến 256 ký tự.');}
 function derivePassword(password,salt,env){const peppered=createHmac('sha256',secretKey(env,'password')).update(password).digest();return new Promise((resolve,reject)=>scrypt(peppered,salt,32,{N:32768,r:8,p:3,maxmem:64*1024*1024},(error,key)=>error?reject(error):resolve(key)));}
 export async function passwordHash(password,env){validatePassword(password);const salt=randomBytes(16).toString('hex');const key=await derivePassword(password,salt,env);return `scrypt-v1$${salt}$${key.toString('hex')}`;}
@@ -65,7 +65,7 @@ export async function establishGithubSession(env,tokenData,user){
  const id='github:'+String(user.id),username='github-'+String(user.login).toLowerCase(),timestamp=now();
  await env.CMS_DB.batch([
   env.CMS_DB.prepare("INSERT INTO cms_users (id,username,display_name,role,provider,created_at,updated_at) VALUES (?,?,?,'admin','github',?,?) ON CONFLICT(id) DO UPDATE SET display_name=excluded.display_name,updated_at=excluded.updated_at").bind(id,username,user.name||user.login,timestamp,timestamp),
-  env.CMS_DB.prepare("INSERT INTO cms_integrations (name,encrypted_value,updated_at) VALUES ('github',?,?) ON CONFLICT(name) DO UPDATE SET encrypted_value=excluded.encrypted_value,updated_at=excluded.updated_at").bind(seal({access_token:tokenData.access_token,refresh_token:tokenData.refresh_token,expires_at:tokenData.expires_in?timestamp+tokenData.expires_in:null},env),timestamp)
+  env.CMS_DB.prepare("INSERT INTO cms_integrations (name,encrypted_value,updated_at) VALUES ('github',?,?) ON CONFLICT(name) DO UPDATE SET encrypted_value=excluded.encrypted_value,updated_at=excluded.updated_at").bind(await seal({access_token:tokenData.access_token,refresh_token:tokenData.refresh_token,expires_at:tokenData.expires_in?timestamp+tokenData.expires_in:null},env),timestamp)
  ]);
  const row=await env.CMS_DB.prepare('SELECT * FROM cms_users WHERE id=?').bind(id).first();
  if(row.disabled)throw new CmsError('Tài khoản đã bị khoá.',403);

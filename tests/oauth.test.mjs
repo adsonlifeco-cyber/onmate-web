@@ -22,6 +22,6 @@ test('Accounts OAuth creates a protected owner session and stores the token only
   const session=await currentSession(new Request('https://onmate.vn/api/cms/session',{headers:{cookie:sessionCookie.split(';')[0]}}),accountEnv);
   assert.equal(session.user.role,'admin');assert.equal(session.user.provider,'github');assert.equal(call,3);
   const connection=await db.prepare("SELECT encrypted_value FROM cms_integrations WHERE name='github'").first();
-  assert.ok(!connection.encrypted_value.includes(token));assert.equal(unseal(connection.encrypted_value,accountEnv).access_token,token);assert.ok(!(await result.text()).includes(token));
+  assert.ok(!connection.encrypted_value.includes(token));assert.equal((await unseal(connection.encrypted_value,accountEnv)).access_token,token);assert.ok(!(await result.text()).includes(token));
  }finally{db.close();}
 });
