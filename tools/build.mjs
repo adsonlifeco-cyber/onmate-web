@@ -6,6 +6,7 @@ import {projectRoot as root,loadContent} from './content.mjs';
 import {checkSite} from './check.mjs';
 import {loadTracking,trackingMode,injectTracking} from './tracking.mjs';
 import {filterHomepagePosts} from './homepage-posts.mjs';
+import {buildFunctions} from './build-functions.mjs';
 const local=process.argv.includes('--local');
 const mode=trackingMode({local,preview:process.argv.includes('--preview')});
 const includeDrafts=process.argv.includes('--drafts')||process.env.CMS_INCLUDE_DRAFTS==='1';
@@ -52,6 +53,7 @@ for(const file of walk(stage).filter(f=>f.endsWith('.html'))){
  const injected=injectTracking(original,tracking,{file,mode});
  if(injected!==original){fs.writeFileSync(dest,injected);trackingPages++;}
 }
+buildFunctions(root,stage);
 const verification=checkSite(stage);
 const changedSource=sourceFiles.filter(f=>digest(fs.readFileSync(path.join(source,f)))!==before.get(f));
 if(changedSource.length)throw new Error('Build changed source: '+changedSource.join(','));
