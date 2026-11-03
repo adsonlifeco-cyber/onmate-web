@@ -1,0 +1,9 @@
+{
+  "draft": false,
+  "cover": "content",
+  "title": "Kiểm tra CMS nội bộ 20261103",
+  "excerpt": "Bản nháp kỹ thuật dùng để kiểm tra lưu bài và xem trước.",
+  "date": "2026-11-03",
+  "body": "## Kiểm tra lưu bài\n\nĐây là bản nháp kỹ thuật để kiểm tra **định dạng**, liên kết và bản xem trước.\n\n- Lưu nội dung vào GitHub\n- Tự build trên Cloudflare\n\n[Xem dịch vụ ONMATE](/dich-vu/)",
+  "categoryId": "ai-tu-dong-hoa"
+}
