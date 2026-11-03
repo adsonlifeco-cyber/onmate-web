@@ -1,3 +1,4 @@
+import {establishGithubSession,sessionCookie} from './accounts.js';
 const COOKIE='__Host-onmate-oauth';
 const encoder=new TextEncoder();
 const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'');
@@ -27,7 +28,7 @@ export async function authorize(request,env){
  const challenge=b64(await crypto.subtle.digest('SHA-256',encoder.encode(verifier)));
  const target=new URL('https://github.com/login/oauth/authorize');
  for(const [k,v] of Object.entries({client_id:env.GITHUB_CLIENT_ID,redirect_uri:config.origin+'/auth/callback',scope:'repo',state,code_challenge:challenge,code_challenge_method:'S256',allow_signup:'false'}))target.searchParams.set(k,v);
- const session=await sign({state,verifier,origin:config.origin,expires:Date.now()+600000},env.GITHUB_CLIENT_SECRET);
+ const session=await sign({state,verifier,origin:config.origin,expires:Date.now()+600000,mode:url.searchParams.get('mode')==='accounts'?'accounts':'cms'},env.GITHUB_CLIENT_SECRET);
  return new Response(null,{status:302,headers:{...headers(),Location:target.href,'Set-Cookie':cookie(session)}});
 }
 export async function callback(request,env,fetcher=fetch){
@@ -47,6 +48,12 @@ export async function callback(request,env,fetcher=fetch){
   if(!userResponse.ok||!config.allowed.has(String(user.login||'').toLowerCase()))return failure('Tài khoản này chưa được cấp quyền biên tập ONMATE.',403);
   const repoResponse=await fetcher('https://api.github.com/repos/'+config.repo,{headers:apiHeaders});const repo=await repoResponse.json();
   if(!repoResponse.ok||repo.permissions?.push!==true)return failure('Tài khoản không có quyền cập nhật kho nội dung.',403);
+  if(session.mode==='accounts'){
+   const account=await establishGithubSession(env,data,user);
+   const responseHeaders=new Headers({...headers(),Location:config.origin+'/admin/accounts.html'});
+   responseHeaders.append('Set-Cookie',cookie('',0));responseHeaders.append('Set-Cookie',sessionCookie(account.token,env));
+   return new Response(null,{status:302,headers:responseHeaders});
+  }
   const nonce=random();
   const message='authorization:github:success:'+JSON.stringify({token:data.access_token,provider:'github'});
   const jsValue=v=>JSON.stringify(v).replaceAll('<','\\u003c').replaceAll('\u2028','\\u2028').replaceAll('\u2029','\\u2029');
