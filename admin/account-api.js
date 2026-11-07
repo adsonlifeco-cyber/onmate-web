@@ -2,7 +2,7 @@ let current;
 export async function api(path,{method='GET',body,csrf=current?.csrf}={}){
  const response=await fetch('/api/cms/'+path,{method,credentials:'same-origin',headers:{Accept:'application/json',...(body!==undefined?{'Content-Type':'application/json'}:{}),...(csrf?{'X-CSRF-Token':csrf}:{})},body:body===undefined?undefined:JSON.stringify(body)});
  let data;try{data=await response.json();}catch{throw new Error('Không kết nối được trang quản trị. Hãy tải lại trang.');}
- if(!response.ok){const error=new Error(data.error||'Không thể hoàn tất thao tác.');error.status=response.status;throw error;}
+ if(!response.ok){const error=new Error(data.error||'Không thể hoàn tất thao tác.');error.status=response.status;error.code=data.code;throw error;}
  return data;
 }
 export function rememberSession(value){current=value;return value;}

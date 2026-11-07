@@ -1,5 +1,5 @@
 import {Buffer} from 'node:buffer';
-import {CmsError,originAllowed,requireDatabase,currentSession,sessionCookie,manageAccounts,establishGithubSession,rateLimit} from './accounts.js';
+import {CmsError,originAllowed,requireDatabase,currentSession,sessionCookie,manageAccounts,establishGithubSession,rateLimit,requireAdmin} from './accounts.js';
 import {startPasswordLogin,finishPasswordLogin,startPasswordRegistration,finishPasswordRegistration} from './password-auth.js';
 import {contentAction,GitStore,checkPath} from './cms-content.js';
 
@@ -46,7 +46,8 @@ export async function handleCmsApi(context,fetcher=fetch){
   if(route==='github-session'&&method==='POST')return sessionResponse(await githubSession(request,env,await readBody(request),fetcher),env);
   const allowPasswordChange=['session','logout','password'].includes(route);
   const session=await currentSession(request,env,{csrf:method!=='GET'&&method!=='HEAD',allowPasswordChange});
-  if(route==='session'&&method==='GET'){const connection=await env.CMS_DB.prepare("SELECT updated_at FROM cms_integrations WHERE name='github'").first();return json({user:session.user,csrf:session.csrf,githubConnected:Boolean(connection)});}
+  if(route==='session'&&method==='GET'){const connection=await env.CMS_DB.prepare("SELECT updated_at FROM cms_integrations WHERE name='github'").first();return json({user:session.user,csrf:session.csrf,githubConfigured:Boolean(connection)});}
+  if(route==='connection'&&method==='GET'){requireAdmin(session);return json(await new GitStore(env,fetcher).connection());}
   if(route==='logout'&&method==='POST'){await env.CMS_DB.prepare('DELETE FROM cms_sessions WHERE token_hash=?').bind(session.tokenHash).run();return json({ok:true},200,{'Set-Cookie':sessionCookie('',env,0)});}
   if(route==='password'&&method==='POST')throw new CmsError('Hãy tải lại trang để đổi mật khẩu.',410);
   if(route==='users'&&(method==='GET'||method==='POST'))return json(await manageAccounts(env,session,method,null,method==='POST'?await readBody(request):{}));
@@ -66,6 +67,6 @@ export async function handleCmsApi(context,fetcher=fetch){
   throw new CmsError('Không tìm thấy chức năng.',404);
  }catch(error){
   if(!(error instanceof CmsError))console.error('CMS API failure:',env.CMS_LOCAL_DEV==='1'?error?.stack:String(error?.message||error?.name||'Error').replace(/(?:gh[pousr]_[A-Za-z0-9_]+|github_pat_[A-Za-z0-9_]+)/g,'[redacted]').slice(0,600));
-  return json({error:error instanceof CmsError?error.message:'Không thể xử lý yêu cầu lúc này. Vui lòng thử lại.'},error instanceof CmsError?error.status:500);
+  return json({error:error instanceof CmsError?error.message:'Không thể xử lý yêu cầu lúc này. Vui lòng thử lại.',...(error instanceof CmsError&&error.code?{code:error.code}:{})},error instanceof CmsError?error.status:500);
  }
 }

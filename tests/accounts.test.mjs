@@ -83,3 +83,18 @@ test('GitHub owner recovery is protected and a non-owner token cannot provision 
 test('Role-specific config retains category lookups but hides settings and prevents editor deletion',()=>{
  const config={backend:{name:'github'},publish_mode:'editorial_workflow',collections:[{name:'posts',delete:true},{name:'categories',create:true},{name:'settings'}]};const editor=accountConfig(config,{role:'editor'});assert.equal(editor.backend.name,'onmate');assert.equal(editor.publish_mode,'simple');assert.deepEqual(editor.collections.map(c=>c.name),['posts','categories']);assert.equal(editor.collections[0].delete,false);assert.equal(editor.collections[1].hide,true);assert.equal(accountConfig(config,{role:'admin'}).collections.length,3);assert.equal(config.collections[0].delete,true);
 });
+
+test('Connection health is authenticated, admin-only, and returns actionable safe errors',async()=>{
+ const env=environment();try{
+  const admin=await owner(env);
+  const status=await call(env,'session',undefined,admin,'GET');const info=await status.json();
+  assert.equal(info.githubConfigured,true);assert.equal(info.githubConnected,undefined);
+  let calls=0;const fetcher=async()=>{calls++;return Response.json({message:'secret upstream detail'},{status:401});};
+  const check=session=>handleCmsApi({request:request('connection','GET',undefined,session),env},fetcher);
+  assert.equal((await check()).status,401);assert.equal(calls,0);
+  const response=await check(admin);assert.equal(response.status,503);const result=await response.json();
+  assert.equal(result.code,'GITHUB_RECONNECT_REQUIRED');assert.ok(!JSON.stringify(result).includes('secret upstream detail'));assert.equal(calls,1);
+  await env.CMS_DB.prepare("UPDATE cms_users SET role='editor' WHERE id=?").bind(admin.user.id).run();
+  assert.equal((await check(admin)).status,403);assert.equal(calls,1);
+ }finally{env.CMS_DB.close();}
+});

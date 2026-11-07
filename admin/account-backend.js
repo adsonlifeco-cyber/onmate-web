@@ -1,4 +1,5 @@
 import {api,logout} from './account-api.js';
+import {showConnectionRecovery} from './connection-recovery.js';
 
 function mediaFile(file){const raw=atob(file.content),bytes=Uint8Array.from(raw,c=>c.charCodeAt(0));const ext=file.name.split('.').at(-1).toLowerCase(),type={png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg',webp:'image/webp',gif:'image/gif',avif:'image/avif'}[ext]||'application/octet-stream';const blob=new File([bytes],file.name,{type});const url=URL.createObjectURL(blob);return {id:file.id,path:file.path,name:file.name,file:blob,size:blob.size,url,displayURL:url};}
 export function registerAccountBackend(session){
@@ -16,7 +17,7 @@ export function registerAccountBackend(session){
   async request(action,params={}){
    const writes=['persistEntry','persistMedia','deleteFiles'];
    const payload={branch:'main',action,params:{branch:'main',...params,...(writes.includes(action)?{expectedVersions:{...this.versions}}:{})}};
-   try{return this.remember(await api('content',{method:'POST',body:payload,csrf:session.csrf}));}catch(error){if(error.status===401)location.assign('/admin/login.html');if(error.status===428)location.assign('/admin/accounts.html');throw error;}
+   try{return this.remember(await api('content',{method:'POST',body:payload,csrf:session.csrf}));}catch(error){if(error.status===401)location.assign('/admin/login.html');if(error.status===428)location.assign('/admin/accounts.html');if(error.code==='GITHUB_RECONNECT_REQUIRED')showConnectionRecovery(session);throw error;}
   }
   entriesByFolder(folder,extension,depth){return this.request('entriesByFolder',{folder,extension,depth});}
   entriesByFiles(files){return this.request('entriesByFiles',{files});}

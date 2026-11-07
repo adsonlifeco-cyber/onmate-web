@@ -6,6 +6,7 @@ const categoryPath=/^content\/categories\/[a-z0-9]+(?:-[a-z0-9]+)*\.json$/;
 const mediaPath=/^site\/uploads\/(?:[a-zA-Z0-9_-]+\/)*[a-zA-Z0-9_ .-]+\.(?:png|jpe?g|webp|gif|avif)$/i;
 const settingsPath='content/settings/tracking.json';
 const maxImage=8*1024*1024;
+const reconnectError=()=>new CmsError('Kết nối GitHub không còn dùng được. Quản trị viên cần kết nối lại GitHub để tải và lưu nội dung.',503,'GITHUB_RECONNECT_REQUIRED');
 export function checkPath(path,role,write=false){
  if(typeof path!=='string'||path.length>240||path.includes('..')||path.includes('\\')||path.includes('%'))throw new CmsError('Đường dẫn không được phép.',403);
  if(postPath.test(path)||mediaPath.test(path))return;
@@ -47,17 +48,33 @@ export class GitStore {
  async token(){
   if(this.accessToken)return this.accessToken;
   const row=await this.env.CMS_DB.prepare("SELECT encrypted_value FROM cms_integrations WHERE name='github'").first();
-  if(!row)throw new CmsError('Quản trị viên cần kết nối GitHub trong Quản lý tài khoản trước khi cập nhật nội dung.',503);
-  let data;try{data=await unseal(row.encrypted_value,this.env);}catch{throw new CmsError('Kết nối nội dung cần được quản trị viên thiết lập lại.',503);}
-  if(data.expires_at&&data.expires_at<Date.now()/1000+60)throw new CmsError('Kết nối GitHub đã hết hạn. Quản trị viên cần kết nối lại trong Quản lý tài khoản.',503);
+  if(!row)throw reconnectError();
+  let data;try{data=await unseal(row.encrypted_value,this.env);}catch{throw reconnectError();}
+  if(!data||typeof data.access_token!=='string'||!data.access_token||(data.expires_at&&data.expires_at<Date.now()/1000+60))throw reconnectError();
   return this.accessToken=data.access_token;
  }
  async api(path,{method='GET',body}={}){
   if(!/^[\w.-]+\/[\w.-]+$/.test(this.env.CMS_GITHUB_REPO||''))throw new CmsError('Kho nội dung chưa được cấu hình.',503);
   const response=await this.fetcher('https://api.github.com/repos/'+this.env.CMS_GITHUB_REPO+path,{method,headers:{Authorization:'Bearer '+await this.token(),Accept:'application/vnd.github+json','Content-Type':'application/json','User-Agent':'ONMATE-CMS','X-GitHub-Api-Version':'2022-11-28'},body:body===undefined?undefined:JSON.stringify(body)});
-  if(response.status===404)return null;
-  if(!response.ok){if(response.status===409||response.status===422)throw new CmsError('Nội dung đã thay đổi ở phiên khác. Hãy tải lại bài trước khi lưu.',409);throw new CmsError('Không thể cập nhật kho nội dung. Quản trị viên hãy kiểm tra kết nối GitHub.',response.status===401||response.status===403?503:502);}
+  if(response.status===404){
+   // GitHub also returns 404 when a private repository is no longer accessible.
+   if(path&&!this.repositoryVerified)await this.connection();
+   return null;
+  }
+  if(!response.ok){
+   const detail=response.status===403?await response.json().catch(()=>null):null;
+   if(response.status===429||(response.status===403&&(response.headers.get('x-ratelimit-remaining')==='0'||response.headers.has('retry-after')||/rate limit/i.test(String(detail?.message||'')))))throw new CmsError('GitHub đang giới hạn số yêu cầu. Vui lòng đợi ít phút rồi thử lại.',429,'GITHUB_RATE_LIMITED');
+   if(response.status===401||response.status===403)throw reconnectError();
+   if(response.status===409||response.status===422)throw new CmsError('Nội dung đã thay đổi ở phiên khác. Hãy tải lại bài trước khi lưu.',409);
+   throw new CmsError('Không thể kết nối kho nội dung lúc này. Vui lòng thử lại sau.',502);
+  }
   return response.status===204?{}:response.json();
+ }
+ async connection(){
+  const repository=await this.api('');
+  if(repository?.permissions?.push!==true)throw reconnectError();
+  this.repositoryVerified=true;
+  return {connected:true};
  }
  async file(path,ref='main'){
   const key=ref+':'+path;if(this.cache.has(key))return this.cache.get(key);

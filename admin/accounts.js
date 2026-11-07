@@ -22,13 +22,18 @@ function renderUsers(){
  }
 }
 async function refreshUsers(){users=(await api('users')).users;renderUsers();}
+async function checkConnection(){
+ const status=$('#connection-status');status.textContent='Đang kiểm tra kết nối GitHub…';
+ try{await api('connection');status.textContent='Đã kiểm tra: kết nối GitHub hoạt động và có quyền cập nhật nội dung.';}
+ catch(problem){status.textContent=problem.message;}
+}
 async function boot(){
  if(!accountsEnabled){$('#identity').textContent='Quản lý tài khoản bằng mật khẩu đang tạm tắt.';$('#signin').hidden=false;$('#signin h2').textContent='Đăng nhập bằng GitHub';$('#signin p').textContent='Tiếp tục quản lý bài viết và cấu hình website bằng tài khoản GitHub đã được cấp quyền.';$('#signin a[href="/admin/login.html"]').hidden=true;$('#signin a[href="/auth?mode=accounts"]').href='/admin/?github=1';return;}
  try{session=await getSession();}catch(problem){$('#identity').textContent='Đăng nhập để quản lý tài khoản.';$('#signin').hidden=false;if(problem.status!==401)error(problem);return;}
  $('#identity').textContent=session.user.name+' · '+(session.user.role==='admin'?'Quản trị viên':'Biên tập viên');$('#logout').hidden=false;
  $('#password-area').hidden=session.user.provider!=='password';
  if(session.user.mustChangePassword){$('#page-title').textContent='Đổi mật khẩu lần đầu';message.className='notice';message.textContent='Hãy đặt mật khẩu riêng để bắt đầu sử dụng tài khoản.';message.hidden=false;return;}
- if(session.user.role==='admin'){$('#admin-area').hidden=false;$('#connection-status').textContent=session.githubConnected?'Đã kết nối. Nội dung được cập nhật tự động sau khi công bố.':'Chưa kết nối. Hãy dùng GitHub quản trị để kết nối nội dung.';try{await refreshUsers();}catch(problem){error(problem);}}
+ if(session.user.role==='admin'){$('#admin-area').hidden=false;await checkConnection();try{await refreshUsers();}catch(problem){error(problem);}}
  else $('#page-title').textContent='Tài khoản của bạn';
 }
 $('#logout').addEventListener('click',()=>logout());$('#search').addEventListener('input',renderUsers);

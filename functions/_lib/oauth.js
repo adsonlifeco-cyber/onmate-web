@@ -1,4 +1,4 @@
-import {establishGithubSession,sessionCookie} from './accounts.js';
+import {establishGithubSession,saveGithubConnection,sessionCookie} from './accounts.js';
 const COOKIE='__Host-onmate-oauth';
 const encoder=new TextEncoder();
 const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'');
@@ -56,6 +56,8 @@ export async function callback(request,env,fetcher=fetch){
    responseHeaders.append('Set-Cookie',cookie('',0));responseHeaders.append('Set-Cookie',sessionCookie(account.token,env));
    return new Response(null,{status:302,headers:responseHeaders});
   }
+  // Decap's popup login must also refresh the connection used by password accounts.
+  if(env.CMS_ACCOUNTS_ENABLED!=='0'&&env.CMS_DB)await saveGithubConnection(env,data);
   const nonce=random();
   const message='authorization:github:success:'+JSON.stringify({token:data.access_token,provider:'github'});
   const jsValue=v=>JSON.stringify(v).replaceAll('<','\\u003c').replaceAll('\u2028','\\u2028').replaceAll('\u2029','\\u2029');

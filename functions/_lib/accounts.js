@@ -1,7 +1,7 @@
 import {randomBytes,createHash,createHmac} from 'node:crypto';
 import {Buffer} from 'node:buffer';
 
-export class CmsError extends Error { constructor(message,status=400){super(message);this.status=status;} }
+export class CmsError extends Error { constructor(message,status=400,code){super(message);this.status=status;this.code=code;} }
 export const now=()=>Math.floor(Date.now()/1000);
 export const randomToken=()=>randomBytes(32).toString('base64url');
 export const hash=value=>createHash('sha256').update(value).digest('hex');
@@ -41,12 +41,21 @@ export async function currentSession(request,env,{csrf=false,allowPasswordChange
  return {user:publicUser(row),csrf:row.csrf_token,tokenHash:row.token_hash,row};
 }
 export const requireAdmin=session=>{if(session.user.role!=='admin')throw new CmsError('Chỉ quản trị viên được thực hiện thao tác này.',403);};
+async function githubConnectionStatement(env,tokenData,timestamp){
+ const encrypted=await seal({access_token:tokenData.access_token,refresh_token:tokenData.refresh_token,expires_at:tokenData.expires_in?timestamp+tokenData.expires_in:null},env);
+ return env.CMS_DB.prepare("INSERT INTO cms_integrations (name,encrypted_value,updated_at) VALUES ('github',?,?) ON CONFLICT(name) DO UPDATE SET encrypted_value=excluded.encrypted_value,updated_at=excluded.updated_at").bind(encrypted,timestamp);
+}
+// Call only after validating the GitHub owner and repository write permission.
+export async function saveGithubConnection(env,tokenData){
+ requireDatabase(env);
+ await (await githubConnectionStatement(env,tokenData,now())).run();
+}
 export async function establishGithubSession(env,tokenData,user){
  requireDatabase(env);
  const id='github:'+String(user.id),username='github-'+String(user.login).toLowerCase(),timestamp=now();
  await env.CMS_DB.batch([
   env.CMS_DB.prepare("INSERT INTO cms_users (id,username,display_name,role,provider,created_at,updated_at) VALUES (?,?,?,'admin','github',?,?) ON CONFLICT(id) DO UPDATE SET display_name=excluded.display_name,updated_at=excluded.updated_at").bind(id,username,user.name||user.login,timestamp,timestamp),
-  env.CMS_DB.prepare("INSERT INTO cms_integrations (name,encrypted_value,updated_at) VALUES ('github',?,?) ON CONFLICT(name) DO UPDATE SET encrypted_value=excluded.encrypted_value,updated_at=excluded.updated_at").bind(await seal({access_token:tokenData.access_token,refresh_token:tokenData.refresh_token,expires_at:tokenData.expires_in?timestamp+tokenData.expires_in:null},env),timestamp)
+  await githubConnectionStatement(env,tokenData,timestamp)
  ]);
  const row=await env.CMS_DB.prepare('SELECT * FROM cms_users WHERE id=?').bind(id).first();
  if(row.disabled)throw new CmsError('Tài khoản đã bị khoá.',403);

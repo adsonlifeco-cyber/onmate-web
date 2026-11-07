@@ -32,3 +32,40 @@ test('Accounts OAuth creates a protected owner session and stores the token only
   assert.ok(!connection.encrypted_value.includes(token));assert.equal((await unseal(connection.encrypted_value,accountEnv)).access_token,token);assert.ok(!(await result.text()).includes(token));
  }finally{db.close();}
 });
+
+test('Decap popup OAuth refreshes the shared GitHub connection without replacing a password session',async()=>{
+ const db=database(),accountEnv={...env,CMS_DB:db,CMS_AUTH_SECRET:'test-only-secret-for-account-mode-at-least-32'};
+ try{
+  for(const token of ['old-popup-token','renewed-popup-token']){
+   const {cookie,state}=await flow();let call=0;
+   const fake=async()=>Response.json([{access_token:token},{id:123,login:'owner'},{permissions:{push:true}}][call++]);
+   const result=await callback(new Request('https://onmate.vn/auth/callback?code=x&state='+state,{headers:{cookie}}),accountEnv,fake);
+   assert.equal(result.status,200);assert.match(await result.text(),/authorization:github:success/);
+   assert.ok(!result.headers.getSetCookie().some(value=>value.startsWith('__Host-onmate-cms=')));
+   const connection=await db.prepare("SELECT encrypted_value FROM cms_integrations WHERE name='github'").first();
+   assert.equal((await unseal(connection.encrypted_value,accountEnv)).access_token,token);
+   assert.ok(!connection.encrypted_value.includes(token));
+  }
+  assert.equal((await db.prepare('SELECT * FROM cms_sessions').all()).results.length,0);
+ }finally{db.close();}
+});
+
+test('Rejected popup OAuth cannot replace the shared GitHub connection',async()=>{
+ const db=database(),accountEnv={...env,CMS_DB:db,CMS_AUTH_SECRET:'test-only-secret-for-account-mode-at-least-32'};
+ try{
+  for(const [user,repo] of [[{id:99,login:'stranger'},{permissions:{push:true}}],[{id:123,login:'owner'},{permissions:{push:false}}]]){
+   const {cookie,state}=await flow();let call=0;
+   const fake=async()=>Response.json([{access_token:'rejected-token'},user,repo][call++]);
+   const result=await callback(new Request('https://onmate.vn/auth/callback?code=x&state='+state,{headers:{cookie}}),accountEnv,fake);
+   assert.equal(result.status,403);
+   assert.equal(await db.prepare("SELECT encrypted_value FROM cms_integrations WHERE name='github'").first(),null);
+  }
+ }finally{db.close();}
+});
+
+test('Disabled account mode keeps popup login independent of the account database',async()=>{
+ const {cookie,state}=await flow();let call=0;
+ const disabled={...env,CMS_ACCOUNTS_ENABLED:'0',get CMS_DB(){throw new Error('Do not access disabled database');}};
+ const fake=async()=>Response.json([{access_token:'popup-token'},{id:123,login:'owner'},{permissions:{push:true}}][call++]);
+ assert.equal((await callback(new Request('https://onmate.vn/auth/callback?code=x&state='+state,{headers:{cookie}}),disabled,fake)).status,200);
+});

@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {database} from './helpers/cms-db.mjs';
 import {seal} from '../functions/_lib/accounts.js';
-import {checkPath,validateImage,validateData,contentAction} from '../functions/_lib/cms-content.js';
+import {checkPath,validateImage,validateData,contentAction,GitStore} from '../functions/_lib/cms-content.js';
 
 const post={title:'Bài viết',excerpt:'Nội dung thử',body:'## Mục một\n\nNội dung.',date:'2026-11-03',categoryId:'seo'};
 const session=role=>({user:{id:'test-'+role,role,username:'test-'+role}});
@@ -11,6 +11,7 @@ function github(){
  const calls=[];
  const fetcher=async(url,options={})=>{
   const path=new URL(url).pathname.replace('/repos/owner/repo',''),body=options.body?JSON.parse(options.body):null;calls.push({path,method:options.method,body});
+  if(path==='')return Response.json({permissions:{push:true}});
   if(path==='/contents/content/categories')return Response.json([{type:'file',name:'seo.json',path:'content/categories/seo.json',sha:'category-sha'}]);
   if(path==='/contents/content/posts/example.json')return Response.json({type:'file',name:'example.json',path:'content/posts/example.json',sha:'post-sha',encoding:'base64',content:Buffer.from(JSON.stringify(post)).toString('base64')});
   if(path==='/git/ref/heads/main')return Response.json({object:{sha:'parent-sha'}});
@@ -52,4 +53,44 @@ test('Stale versions cannot overwrite another edit, and missing versions cannot 
 });
 test('Administrators may delete posts but cannot delete categories, settings, or write outside the CMS folders',async()=>{
  const env=await fixture(),{fetcher,calls}=github();try{const result=await contentAction(env,session('admin'),{action:'deleteFiles',params:{paths:['content/posts/example.json'],expectedVersions:{'content/posts/example.json':'post-sha'}}},fetcher);assert.equal(result.commit,'new-commit');assert.equal(calls.find(c=>c.path==='/git/trees').body.tree[0].sha,null);for(const path of ['content/settings/tracking.json','content/categories/seo.json','functions/auth/index.js'])await assert.rejects(()=>contentAction(env,session('admin'),{action:'deleteFiles',params:{paths:[path]}},fetcher),{status:403});}finally{env.CMS_DB.close();}
+});
+
+test('Invalid GitHub authentication is actionable without exposing the token or upstream response',async()=>{
+ const env=await fixture();try{
+  for(const status of [401,403]){
+   await assert.rejects(()=>contentAction(env,session('admin'),{action:'entriesByFiles',params:{files:[{path:'content/settings/tracking.json'}]}},async()=>Response.json({message:'private-test-service-token'},{status})),error=>{
+    assert.equal(error.status,503);assert.equal(error.code,'GITHUB_RECONNECT_REQUIRED');assert.ok(!error.message.includes('private-test-service-token'));return true;
+   });
+  }
+ }finally{env.CMS_DB.close();}
+});
+
+test('GitHub rate limits are distinct from revoked credentials and are never retried automatically',async()=>{
+ const env=await fixture();try{
+  for(const [status,headers,message] of [[403,{'x-ratelimit-remaining':'0'}],[403,{'retry-after':'60'}],[429,{}],[403,{},'You have exceeded a secondary rate limit.']]){
+   let calls=0;
+   await assert.rejects(()=>new GitStore(env,async()=>{calls++;return Response.json({message}, {status,headers});}).connection(),{status:429,code:'GITHUB_RATE_LIMITED'});
+   assert.equal(calls,1);
+  }
+ }finally{env.CMS_DB.close();}
+});
+
+test('A private repository access failure cannot appear as an empty collection',async()=>{
+ const env=await fixture();try{
+  await assert.rejects(()=>contentAction(env,session('admin'),{action:'entriesByFolder',params:{folder:'content/posts',extension:'json'}},async()=>Response.json({},{status:404})),{code:'GITHUB_RECONNECT_REQUIRED'});
+  const {fetcher}=github();assert.deepEqual(await contentAction(env,session('admin'),{action:'getMedia',params:{mediaFolder:'site/uploads'}},fetcher),[]);
+ }finally{env.CMS_DB.close();}
+});
+
+test('Connection health verifies repository write permission instead of merely finding a saved token',async()=>{
+ const env=await fixture();try{
+  assert.deepEqual(await new GitStore(env,async()=>Response.json({permissions:{push:true}})).connection(),{connected:true});
+  for(const response of [()=>Response.json({permissions:{push:false}}),()=>Response.json({},{status:404})])await assert.rejects(()=>new GitStore(env,response).connection(),{code:'GITHUB_RECONNECT_REQUIRED'});
+  for(const data of [{access_token:'expired',expires_at:1},{}]){
+   await env.CMS_DB.prepare("UPDATE cms_integrations SET encrypted_value=? WHERE name='github'").bind(await seal(data,env)).run();
+   await assert.rejects(()=>new GitStore(env,()=>{throw new Error('Invalid credentials must not be sent');}).connection(),{code:'GITHUB_RECONNECT_REQUIRED'});
+  }
+  await env.CMS_DB.prepare("DELETE FROM cms_integrations WHERE name='github'").run();
+  await assert.rejects(()=>new GitStore(env).connection(),{code:'GITHUB_RECONNECT_REQUIRED'});
+ }finally{env.CMS_DB.close();}
 });
