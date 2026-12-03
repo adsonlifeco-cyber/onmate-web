@@ -3,6 +3,7 @@ import { esc, pad, ico, navGroup, serviceBySlug, shell, crumbs, list, dateVi } f
 import { articles } from './data-articles.mjs';
 import { readingMinutes, accentOf } from './article-meta.mjs';
 import { journalIndex, journalArt } from './blog-journal.mjs';
+import { articleMetadata } from '../../tools/seo.mjs';
 import { leadForm, channelRow, LEAD_FORM_CSS, LEAD_FORM_JS } from '../lead-form.mjs';
 
 export { readingMinutes };
@@ -13,7 +14,7 @@ const leadSection = (service, source, copy = {}) => `<section class="bm-lead" id
 </div></div></section>`;
 
 export function blogIndexPage() {
- return shell({title:'Blog | ONMATE',description:'Bài viết ngắn về quảng cáo, website, dữ liệu, thương mại điện tử và AI: khái niệm dễ nhầm, cách kiểm tra và gợi ý nhóm dịch vụ liên quan.',canonical:'/blog/',current:'/blog/',main:journalIndex(leadSection),styles:['/covers.css?v=1',LEAD_FORM_CSS,'/pg-blog.css?v=6','/journal.css?v=1'],scripts:['/blog.js?v=17',LEAD_FORM_JS],mainLabel:'Blog',extraBodyClass:'journal-page',sky:false});
+ return shell({title:'Blog marketing, quảng cáo và AI cho doanh nghiệp | ONMATE',description:'Hướng dẫn đọc chỉ số Google Ads, đo chuyển đổi bằng GA4, cải thiện SEO và ứng dụng AI vào marketing. Chọn chủ đề phù hợp với vấn đề doanh nghiệp đang gặp.',canonical:'/blog/',current:'/blog/',main:journalIndex(leadSection),styles:['/covers.css?v=1',LEAD_FORM_CSS,'/pg-blog.css?v=6','/journal.css?v=1'],scripts:['/blog.js?v=17',LEAD_FORM_JS],mainLabel:'Blog',extraBodyClass:'journal-page',sky:false});
 }
 export function articlePage(article, index) {
   const accent = accentOf(article);
@@ -29,7 +30,7 @@ export function articlePage(article, index) {
 `;
   const main = `<section class="jr-article-hero" data-accent="${accent}" aria-labelledby="page-title"><div class="wrap"><div class="ah-grid">
 <div class="ah-copy">
-${crumbs([['Trang chủ', '/#gateway'], ['Blog', '/blog/'], [article.category]])}
+${crumbs([['Trang chủ', '/'], ['Blog', '/blog/'], [article.title]])}
 <p class="kicker">${esc(article.category)}</p><h1 id="page-title">${esc(article.title)}</h1><p class="lead">${esc(article.excerpt)}</p>
 <div class="art-meta"><span>${ico('cal')}<time datetime="${article.date}">${dateVi(article.date)}</time></span><span>${ico('clock')}${readingMinutes(article)} phút đọc</span><span>${ico('book')}${esc(article.category)}</span></div>
 </div>
@@ -51,6 +52,7 @@ ${leadSection(article.categoryId, 'bai-viet')}`;
   return shell({
     title: `${article.title} | ONMATE`,
     description: article.excerpt,
+    headExtra: articleMetadata(article),
     canonical: `/blog/${article.slug}/`, current: '/blog/', main, topExtra, styles: ['/covers.css?v=1', LEAD_FORM_CSS, '/pg-blog.css?v=6','/journal.css?v=1'], scripts: ['/article.js?v=17', LEAD_FORM_JS], mainLabel: article.title, extraBodyClass: 'journal-page', sky:false
   });
 }

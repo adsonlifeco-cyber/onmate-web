@@ -7,6 +7,7 @@ import {checkSite} from './check.mjs';
 import {loadTracking,trackingMode,injectTracking} from './tracking.mjs';
 import {filterHomepagePosts} from './homepage-posts.mjs';
 import {buildFunctions} from './build-functions.mjs';
+import {preparePublicPage} from './seo.mjs';
 const local=process.argv.includes('--local');
 const mode=trackingMode({local,preview:process.argv.includes('--preview')});
 const includeDrafts=process.argv.includes('--drafts')||process.env.CMS_INCLUDE_DRAFTS==='1';
@@ -32,7 +33,7 @@ const {styleInnerPage}=await import('../scripts/onmate-inner-skin.mjs');
 const routes=[['/blog/',blogIndexPage()],...articles.map((a,i)=>[`/blog/${a.slug}/`,articlePage(a,i)])];
 for(const [route,html] of routes){
  const dest=path.join(stage,route,'index.html');fs.mkdirSync(path.dirname(dest),{recursive:true});
- const prepared=html.replace('</head>','<link rel="stylesheet" href="/cms-content.css?v=1"></head>').replace(/(<link rel="canonical" href=")\//,'$1https://onmate.vn/');
+ const prepared=html.replace('</head>','<link rel="stylesheet" href="/cms-content.css?v=1"></head>');
  fs.writeFileSync(dest,styleInnerPage(prepared,route));
 }
 fs.cpSync(path.join(root,'admin'),path.join(stage,'admin'),{recursive:true});
@@ -48,7 +49,18 @@ fs.writeFileSync(path.join(stage,'admin/config.json'),JSON.stringify(config));
 fs.writeFileSync(path.join(stage,'_routes.json'),JSON.stringify({version:1,include:['/auth','/auth/*','/admin','/admin/*','/api/cms','/api/cms/*'],exclude:[]},null,2));
 fs.appendFileSync(path.join(stage,'_headers'),'\n/admin/*\n  X-Robots-Tag: noindex, nofollow\n  Cache-Control: no-store\n  Referrer-Policy: no-referrer\n');
 const pages=walk(stage).filter(f=>f.endsWith('.html')&&f!=='404.html'&&!f.startsWith('admin/'));
-const urls=pages.map(f=>'https://onmate.vn/'+(f==='index.html'?'':f.replace(/index\.html$/,'')));
+const relatedByService = Map.groupBy(articles, article => article.service);
+function preparePage(file, html) {
+ const route = file === 'index.html' ? '/' : '/' + file.replace(/\/index\.html$/, '/');
+ return preparePublicPage(html, route, relatedByService.get(route));
+}
+const urls=[];
+for (const file of pages) {
+ const dest=path.join(stage,file);
+ const {html,sitemapUrl}=preparePage(file,fs.readFileSync(dest,'utf8'));
+ fs.writeFileSync(dest,html);
+ if (sitemapUrl) urls.push(sitemapUrl);
+}
 fs.writeFileSync(path.join(stage,'sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+urls.map(url=>`<url><loc>${url}</loc></url>`).join('')+'</urlset>\n');
 fs.writeFileSync(path.join(stage,'robots.txt'),'User-agent: *\nAllow: /\nDisallow: /admin/\nDisallow: /auth\nSitemap: https://onmate.vn/sitemap.xml\n');
 let trackingPages=0;
@@ -61,8 +73,13 @@ buildFunctions(root,stage);
 const verification=checkSite(stage);
 const changedSource=sourceFiles.filter(f=>digest(fs.readFileSync(path.join(source,f)))!==before.get(f));
 if(changedSource.length)throw new Error('Build changed source: '+changedSource.join(','));
-// Outside Blog, permit only tracking insertion and removal of unavailable homepage post cards.
-const expectedHtml=file=>{let html=fs.readFileSync(path.join(source,file),'utf8');if(file==='index.html')html=filterHomepagePosts(html,articles);return injectTracking(html,tracking,{file,mode});};
+// Compare public pages to the allowed build transforms, including CMS-aware SEO.
+const expectedHtml=file=>{
+ let html=fs.readFileSync(path.join(source,file),'utf8');
+ if(file==='index.html')html=filterHomepagePosts(html,articles);
+ if(pages.includes(file))html=preparePage(file,html).html;
+ return injectTracking(html,tracking,{file,mode});
+};
 const changedOutsideBlog=sourceFiles.filter(f=>f.endsWith('.html')&&!f.startsWith('blog/')&&fs.existsSync(path.join(stage,f))&&digest(fs.readFileSync(path.join(stage,f)))!==digest(expectedHtml(f)));
 if(changedOutsideBlog.length)throw new Error('Unexpected changes outside Blog: '+changedOutsideBlog.join(','));
 safeRemove(previous);if(fs.existsSync(out))fs.renameSync(out,previous);

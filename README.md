@@ -141,7 +141,7 @@ Muốn quay về phiên bản cũ: chọn deployment production thành công tr�
 
 ## Phạm vi kiểm tra
 
-Build kiểm tra nội dung, đường dẫn ảnh, liên kết nội bộ, giới hạn Cloudflare và file riêng tư bị lẫn vào upload. Ngoài Blog, HTML chỉ được thay đổi phần chèn mã theo dõi và gỡ thẻ bài nổi bật không còn công khai trên trang chủ; nguồn `site/` luôn được giữ nguyên. Test kiểm tra Markdown, lọc mã độc, bài ẩn/chuyên mục, ký tự tiêu đề, bản xem trước Cloudflare và OAuth state, PKCE, cookie, allowlist, quyền repo. Các test tracking kiểm tra vị trí chèn, giữ nguyên mã, loại trừ Admin/OAuth/local/preview, bật/tắt và dữ liệu cấu hình lỗi.
+Build kiểm tra nội dung, đường dẫn ảnh, liên kết nội bộ, giới hạn Cloudflare và file riêng tư bị lẫn vào upload. Build giữ nguyên nguồn `site/`, tạo canonical và Open Graph trên các trang công khai, loại trang `noindex` và URL phụ khỏi sitemap. Bài Blog dùng ảnh CMS khi có, hoặc ảnh chia sẻ của minh họa có sẵn. Trang dịch vụ tự liên kết đến tối đa ba bài công khai mới nhất có trường dịch vụ trùng URL. Build còn chèn tracking theo cấu hình và lọc thẻ trang chủ theo trạng thái công khai của bài. Test kiểm tra Markdown, bài ẩn/chuyên mục, ký tự tiêu đề, bản xem trước Cloudflare, OAuth, phân quyền, tracking và dữ liệu SEO.
 
 Kiểm tra ngày 03/11/2026: bộ test kiểm tra OPAQUE, đăng nhập sai, đổi/đặt lại mật khẩu, thu hồi phiên, luồng xác thực một lần/hết hạn, CSRF, giới hạn thử mật khẩu, phân quyền API và chống ghi đè phiên bản cũ. Bản đóng gói WASM đã đăng nhập, đổi mật khẩu và đăng xuất trong workerd. Build kiểm tra 161 trang công khai và 8 bài gốc. Kiểm tra production và số đo CPU được lưu trong `reports/` local (không commit). CMS tự chuyển từ www hoặc pages.dev về onmate.vn để dùng đúng phiên đăng nhập.
 
