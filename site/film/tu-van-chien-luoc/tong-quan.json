@@ -1,1 +1,264 @@
-{"title":"Tư vấn chiến lược","kits":["tgov"],"ac":"#7fd3ff","scenes":[{"type":"title","d":5,"ch":"Mở đầu","title":"Tư vấn chiến lược","kicker":"ONMATE · NHÓM DỊCH VỤ","cap":"Chọn dịch vụ theo tình huống, rồi làm từng bước có người giữ và ngày xem lại."},{"type":"situation","mock":"tgov.fzSit","d":8,"ch":"Tình huống","lead":"Tình huống.","cap":"Ba tình huống hay gặp, mỗi tình huống bắt đầu từ vài dịch vụ.","note":"Dựng lại · dữ liệu mẫu; tình huống của bạn sẽ khác.","callout":"Bắt đầu từ tình huống, không từ tên dịch vụ","callAt":6.2},{"type":"journey","d":8,"ch":"Bức tranh","lead":"Bức tranh.","cap":"Việc chiến lược đi qua bốn chặng; chặng nào cũng cần người giữ.","tag":"Chọn hướng trước, chọn công cụ sau","steps":[{"t":"Chọn hướng đi","s":"Khách hàng, thông điệp, vai trò kênh"},{"t":"Số hóa và hệ thống","s":"Mức sẵn sàng, dữ liệu, công nghệ"},{"t":"Thương hiệu, khách hàng","s":"Định vị, hành trình, phễu"},{"t":"Vận hành, đồng hành","s":"Quy trình và nhịp xem lại"}]},{"type":"feature","mock":"tgov.fzMap","d":9.5,"ch":"Mười một dịch vụ","chip":"Mười một dịch vụ","lead":"Mười một dịch vụ.","cap":"Bốn nhóm việc: hướng đi, hệ thống, khách hàng, vận hành.","note":"Dựng lại · minh hoạ phạm vi; phạm vi cụ thể chốt sau khảo sát.","callout":"Chọn phần cần thiết sau khảo sát","callAt":7.2},{"type":"compare","d":11,"ch":"Chọn theo tình huống","chip":"Chọn theo tình huống","lead":"Chọn theo tình huống.","cap":"Mỗi tình huống bắt đầu từ vài dịch vụ, không cần chọn tất cả.","cols":[{"sub":"Mỗi kênh nói một kiểu","h":"Chọn một hướng chung","items":["Vai trò từng kênh","Một thông điệp chính","Kế hoạch có người giữ"],"ch":["Digital Strategy","Marketing Strategy"]},{"sub":"Nhiều bảng số, chưa rõ ai giữ","h":"Kiểm kê, ghi người giữ","items":["Danh sách hệ thống","Sơ đồ một đơn đi qua","Người giữ từng phần"],"ch":["Dữ liệu & công nghệ","Hệ thống Marketing"]},{"sub":"Khách vào nhiều, ít người mua","h":"Tìm chỗ khách dừng","items":["Chia phễu thành bước","Chọn chỉ số từng bước","Vẽ hành trình của khách"],"ch":["Marketing Funnel","Customer Journey"]}]},{"type":"flow","d":9,"ch":"Quy trình","chip":"Quy trình","lead":"Quy trình.","cap":"Bốn bước, mỗi bước có đầu ra do người duyệt xác nhận.","tag":"Mỗi mốc có đầu ra được duyệt","nodes":[{"t":"Nghe và hỏi","s":"Mục tiêu, giới hạn","out":["Câu hỏi cần trả lời","Người quyết định","Dữ liệu đang có"]},{"t":"Kiểm kê","s":"Nhìn cái đang có","out":["Kênh, hệ thống","Người giữ","Chỗ còn trống"]},{"t":"Đề xuất","s":"Vài cách, một bước đầu","out":["So sánh phương án","Bước nhỏ làm trước","Tiêu chí dừng"]},{"t":"Đồng hành","s":"Xem lại theo nhịp","out":["Họp tuần, tháng","Ghi điều đã đổi"]}]},{"type":"metrics","d":8,"ch":"Mục tiêu","chip":"Mục tiêu","lead":"Mục tiêu.","cap":"Chọn tiêu chí theo vấn đề cần giải; đây là mốc thử, chưa phải dự báo.","note":"Ghi rõ hiện trạng, nguồn kiểm tra và người phụ trách trước khi bắt đầu.","cols":["Mục tiêu","Theo dõi","Đọc thế nào"],"rows":[{"a":"Hướng đi thống nhất","b":"Kênh nào làm gì, một thông điệp","c":"Mọi kênh nói cùng một ý"},{"a":"Dữ liệu có người giữ","b":"Số hệ thống đã có người giữ","c":"Đếm trên tổng số hệ thống"},{"a":"Bước phễu rõ hơn","b":"Phần giữ lại ở từng bước","c":"So với bước trước, cùng cách đếm"}]},{"type":"checklist","d":7,"ch":"Cần chuẩn bị","chip":"Cần chuẩn bị","lead":"Cần chuẩn bị.","cap":"Mục tiêu kinh doanh, dữ liệu đang có và người quyết định.","head":"Bạn chuẩn bị","items":[{"t":"Mục tiêu kinh doanh gần nhất","s":"Một câu: quý này cần gì nhất"},{"t":"Dữ liệu và hệ thống đang dùng","s":"Kể cả bảng tính; chưa đủ cũng được"},{"t":"Người quyết định","s":"Ai duyệt, ai giữ từng phần"}]},{"type":"end","d":5,"ch":"Kết","title":"Tư vấn chiến lược","kicker":"BƯỚC TIẾP THEO","cap":"Chọn từng dịch vụ hoặc trao đổi để cùng xác định phạm vi."}]}
+{
+  "title": "Tư vấn chiến lược",
+  "summary": "Chọn việc đáng đầu tư trước dựa trên nơi doanh nghiệp đang mất khách.",
+  "scenes": [
+    {
+      "type": "overview",
+      "d": 23,
+      "ch": "Ưu tiên quý tới",
+      "points": [
+        {"at": 0, "text": "Thêm quảng cáo"},
+        {"at": 6, "text": "Làm lại website"},
+        {"at": 8, "text": "Đầu tư CRM"}
+      ],
+      "captions": [
+        {"at": 0, "text": "Nếu quý tới chỉ đủ ngân sách làm một việc, bạn sẽ chạy thêm quảng cáo,"},
+        {"at": 6, "text": "làm lại website hay mua phần mềm quản lý khách hàng? Cả ba đều có lý."},
+        {"at": 12.5, "text": "Để chọn việc đáng làm trước, ONMATE cùng bạn nhìn vào mục tiêu kinh doanh"},
+        {"at": 18.7, "text": "và tìm xem doanh nghiệp đang mất khách ở bước nào."}
+      ],
+      "screen": {
+        "kind": "compare",
+        "source": "Kế hoạch quý tới · Sảnh tiệc",
+        "title": "Chọn khoản đầu tư",
+        "columns": ["Phương án", "Mục tiêu", "Chỉ số"],
+        "rows": [
+          ["Quảng cáo", "Thêm khách", "Lượt hỏi"],
+          ["Website", "Hẹn xem", "Số lịch"],
+          ["CRM", "Gọi đúng hẹn", "Thời gian"]
+        ]
+      }
+    },
+    {
+      "type": "overview",
+      "d": 24,
+      "ch": "Từ hỏi giá đến xem sảnh",
+      "points": [
+        {
+          "at": 0,
+          "text": "Sức chứa",
+          "screen": {
+            "kind": "dialog",
+            "source": "Fanpage · Yêu cầu báo giá",
+            "title": "Sảnh cưới Vườn",
+            "photo": "wedding",
+            "messages": ["Sảnh riêng có đủ cho 10 bàn không?", "Dạ có, sảnh vườn vừa 100 khách.", "Tối thứ bảy còn trống không?"],
+            "status": "Chờ kiểm tra lịch"
+          }
+        },
+        {
+          "at": 17,
+          "text": "Ngày trống",
+          "screen": {
+            "kind": "schedule",
+            "source": "Sảnh vườn · Tuần tới",
+            "title": "Lịch tổ chức tiệc",
+            "rows": [
+              ["Thứ sáu", "Tiệc công ty", "Đã đặt"],
+              ["Thứ bảy", "Buổi tối", "Còn trống"],
+              ["Chủ nhật", "Tiệc gia đình", "Đã đặt"]
+            ]
+          }
+        },
+        {
+          "at": 20,
+          "text": "Giá trọn gói",
+          "screen": {
+            "kind": "compare",
+            "source": "Sảnh riêng · 10 khách mỗi bàn",
+            "title": "Dự toán tiệc",
+            "columns": ["Số bàn", "Giá / bàn", "Trọn gói"],
+            "rows": [
+              ["8 bàn", "4,5 triệu", "36 triệu"],
+              ["10 bàn", "4,5 triệu", "45 triệu"]
+            ]
+          }
+        }
+      ],
+      "captions": [
+        {"at": 0, "text": "Giả sử một công ty tổ chức tiệc cưới muốn ký thêm hợp đồng."},
+        {"at": 5.1, "text": "Mỗi tháng có khá nhiều cặp đôi hỏi giá, nhưng ít người hẹn xem sảnh."},
+        {"at": 10.6, "text": "Khi đọc lại các tin nhắn, đội tư vấn nhận ra khách thường hỏi ba điều."},
+        {"at": 16.4, "text": "Sảnh chứa được bao nhiêu bàn?"},
+        {"at": 18.9, "text": "Ngày cưới còn trống không?"},
+        {"at": 21.1, "text": "Chi phí trọn gói là bao nhiêu?"}
+      ]
+    },
+    {
+      "type": "overview",
+      "d": 22,
+      "ch": "Khách nào sẽ chọn bạn?",
+      "points": [
+        {
+          "at": 0,
+          "text": "Tiệc nhỏ",
+          "screen": {
+            "kind": "post",
+            "network": "Facebook · Sảnh cưới Vườn",
+            "brand": "Tiệc gia đình",
+            "photo": "wedding",
+            "title": "Tiệc nhỏ trong vườn",
+            "action": "Xem sảnh"
+          }
+        },
+        {
+          "at": 10,
+          "text": "Không gian riêng",
+          "screen": {
+            "kind": "website",
+            "address": "vuon.example/tiec-rieng",
+            "brand": "Vườn",
+            "links": ["Không gian", "Thực đơn"],
+            "title": "Tiệc cưới riêng tư",
+            "info": "Sảnh vườn dành cho tiệc 10 bàn.",
+            "action": "Xem lịch trống",
+            "photo": "wedding",
+            "section": "Gói tiệc 10 bàn",
+            "more": "Từ 45 triệu ₫"
+          }
+        },
+        {
+          "at": 14,
+          "text": "Cách bố trí 10 bàn",
+          "screen": {
+            "kind": "post",
+            "network": "Video · Không gian thực tế",
+            "brand": "Sảnh cưới Vườn",
+            "photo": "wedding",
+            "title": "Bố trí sảnh tiệc 10 bàn",
+            "action": "Xem sơ đồ",
+            "video": "0:35"
+          }
+        }
+      ],
+      "captions": [
+        {"at": 0, "text": "Ở phần chiến lược thương hiệu, ONMATE cùng bạn làm rõ"},
+        {"at": 4.8, "text": "nhóm khách mình phục vụ tốt nhất và lý do họ chọn bạn."},
+        {"at": 9.9, "text": "Nếu thế mạnh là tiệc nhỏ, riêng tư,"},
+        {"at": 13.3, "text": "một đoạn phim cho thấy cách bố trí sảnh cho mười bàn"},
+        {"at": 18, "text": "có thể thuyết phục hơn ảnh hội trường lớn nhất."}
+      ]
+    },
+    {
+      "type": "overview",
+      "d": 23,
+      "ch": "Thử một thông điệp",
+      "points": [
+        {
+          "at": 0,
+          "text": "Trang tiệc riêng",
+          "screen": {
+            "kind": "website",
+            "address": "vuon.example/tiec-rieng",
+            "brand": "Vườn",
+            "links": ["Không gian", "Thực đơn"],
+            "title": "Tiệc cưới riêng tư",
+            "info": "Sảnh vườn dành cho tiệc 10 bàn.",
+            "action": "Xem lịch trống",
+            "photo": "wedding",
+            "section": "Gói tiệc 10 bàn",
+            "more": "Từ 45 triệu ₫"
+          }
+        },
+        {
+          "at": 12,
+          "text": "Số bàn và ngày dự kiến",
+          "screen": {
+            "kind": "landing",
+            "address": "vuon.example/tiec-rieng",
+            "photo": "wedding",
+            "brand": "Vườn · Sảnh riêng",
+            "title": "Hẹn xem sảnh",
+            "fields": [
+              ["Số bàn", "10 bàn · 100 khách"],
+              ["Dự kiến", "Tối thứ bảy"]
+            ],
+            "input": "Số điện thoại",
+            "action": "Đặt lịch xem",
+            "focus": 1
+          }
+        },
+        {
+          "at": 18,
+          "text": "Tỷ lệ hẹn xem sảnh",
+          "screen": {
+            "kind": "report",
+            "source": "Sảnh vườn · Tháng này",
+            "title": "Khách hẹn xem sảnh",
+            "rows": [
+              ["Hỏi giá", "60", 100],
+              ["Gửi ngày dự kiến", "30", 50],
+              ["Đặt lịch xem", "15", 25]
+            ],
+            "note": "15 / 60 người hỏi giá đã đặt lịch"
+          }
+        }
+      ],
+      "captions": [
+        {"at": 0, "text": "Về marketing và tăng trưởng, chúng tôi đề xuất kênh tiếp cận,"},
+        {"at": 4.6, "text": "thông điệp và cách đo kết quả."},
+        {"at": 7.5, "text": "Với tình huống này, đội ngũ có thể thử một trang riêng cho tiệc nhỏ,"},
+        {"at": 13, "text": "nêu rõ giá theo số bàn và cho khách gửi ngày dự kiến."},
+        {"at": 17.9, "text": "Sau đó, hai bên cùng theo dõi tỷ lệ hẹn xem sảnh."}
+      ]
+    },
+    {
+      "type": "overview",
+      "d": 26,
+      "ch": "Sau khi khách để số",
+      "points": [
+        {"at": 0, "text": "Ai sẽ gọi lại?"},
+        {"at": 11, "text": "Khi nào liên hệ?"},
+        {"at": 13, "text": "Cần bàn giao gì?"}
+      ],
+      "captions": [
+        {"at": 0, "text": "Nếu đã có người gửi yêu cầu nhưng chưa ai gọi lại,"},
+        {"at": 5.1, "text": "chúng tôi xem xét cách đội tư vấn làm việc. Ai nhận yêu cầu?"},
+        {"at": 10.9, "text": "Bao lâu thì liên hệ? Dữ liệu nào cần chuyển cho người dẫn khách xem sảnh?"},
+        {"at": 16.8, "text": "Từ quy trình đó, chúng tôi mới đánh giá phần mềm,"},
+        {"at": 21.1, "text": "cách kết nối dữ liệu và những bước có thể tự động hóa."}
+      ],
+      "screen": {
+        "kind": "record",
+        "source": "CRM · Sảnh vườn",
+        "title": "Yêu cầu xem sảnh",
+        "rows": [
+          ["Phụ trách", "Lan"],
+          ["Gọi lại", "Hôm nay · 10:00"],
+          ["Bàn giao", "Sơ đồ sảnh 10 bàn"]
+        ],
+        "note": "Tiệc gia đình · Tối thứ bảy",
+        "photo": "adviser"
+      }
+    },
+    {
+      "type": "overview",
+      "d": 23,
+      "ch": "Kế hoạch hành động",
+      "points": [
+        {"at": 0, "text": "Người phụ trách"},
+        {"at": 7, "text": "Thời hạn"},
+        {"at": 9, "text": "Tiêu chí đánh giá"}
+      ],
+      "captions": [
+        {"at": 0, "text": "Sau buổi tư vấn, bạn nhận được kế hoạch theo thứ tự ưu tiên."},
+        {"at": 5.3, "text": "Mỗi việc có người phụ trách, thời hạn và tiêu chí"},
+        {"at": 9.6, "text": "để quyết định tiếp tục hay điều chỉnh."},
+        {"at": 12.9, "text": "Nếu đang phân vân giữa vài khoản đầu tư,"},
+        {"at": 16.5, "text": "hãy mang đến ONMATE mục tiêu quý tới và những phương án bạn đang cân nhắc."}
+      ],
+      "contact": 16.5,
+      "screen": {
+        "kind": "compare",
+        "source": "Kế hoạch quý · Sảnh vườn",
+        "title": "Việc ưu tiên",
+        "columns": ["Công việc", "Phụ trách", "Hạn"],
+        "rows": [
+          ["Lên trang tiệc", "Minh", "Tuần 1"],
+          ["Gọi xác nhận", "Lan", "Trong ngày"],
+          ["Đo tỷ lệ hẹn", "An", "Tuần 4"]
+        ]
+      }
+    }
+  ]
+}

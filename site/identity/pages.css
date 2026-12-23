@@ -1,0 +1,81 @@
+#onmate-identity body.om-inner,#onmate-identity :is(.film-page,.ct-page,.po,.jr-page,.jr-reading) {background:var(--ground)!important;color:var(--ink);}
+#onmate-identity :is(.chap-head,.sec-head,.ab-hero-copy,.sw-copy,.pj-copy,.ah-copy,.po-head,.ct-intro,.jr-top,.film-hero) :is(h1,h2) {
+ font-family:var(--type)!important;line-height:1.13!important;font-weight:600!important;letter-spacing:-.05em!important;color:var(--ink)!important;text-shadow:none!important;text-wrap:balance;
+}
+#onmate-identity :is(.ab-hero-copy,.sw-copy,.pj-copy,.ah-copy,.po-head,.ct-intro,.jr-top,.film-hero) h1 {font-size:var(--heading)!important;margin-block:.28em;}
+#onmate-identity :is(.chap-head,.sec-head) h2 {font-size:var(--subheading)!important;}
+#onmate-identity :is(.chap-head,.sec-head,.ab-hero-copy,.sw-copy,.pj-copy,.ah-copy,.po-head,.ct-intro,.jr-top,.film-hero) :is(h1,h2) :is(em,span) {background:none!important;color:var(--signal)!important;-webkit-text-fill-color:currentColor!important;font:inherit;}
+#onmate-identity :is(.lp-section,.lp-section.veiled,.abx-section,.sx-section,.jr-library,.jr-reading,.bm-lead,.detail-contact) {color:var(--ink);background:var(--ground)!important;box-shadow:none!important;border-color:var(--rule);}
+#onmate-identity :is(.lp-section,.abx-section,.sx-section):nth-of-type(even) {background:var(--panel)!important;}
+#onmate-identity :is(.lp-section,.abx-section,.sx-section)::before {background:none!important;}
+#onmate-identity :is(.chap-head,.sec-head,.sw-copy,.ab-hero-copy,.pj-copy) :is(.lead,.pj-lead) {font:400 clamp(15px,1.2vw,19px)/1.72 var(--type)!important;color:var(--secondary)!important;}
+#onmate-identity :is(.lp-section,.service-cover,.abx-section,.sw-copy,.pj-front) .btn {border-radius:var(--corner);min-height:44px;text-shadow:none;box-shadow:none;}
+#onmate-identity :is(.ab-hero,.sw-hero,.pj-hero) {background:var(--ground)!important;border-bottom:1px solid var(--rule);}
+#onmate-identity .abx-hero-grid,#onmate-identity .sw-grid {gap:clamp(24px,5vw,82px);align-items:center;}
+#onmate-identity :is(.abx-observatory,.sw-stage,.jr-feature,.jr-picks,.jr-library,.bm-lead,.ct-connect,.po-card) {border-radius:var(--corner)!important;border-color:var(--rule)!important;box-shadow:none!important;}
+#onmate-identity .abx-nav {background:var(--panel);border-color:var(--rule);border-radius:var(--corner);}
+#onmate-identity .pj-veil {background:linear-gradient(90deg,var(--ground) 5%,color-mix(in srgb,var(--ground) 95%,transparent) 34%,transparent 80%)!important;}
+#onmate-identity .pj-count :is(b,span) {color:var(--signal)!important;-webkit-text-fill-color:currentColor;}
+#onmate-identity .pj-chips button {border-radius:var(--corner);min-height:44px;}
+#onmate-identity .sw-stage {padding:clamp(12px,2vw,28px);background:var(--panel)!important;}
+#onmate-identity .film-page #page-content {--f-ink:var(--ink);--f-muted:var(--secondary);--f-line:var(--rule);--f-card:var(--panel);--f-card2:var(--raised);max-width:none;background:var(--ground);}
+#onmate-identity .film-hero {padding:28px var(--inset) 44px;background:var(--ground);border-bottom:1px solid var(--rule);}
+#onmate-identity .film-hero::before,#onmate-identity .film-hero::after {content:none;}
+#onmate-identity .film-hero .page-kicker::before {background:var(--signal);box-shadow:none;animation:none;}
+#onmate-identity .film-marquee {border-block:1px solid var(--rule);color:var(--secondary);background:var(--panel);}
+#onmate-identity .film-room {padding-inline:var(--inset);}
+#onmate-identity .ct-page {--ct-text:var(--ink);--ct-faint:var(--secondary);--ct-panel:var(--panel);--ct-bg:var(--ground);--ct-line:var(--rule);--ct-accent:var(--signal);}
+#onmate-identity .ct-wrap {width:min(var(--measure),calc(100% - 2 * var(--gutter)));}
+#onmate-identity .ct-intro {border-bottom:1px solid var(--rule);padding-bottom:var(--s6);}
+#onmate-identity .ct-workspace {grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:clamp(20px,4vw,72px);}
+#onmate-identity .ct-connect {background:var(--panel);}
+#onmate-identity .ct-art {background-color:var(--ground);}
+#onmate-identity[data-surface=blog] :is(main,.jr-top,.jr-feature-grid,.jr-library,.jr-reading) {background:var(--ground)!important;}
+#onmate-identity[data-surface=blog] :is(.jr-intro,.ah-copy) {border-left:3px solid var(--signal);padding-left:clamp(15px,2vw,32px);}
+#onmate-identity .ah-grid {gap:clamp(18px,4vw,68px);align-items:center;}
+#onmate-identity .ah-cover {border-radius:var(--corner)!important;}
+#onmate-identity :is(.art-body,.jr-reading .prose) {font:400 clamp(16px,1.28vw,19px)/1.82 var(--type);color:var(--ink);}
+#onmate-identity :is(.art-body,.jr-reading .prose) p {max-width:70ch;color:var(--secondary);}
+#onmate-identity :is(.art-body,.jr-reading .prose) h2 {font:600 clamp(24px,2.4vw,36px)/1.25 var(--type);letter-spacing:-.035em;color:var(--ink);}
+#onmate-identity .po-bg {display:none;}
+#onmate-identity .po-wide {padding-inline:var(--gutter);max-width:1400px;}
+#onmate-identity .po-head {max-width:950px;border-left:3px solid var(--signal);padding-left:var(--s6);margin-block:var(--s10);}
+#onmate-identity .po-toc,#onmate-identity .po-card {background:var(--panel)!important;color:var(--ink);border:1px solid var(--rule);border-radius:var(--corner);}
+#onmate-identity .po-card p {font:400 16px/1.8 var(--type);max-width:72ch;color:var(--secondary);}
+#onmate-identity .po-toc a {color:var(--secondary);min-height:40px;align-content:center;}
+#onmate-identity .po-toc a:hover {color:var(--signal);}
+#onmate-identity[data-surface=admin] :is(.login-card,.panel) {background:var(--panel);color:var(--ink);border:1px solid var(--rule);border-radius:var(--corner);}
+#onmate-identity[data-surface=admin] :is(.login-card,.panel) :is(button,input) {font-family:var(--type);border-radius:var(--corner);}
+#onmate-identity[data-surface=missing] body {background:var(--ground);color:var(--ink);}
+#onmate-identity[data-surface=missing] main {text-align:left;max-width:48rem;padding:var(--gutter);}
+#onmate-identity .error-brand {display:block;width:140px;height:44px;margin-bottom:2rem;background:var(--mark) left center/contain no-repeat;}
+#onmate-identity .po-head {min-height:0!important;padding:20px 24px!important;border:0!important;border-left:3px solid var(--signal)!important;border-radius:0!important;box-shadow:none!important;background:var(--ground)!important;}
+#onmate-identity .po-head .om-interior-orbit {width:30%;left:auto;right:0;mask-image:linear-gradient(90deg,transparent,#000 30%);opacity:.52;}
+#onmate-identity .po-head :is(h1,.lead,.po-meta) {max-width:70%;}
+#onmate-identity .ct-intro h1 em {display:inline;}
+@media(prefers-reduced-motion:reduce){#onmate-identity .film-marquee * {animation:none!important;}}
+@media(max-width:800px){
+ #onmate-identity .po-head {display:flex;flex-direction:column;gap:8px;}
+ #onmate-identity .po-head :is(h1,.lead,.po-meta) {max-width:100%;}
+ #onmate-identity .po-head .om-interior-orbit {position:relative;inset:auto;width:100%;height:96px;order:5;mask-image:none;opacity:1;}
+ #onmate-identity .ct-workspace {grid-template-columns:1fr;}
+ #onmate-identity :is(.sw-grid,.abx-hero-grid,.ah-grid) {gap:20px;}
+ #onmate-identity .po-head {padding-left:14px;margin-block:24px;}
+ #onmate-identity .pj-veil {background:linear-gradient(0deg,var(--ground) 2%,color-mix(in srgb,var(--ground) 80%,transparent) 46%,transparent 100%)!important;}
+}
+
+#onmate-identity .abx-button {border-radius:var(--corner);}
+#onmate-identity .abx-button:not(.is-secondary) {background:var(--action);border-color:var(--action);color:var(--action-ink);}
+#onmate-identity .abx-button:not(.is-secondary):hover {background:var(--action-hover);border-color:var(--action-hover);}
+@media(width > 800px) {
+  #onmate-identity :is(.abx-hero-grid,.sw-grid,.ah-grid) {
+    grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:clamp(28px,5vw,80px);
+  }
+  #onmate-identity :is(.ct-intro,.jr-intro) {
+    display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:end; gap:clamp(28px,5vw,80px);
+  }
+  #onmate-identity :is(.ct-intro-note,.jr-intro-note) {max-width:50ch; margin:0;}
+}
+#onmate-identity .ct-connect .ct-art {background:var(--panel) url('/identity/art/atlas-folio-small.webp') center/cover no-repeat;}
+#onmate-identity .ct-connect .ct-art > :is(.ct-art-orbit,.ct-art-sphere,.ct-message,.ct-art-caption) {display:none;}
+#onmate-identity .ct-connect .ct-art::before,#onmate-identity .ct-connect .ct-art::after {content:none;}

@@ -1,0 +1,7 @@
+[
+  {
+    "check": "hero-lines",
+    "target": "section.hero h1",
+    "reason": "Tiêu đề tiếng Việt đã chốt cho trang chủ hiển thị trọn vẹn trong hai dòng ở 1440px và 390px. Phép thử thay nó bằng chuỗi giả dài 45 ký tự."
+  }
+]

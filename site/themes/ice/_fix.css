@@ -48,7 +48,6 @@ html[data-theme=ice] .ga-lp .ak .k-on{fill:#fff}
 
 /* Light page refresh (2026-10): the canvas is now almost white, so floating mock cards need their own edge and a longer, softer shadow
    to stay readable; the generator only knows the blue-tinted shadow of the old canvas. */
-html[data-theme=ice] .card3d{border-color:#c6d4e3;box-shadow:0 22px 48px -16px rgb(31 55 90 / .3),0 2px 6px rgb(31 55 90 / .09),0 0 0 1px rgb(255 255 255 / .6) inset}
 
 /* P4: about page step numbers — bright cyan disc + white text was unreadable on the light canvas */
 html[data-theme=ice] body.pw .ab-step-n{background:var(--accent);color:#fff;box-shadow:0 6px 14px -6px oklch(from var(--accent) .5 min(c,.15) h / .6)}
@@ -83,17 +82,11 @@ html[data-theme=ice] body:not(.pw-home):not(.pw-journey) .site-footer{background
 html[data-theme=ice] body.pw-home .site-footer::before{background:linear-gradient(180deg,rgb(234 240 255/0) 0,rgb(234 240 255/.35) 40%,rgb(234 240 255/.8) 75%,#eaf0ff 100%)}
 html[data-theme=ice] .sf-mapbox{background:#e2e9fb}
 
-/* /hanh-trinh/: the still shown until the 3D scene is ready is taken from the scene in this theme's tint (journey.css has the nebula one) */
-html[data-theme=ice] .jr-cabin.is-live:not([data-still=off])::after{background-image:url(/assets/journey/poster-wide-ice.webp)}
-@media(min-width:600px) and (max-width:999.98px) and (min-height:520px){html[data-theme=ice] .jr-cabin.is-live:not([data-still=off])::after{background-image:url(/assets/journey/poster-tablet-ice.webp)}}
-@media(max-width:599.98px){html[data-theme=ice] .jr-cabin.is-live:not([data-still=off])::after{background-image:url(/assets/journey/poster-phone-ice.webp)}}
 
 /* home sky motion (meteors, glows) is made for the dark skies: ice has a light sky */
 html[data-theme=ice] .hx-fx{display:none}
 
-/* /hanh-trinh/ desktop: the dashed orbit ring around the planet is drawn in a dark ink on the pale sky (the generator keeps its near-white line) */
 html[data-theme=ice] .jr-cabin[data-chat=on].is-live[data-layout=side] .jr-ring{border-color:#1f4666c4}
 html[data-theme=ice] .jr-cabin[data-chat=on].is-live[data-layout=side] .jr-ring.is-front{filter:drop-shadow(0 0 2px #ffffffb0) drop-shadow(0 0 8px color-mix(in srgb,var(--planet,var(--accent)) 50%,#0000))}
 
-/* /hanh-trinh/ boarding ring: the planet colour is set inline, so the generator cannot see it; darken it for the labels on the pale cards and pills */
 html[data-theme=ice] .c2-card .c2-tag{color:oklch(from var(--planet,var(--accent)) .42 min(c,.15) h)}

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#02050c">
+<link rel="icon" type="image/svg+xml" href="/onmate-favicon.svg?v=14">
+<title>{{ title }} | ONMATE</title>
+<meta name="description" content="{{ description }}">
+<link rel="canonical" href="{% if route == '/tron-goi/tiet-kiem/' %}/tron-goi/{% else %}{{ route }}{% endif %}">
+<script>document.documentElement.classList.add('pw-js');setTimeout(function(){if(!window.__pw)document.documentElement.classList.remove('pw-js')},4000)</script>
+<link rel="stylesheet" href="/style.css?v=13"><link rel="stylesheet" href="/navigation.css"><link rel="stylesheet" href="/pages.css?v=9">{% if blog %}<link rel="stylesheet" href="/covers.css?v=1"><link rel="stylesheet" href="{{ layout.formCss }}"><link rel="stylesheet" href="/pg-blog.css?v=6"><link rel="stylesheet" href="/journal.css?v=1">{% endif %}{% if post %}{{ post.metadata|safe }}{% endif %}{{ layout.theme|safe }}
+<link rel="stylesheet" href="/cms-content.css?v=1"></head>
+<body class="pw{% if blog %} journal-page{% endif %}">
+<a class="pw-skip" href="#main">Đến nội dung chính</a>
+<header class="pow-header">
+  {{ layout.brand|safe }}
+  <div id="header-navigation"></div><a class="contact" href="{% if package_lead %}#nhan-tu-van{% else %}/lien-he/{% endif %}">Tư vấn ngay <span>→</span></a>
+  <button class="mobile-nav-toggle" type="button" aria-label="Mở menu" aria-expanded="false" aria-controls="pow-navigation"><span></span><span></span></button>
+</header>
+{% if post %}<div class="read-progress" data-accent="{{ post.accent }}" aria-hidden="true"><i></i></div>
+{% endif %}
+<main id="main" aria-label="{% if route == '/blog/' %}Blog{% else %}{{ title }}{% endif %}">
+{{ main|safe }}
+</main>
+{% if blog %}{{ layout.blogFooter|safe }}{% elif route in ["/tron-goi/", "/tron-goi/tiet-kiem/"] %}{{ layout.packagesFooter|safe }}{% else %}{{ layout.footer|safe }}{% endif %}
+{% if package_lead %}<script type="module" src="{{ layout.formJs }}"></script>{% endif %}
+<script type="module" src="/navigation.js?v=menu-8"></script>{% if blog %}<script type="module" src="/pages.js?v=4"></script><script type="module" src="/{% if post %}article{% else %}blog{% endif %}.js?v=17"></script><script type="module" src="{{ layout.formJs }}"></script>{% endif %}
+</body>
+</html>

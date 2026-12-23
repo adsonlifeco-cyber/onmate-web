@@ -4,8 +4,10 @@ build/
 .build-previous/
 .wrangler/
 reports/
+.taste-skill/gate/
 .dev.vars*
 .env*
 *.log
 .DS_Store
 Thumbs.db
+phân sửa rust/target/

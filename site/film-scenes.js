@@ -5,6 +5,7 @@
 import {W, H, h, html, Timeline, callout, tag} from './film-kit.js';
 import {brand} from './film-kits/core.js';
 import {mock, builtin} from './film-kit-loader.js';
+import {serviceExample} from './film-examples.js';
 export {W, H, h, Timeline};
 
 /* ---------- title / end (full stage, not scaled) ---------- */
@@ -119,5 +120,34 @@ export function checklist(sc, tl) {
   return h('div', 'ck', [h('small', 'ck-h', sc.head || 'Bạn chuẩn bị'), h('ul', 0, items)]);
 }
 
-export const SCENES = {title, situation, journey, feature, compare, flow, metrics, checklist, end};
-export const FULL = new Set(['title', 'end']);
+function overview(sc, tl, ctx) {
+  const list = h('ul', 'story-points');
+  sc.points.forEach((point, i) => {
+    const item = h('li', '', point.text);
+    tl.on(item, point.at, 'highlight');
+    const next = sc.points[i + 1];
+    if (next) tl.on(item, next.at, 'past');
+    list.append(item);
+  });
+  const heading = h('div', 'story-copy', [
+    h('span', 'story-category', ctx.title),
+    h('h3', '', sc.ch),
+    list
+  ]);
+  const caption = h('p', 'story-caption');
+  tl.swap(caption, sc.captions.map(c => ({t:c.at, text:c.text})));
+  const frame = h('div', 'story-frame', [heading, serviceExample(sc, tl)]);
+  if (sc.channels) frame.classList.add('story-channels');
+  if (sc.contact) {
+    const actions = h('div', 'story-actions', [
+      h('a', '', 'Xem dịch vụ', {href:ctx.links.detail}),
+      h('a', '', 'Nhận tư vấn', {href:ctx.links.contact})
+    ]);
+    heading.append(actions);
+    tl.on(frame, sc.contact, 'closing');
+  }
+  return h('div', 'service-story', [frame, caption]);
+}
+
+export const SCENES = {overview, title, situation, journey, feature, compare, flow, metrics, checklist, end};
+export const FULL = new Set(['title', 'end', 'overview']);

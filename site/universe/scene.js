@@ -704,7 +704,7 @@ export async function createUniverse({ container, onSelect, onReady, onError } =
         goalLook.set(3.3, -.2, 0); goalPosition.set(6.3, 2.8, narrow ? 9 : 7.8);
       } else {
         goalLook.set(0, -.05, 0);
-        goalPosition.set(selected === 'dao-tao-digital-marketing' ? 2 : 0, 3.6, narrow ? 24.5 : 17.3);
+        goalPosition.set(0, 3.6, narrow ? 24.5 : 17.3);
       }
     }
     transition = true;
@@ -817,12 +817,12 @@ export async function createUniverse({ container, onSelect, onReady, onError } =
     },
     select(slug) {
       if (disposed) return;
-      const allowed = [...Object.values(SLUGS), 'seo', 'tu-van-chien-luoc', 'dao-tao-digital-marketing', 'crm-quan-ly-khach-hang'];
+      const allowed = [...Object.values(SLUGS), 'seo', 'tu-van-chien-luoc', 'crm-quan-ly-khach-hang'];
       const nextSelected = allowed.includes(slug) ? slug : null;
       if (nextSelected === selected) return;
       selected = nextSelected;
       connections.forEach((connection, key) => {
-        connection.visible = selected === key || selected === 'seo' && key === SLUGS.web || selected === 'tu-van-chien-luoc' || selected === 'dao-tao-digital-marketing' || selected === 'crm-quan-ly-khach-hang' && [SLUGS.ai, SLUGS.data].includes(key);
+        connection.visible = selected === key || selected === 'seo' && key === SLUGS.web || selected === 'tu-van-chien-luoc' || selected === 'crm-quan-ly-khach-hang' && [SLUGS.ai, SLUGS.data].includes(key);
       });
       if (view === 'overview') { frameCamera(); drawOnce(); start(); }
     },

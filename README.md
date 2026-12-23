@@ -85,7 +85,9 @@ flowchart LR
 
 Nguồn chính là thư mục `onmate-cms`, không phải `dist` hay bản đóng gói `cloudflare-pages/site` cũ.
 
-Cần Node.js 24 và Git. Trên máy hiện tại, mở PowerShell tại `D:\web-pow-ai-agent-main - GPT\onmate-cms`. Lần đầu trên máy khác: clone repo riêng tư rồi chạy `npm ci`. Các lần sau luôn kéo nội dung mới do CMS tạo trước khi sửa:
+Cần Git, Node.js 24, Rust 1.85 trở lên và Cargo. Trên Windows, cài bộ công cụ C++ MSVC khi rustup yêu cầu. Chạy `rustup target add wasm32-unknown-unknown` cho bộ Rust dùng để dựng trang. Từ thư mục `onmate-cms`, chạy `npm ci` lần đầu để cài các thư viện của CMS và Wrangler. Lần dựng đầu tiên, Cargo tải thư viện theo `phân sửa rust/Cargo.lock`.
+
+`npm run build` gọi bộ dựng Rust tại `phân sửa rust/`. Lệnh ưu tiên bộ công cụ cục bộ trong `reports/rust-tools/` nếu có, rồi dùng Rust trong PATH. Cargo lưu tệp biên dịch tạm ở `reports/cargo-target/`. Để xem trước trên máy, chạy `npm run dev` sau khi cập nhật nội dung từ CMS.
 
 ```sh
 git switch main
@@ -100,7 +102,11 @@ Mở http://127.0.0.1:4187 và http://127.0.0.1:4187/admin/. CMS local chỉ s�
 - `content/posts/`: bài viết JSON; tên file chính là slug URL, giữ nguyên khi chỉ đổi tiêu đề.
 - `content/categories/`: chuyên mục JSON.
 - `content/settings/tracking.json`: mã Head, đầu Body, Footer và công tắc bật/tắt do Admin quản lý.
-- `scripts/pages/blog*.mjs`: giao diện Blog; `scripts/onmate-inner-skin.mjs`: lớp giao diện trang trong.
+- `phân sửa rust/src/` chứa mã Rust quản lý đường dẫn, dựng trang, kiểm tra và xuất bản dựng tĩnh.
+- `phân sửa rust/templates/` chứa mẫu MiniJinja của Trang chủ, Hỏi đáp, Blog, Trọn gói và menu điều hướng.
+- `phân sửa rust/src/catalog/` là nguồn nội dung cho từng nhóm gói, ba mức dịch vụ, tiêu chí so sánh và các lựa chọn đi kèm. Giữ mã gói và mã tùy chọn ổn định để khách mở lại được liên kết cũ.
+- `phân sửa rust/src/browser/` xử lý menu, chọn gói và danh sách báo giá bằng Rust. Bản dựng tạo WebAssembly và mã kết nối trình duyệt trong `build/studio/`.
+- `tools/site-input.mjs` và `tools/site-adapter.mjs` kết nối Rust với dữ liệu CMS, biểu mẫu, SEO và các bước xử lý HTML hiện có.
 - `admin/`: cấu hình và giao diện quản trị.
 - `functions/`: đăng nhập OAuth, API tài khoản và API nội dung giới hạn theo vai trò.
 - `migrations/`: cấu trúc cơ sở dữ liệu tài khoản Cloudflare D1.
@@ -119,7 +125,7 @@ git push -u origin sua-web
 
 Cloudflare tạo bản xem trước cho nhánh. Kiểm tra rồi mở pull request vào `main` trên GitHub. Hợp nhất khi bản kiểm thử/build thành công. `main` là website thật; push/merge vào nhánh này sẽ tự deploy.
 
-Cloudflare Pages project: `onmate-web`. Build command: `npm test && npm run build && npm run check`; output: `build`; root: thư mục gốc repo; Node 24. Build thất bại sẽ không thay thế phiên bản đang hoạt động.
+Trên Cloudflare Pages, chọn dự án `onmate-web`, thư mục gốc của kho `onmate-cms`, Node.js 24, lệnh dựng `npm test && npm run build && npm run check` và thư mục đầu ra `build`. Khi máy dựng Linux của Pages đặt `CF_PAGES=1` và thiếu Rust phù hợp, `tools/build.mjs` tải rustup, kiểm tra SHA-256 và cài Rust trong thư mục tạm của dự án. Rust chỉ chạy lúc dựng trang. Gói web gồm tệp tĩnh và `_worker.js/` cho CMS.
 
 Có thể deploy thủ công sau khi đăng nhập `npx wrangler login`: `npm run deploy:preview` hoặc `npm run deploy:production`. Dùng Git làm quy trình mặc định để mã nguồn và website cùng phiên bản.
 

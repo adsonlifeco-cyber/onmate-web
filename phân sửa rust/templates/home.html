@@ -1,0 +1,94 @@
+<div id="studio-cover" class="st">
+    <div class="st-cover-inner">
+      <div class="st-intro">
+        <h1 id="pu-title">Từ lượt xem<br><em>đến đơn hàng.</em></h1>
+        <p>Tìm khách qua quảng cáo, đón khách trên website và phản hồi bằng trợ lý AI.</p>
+        <div class="st-shortcuts">
+          <button type="button" class="st-primary" data-open="st-needs" aria-haspopup="dialog">Tìm giải pháp <span aria-hidden="true">→</span></button>
+          <button type="button" class="st-trial" data-open="st-chat" aria-haspopup="dialog"><span aria-hidden="true"></span>Thử trợ lý AI</button>
+        </div>
+      </div>
+      <img class="st-portrait" src="/studio/ink/head.webp" srcset="/studio/ink/head-small.webp 900w, /studio/ink/head.webp 1536w"
+        sizes="(max-width:720px) 100vw, 59vw" width="1536" height="1024" alt="" fetchpriority="high">
+    </div>
+    <dialog id="st-needs" class="st-modal" aria-labelledby="st-needs-title">
+      <div class="st-modal-head">
+    <h2 id="st-needs-title">Khách của bạn dừng ở đâu?</h2>
+    <button type="button" data-close aria-label="Đóng">×</button>
+  </div>
+      <div class="st-choices">{% for choice in choices %}<a data-choose="{{ choice.href }}" href="#giai-phap">{{ choice.label }} <span aria-hidden="true">↗</span></a>{% endfor %}</div>
+      <div class="st-actions">
+        <a class="st-search" data-find href="/dich-vu/">
+  <span aria-hidden="true"></span>Tìm trong {{ serviceCount }} dịch vụ</a>
+        <a href="/tron-goi/">Xem các gói dịch vụ <span aria-hidden="true">↗</span></a>
+      </div>
+    </dialog>
+  </div>
+{{ logos|safe }}
+<section class="st" id="giai-phap" aria-labelledby="st-title">
+    <div class="st-bar">
+      <div class="st-lanes" role="group" aria-label="Chọn hướng triển khai">{% for lane in lanes %}<button type="button" data-choose="{{ lane.keys[0] }}" aria-pressed="false">{{ lane.name }}</button>{% endfor %}</div>
+      <a class="st-search" data-find href="/dich-vu/">
+  <span aria-hidden="true"></span>Tìm trong {{ serviceCount }} dịch vụ</a>
+    </div>
+    <div class="st-work">
+      <div class="st-copy">
+        <select aria-label="Chọn phương án" id="st-plan"></select>
+        <div aria-live="polite">
+          <h2 id="st-title">Giải pháp cho doanh nghiệp</h2>
+          <p id="st-desc"></p>
+          <ul id="st-items"></ul>
+          <div id="st-cost"></div>
+        </div>
+        <div class="st-actions">
+          <button type="button" class="st-primary" id="st-add">Tư vấn ngay</button>
+          <a id="st-detail" href="/dich-vu/">Chi tiết dịch vụ <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <div id="st-viewer"></div>
+    </div>
+    <div class="st-experiences">
+      <a href="/tron-goi/website/">
+        <img loading="lazy" src="/studio/scenes/offer-website.webp" width="780" height="520" alt="">
+        <strong>Chọn gói<br>website</strong>
+        <i><span>{{ website_price }}</span><span aria-hidden="true">↗</span></i>
+      </a>
+      <a href="/tron-goi/quang-cao/">
+        <img loading="lazy" src="/studio/scenes/offer-ads.webp" width="780" height="520" alt="">
+        <strong>Chọn gói<br>quảng cáo</strong>
+        <i><span>{{ ads_price }}</span><span aria-hidden="true">↗</span></i>
+      </a>
+    </div>
+    <div class="st-pair">
+      <a href="/tron-goi/tiet-kiem/website-quang-cao/">
+        <span>Website &amp; quảng cáo</span>
+        <span>Chỉ từ <b>{{ combined.total|vnd }}</b> · Đã giảm {{ combined.discount }}% <span aria-hidden="true">↗</span></span>
+        <small>Tối đa 8 trang, 4 bài SEO, tên miền .com và hosting năm đầu. Quản lý quảng cáo 30 ngày, ngân sách tính riêng.</small>
+      </a>
+      <a href="/tron-goi/">Tất cả gói dịch vụ <span aria-hidden="true">→</span></a>
+    </div>
+    <dialog id="st-chat" aria-labelledby="chat-title" class="st-modal">
+    <div class="st-modal-head">
+    <h2 id="chat-title">Thử trợ lý AI</h2>
+    <button type="button" data-close aria-label="Đóng">×</button>
+  </div>
+    <div class="conversation-switch" role="group" aria-label="Chọn góc nhìn">
+      <button aria-pressed="true" data-view="customer" type="button">Khách hàng</button>
+      <button aria-pressed="false" data-view="staff" type="button">Nhân viên</button>
+    </div>
+    <div class="chat-box">
+    <div class="chat-name"><span>Đèn An</span><small>Hội thoại mẫu</small></div>
+    <div id="customer">
+      <div id="thread" role="log" aria-live="polite"></div>
+      <div id="replies"></div>
+    </div>
+    <div id="staff" hidden>
+      <h3>Việc cần tiếp nhận</h3>
+      <p id="ticket"></p>
+      <button type="button" id="chat-back">Quay lại hội thoại</button>
+    </div>
+    <button type="button" class="restart">Thử lại từ đầu</button>
+  </div>
+    <button class="st-primary" id="chat-offer" type="button" data-choose="{{ assistant }}">Xem giải pháp AI</button>
+  </dialog>
+  </section>

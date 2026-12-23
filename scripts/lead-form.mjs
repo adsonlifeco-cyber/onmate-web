@@ -14,14 +14,16 @@ export const LEAD_FORM_JS = '/lead-form.js?v=8';
 export const leadServices = [
   ['', 'Chưa xác định', 'spark', ''],
   ['quang-cao-da-kenh', 'Quảng cáo đa kênh', 'target', 'ads'],
-  ['thuong-mai-dien-tu', 'Thương mại điện tử', 'bag', 'commerce'],
   ['website-landing-page', 'Website & Landing page', 'browser', 'web'],
+  ['hosting', 'Hosting', 'db', 'web'],
+  ['vps', 'VPS', 'layers', 'web'],
+  ['phan-mem', 'Phần mềm theo yêu cầu', 'box', 'ai'],
   ['social-media', 'Social Media', 'mega', 'social'],
+  ['content', 'Content', 'book', 'social'],
   ['ai-tu-dong-hoa', 'AI & Tự động hóa', 'bot', 'ai'],
   ['du-lieu-phan-tich', 'Dữ liệu & Phân tích', 'chart', 'data'],
   ['seo', 'SEO', 'search', 'seo'],
   ['tu-van-chien-luoc', 'Tư vấn chiến lược', 'compass', 'strategy'],
-  ['dao-tao-digital-marketing', 'Đào tạo Digital Marketing', 'grad', 'training'],
   ['crm-quan-ly-khach-hang', 'CRM', 'users', 'crm']
 ];
 export const leadBudgets = ['Chưa xác định', 'Dưới 10 triệu', '10 – 30 triệu', '30 – 100 triệu', 'Trên 100 triệu'];

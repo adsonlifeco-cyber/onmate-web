@@ -1,1 +1,430 @@
-{"title":"Quảng cáo đa kênh","kits":["overview"],"ac":"#8ee0ef","scenes":[{"type":"title","d":5,"ch":"Mở đầu","title":"Quảng cáo đa kênh","kicker":"ONMATE · NHÓM DỊCH VỤ","cap":"Chọn kênh theo nơi khách hàng đang ở, rồi đo từng bước."},{"type":"situation","mock":"overview.tiles","d":8,"ch":"Tình huống","lead":"Tình huống.","cap":"Khách hàng xuất hiện ở nhiều nơi, mỗi nơi một thói quen.","tiles":[{"k":"google","t":"Tìm kiếm","s":"Khách chủ động tìm giải pháp"},{"k":"facebook","t":"Mạng xã hội","s":"Khách đang lướt và khám phá"},{"k":"youtube","t":"Video","s":"Khách xem và dần quan tâm"},{"k":"zalo","t":"Nhắn tin","s":"Khách trao đổi trực tiếp"}]},{"type":"journey","d":9,"ch":"Bức tranh","chip":"Hành trình khách hàng","lead":"Bức tranh.","cap":"Mỗi kênh đảm nhận một chặng trên đường từ biết đến mua.","tag":"Mỗi kênh đảm nhận một chặng","steps":[{"t":"Biết đến","s":"Khách lần đầu thấy thương hiệu"},{"t":"Quan tâm","s":"Xem thêm sản phẩm, so sánh"},{"t":"Liên hệ","s":"Gọi, nhắn tin, để lại thông tin"},{"t":"Quay lại","s":"Nhắc lại và chăm sóc"}]},{"type":"feature","mock":"core.hub","d":9,"ch":"Các kênh","chip":"Các kênh quảng cáo","lead":"Các kênh.","cap":"Google, Facebook, TikTok, YouTube, Zalo và ChatGPT: mỗi kênh một vai trò.","note":"Danh sách kênh có thể thay đổi theo từng thị trường.","center":{"t":"Mục tiêu kinh doanh","s":"Chọn kênh từ đây"},"nodes":["Google Ads","Facebook Ads","TikTok Ads","YouTube Ads","Zalo Ads","ChatGPT Ads"],"callout":"Không có kênh tốt nhất cho mọi bài toán"},{"type":"compare","d":11,"ch":"Hai cách tiếp cận","chip":"Đón và tạo nhu cầu","lead":"Hai cách tiếp cận.","cap":"Đón nhu cầu khi khách đang tìm, tạo nhu cầu khi khách chưa biết mình cần.","cols":[{"sub":"Khách đã chủ động","h":"Đón nhu cầu","items":["Google Search và Shopping","Từ khoá theo ý định mua","Đo bằng liên hệ nhận được"],"ch":["Google","Zalo"]},{"sub":"Khách chưa biết cần","h":"Tạo nhu cầu","items":["Hình ảnh, video, câu chuyện","Nhắm theo nhóm quan tâm","Đo bằng lượt quan tâm và quay lại"],"ch":["Facebook","TikTok","YouTube"]}]},{"type":"flow","d":9,"ch":"Cách chạy","chip":"Cách triển khai","lead":"Cách chạy.","cap":"Đi từng bước: đặt mục tiêu, chọn kênh, thử nghiệm nhỏ, rồi mới mở rộng.","tag":"Chạy theo từng giai đoạn","nodes":[{"t":"Mục tiêu","s":"Cần gì","out":["Liên hệ","Đơn hàng"]},{"t":"Chọn kênh","s":"Hợp ngân sách","out":["Kênh chính","Kênh bổ trợ"]},{"t":"Thử nghiệm","s":"Quy mô nhỏ","out":["Mẫu quảng cáo","Tệp khách"]},{"t":"Tối ưu","s":"Giữ cái hiệu quả","out":["Mở rộng","Dừng cái yếu"]}]},{"type":"metrics","d":8,"ch":"Đo lường","chip":"Đo lường","lead":"Đo lường.","cap":"Mỗi mục tiêu có cách đo riêng; đọc theo chi phí mỗi kết quả, không chỉ lượt nhấp.","note":"Đối soát liên hệ trong CRM trước khi đánh giá.","cols":["Mục tiêu","Đo gì","Đọc thế nào"],"rows":[{"a":"Tìm kiếm","b":"Nhấp, cuộc gọi","c":"Chi phí mỗi liên hệ"},{"a":"Mạng xã hội","b":"Quan tâm, nhắn tin","c":"Chi phí mỗi tin nhắn"},{"a":"Video","b":"Lượt xem, hành động","c":"Chi phí mỗi lượt xem"}]},{"type":"checklist","d":8,"ch":"Cần chuẩn bị","chip":"Cần chuẩn bị","lead":"Cần chuẩn bị.","cap":"Mục tiêu rõ, trang đích khớp quảng cáo và cách ghi nhận liên hệ.","head":"Bạn chuẩn bị","items":[{"t":"Mục tiêu và ngân sách thử","s":"Thử nhỏ trước khi mở rộng"},{"t":"Trang đích rõ ràng","s":"Sản phẩm, giá, cách liên hệ"},{"t":"Hình ảnh và video","s":"Theo từng kênh"},{"t":"Cách ghi nhận liên hệ","s":"Gọi, chat, form"}]},{"type":"end","d":5,"ch":"Kết","title":"Quảng cáo đa kênh","kicker":"BƯỚC TIẾP THEO","cap":"Xem từng dịch vụ trong nhóm hoặc trao đổi để chọn kênh phù hợp."}]}
+{
+  "title": "Quảng cáo đa kênh",
+  "summary": "Chọn kênh phù hợp với cách khách tìm, xem và đặt mua sản phẩm.",
+  "scenes": [
+    {
+      "type": "overview",
+      "d": 25,
+      "ch": "7 kênh quảng cáo",
+      "points": [
+        {
+          "at": 0,
+          "text": "Google",
+          "screen": {
+            "kind": "search",
+            "address": "Tìm kiếm",
+            "query": "sofa nhỏ cho chung cư",
+            "results": [
+              {
+                "source": "Được tài trợ · Nội thất Mộc",
+                "title": "Sofa hai chỗ cho căn hộ nhỏ",
+                "info": "Dài 1,6 m. Đặt lịch xem tại cửa hàng."
+              },
+              {
+                "source": "noithat.example",
+                "title": "Cách đo ghế vừa phòng khách",
+                "info": "Xem hướng dẫn chọn kích thước."
+              }
+            ]
+          }
+        },
+        {
+          "at": 2.8,
+          "text": "Facebook",
+          "screen": {
+            "kind": "post",
+            "network": "Facebook · Được tài trợ",
+            "brand": "Nội thất Mộc",
+            "photo": "sofa",
+            "title": "Một phòng, ba cách phối",
+            "action": "Xem mẫu"
+          }
+        },
+        {
+          "at": 5.5,
+          "text": "Instagram",
+          "screen": {
+            "kind": "post",
+            "network": "Instagram · Được tài trợ",
+            "brand": "Nội thất Mộc",
+            "photo": "fabric",
+            "title": "Màu vải cho phòng nhỏ",
+            "action": "Xem bộ sưu tập"
+          }
+        },
+        {
+          "at": 8.3,
+          "text": "TikTok",
+          "screen": {
+            "kind": "post",
+            "network": "TikTok · Video ngắn",
+            "brand": "Nội thất Mộc",
+            "photo": "sofa",
+            "title": "Ghế 1,6 m qua cửa hẹp",
+            "action": "Xem chi tiết",
+            "video": "0:18"
+          }
+        },
+        {
+          "at": 11.5,
+          "text": "YouTube",
+          "screen": {
+            "kind": "post",
+            "network": "YouTube · Video",
+            "brand": "Nội thất Mộc",
+            "photo": "fabric",
+            "title": "Nhà có bé nên chọn vải gì?",
+            "action": "Xem video",
+            "video": "2:36"
+          }
+        },
+        {
+          "at": 15.5,
+          "text": "Zalo",
+          "screen": {
+            "kind": "dialog",
+            "source": "Zalo · 14:20",
+            "title": "Nội thất Mộc",
+            "photo": "fabric",
+            "messages": ["Chiều nay mình xem mẫu vải được không?", "Dạ được. Anh ghé lúc 15 giờ nhé?", "Mình sẽ ghé lúc 15 giờ."],
+            "status": "Lịch hẹn · Hôm nay"
+          }
+        },
+        {
+          "at": 19.7,
+          "text": "ChatGPT",
+          "screen": {
+            "kind": "dialog",
+            "source": "Câu hỏi trước khi mua",
+            "title": "Chọn sofa",
+            "photo": "sofa",
+            "messages": ["Nhà có trẻ nhỏ nên chọn vải nào?", "Bạn ưu tiên vải dễ vệ sinh hay vải thoáng?", "Mình muốn dễ vệ sinh."],
+            "status": "Ví dụ nhu cầu của người mua"
+          }
+        }
+      ],
+      "captions": [
+        {"at": 0, "text": "ONMATE xem xét bảy kênh tùy sản phẩm, thị trường và điều kiện tài khoản."},
+        {"at": 4.3, "text": "Nếu ngân sách chỉ đủ thử hai kênh, bạn sẽ chọn kênh nào?"},
+        {"at": 9.7, "text": "Hãy lấy ví dụ một cửa hàng nội thất muốn có thêm khách đến xem sofa."},
+        {"at": 15.5, "text": "Giữa Google, Facebook, Instagram, TikTok,"},
+        {"at": 19.7, "text": "YouTube, Zalo và ChatGPT, đâu là nơi nên bắt đầu?"}
+      ],
+      "channels": true
+    },
+    {
+      "type": "overview",
+      "d": 24,
+      "ch": "Khi khách biết mình cần gì",
+      "points": [
+        {
+          "at": 0,
+          "text": "Sofa nhỏ cho chung cư",
+          "screen": {
+            "kind": "search",
+            "address": "Tìm kiếm",
+            "query": "sofa nhỏ cho chung cư",
+            "results": [
+              {
+                "source": "Được tài trợ · Nội thất Mộc",
+                "title": "Sofa hai chỗ cho căn hộ nhỏ",
+                "info": "Dài 1,6 m. Đặt lịch xem tại cửa hàng."
+              },
+              {
+                "source": "noithat.example",
+                "title": "Cách đo ghế vừa phòng khách",
+                "info": "Xem hướng dẫn chọn kích thước."
+              }
+            ]
+          }
+        },
+        {
+          "at": 11.1,
+          "text": "Giá và kích thước",
+          "screen": {
+            "kind": "product",
+            "address": "noithat.example/sofa",
+            "brand": "Nội thất Mộc",
+            "title": "Sofa hai chỗ",
+            "info": "Vải xanh · Dài 1,6 m",
+            "price": "8.500.000 ₫",
+            "action": "Hẹn xem ghế",
+            "photo": "sofa"
+          }
+        },
+        {
+          "at": 18.7,
+          "text": "Đặt lịch xem ghế",
+          "screen": {
+            "kind": "landing",
+            "address": "noithat.example/sofa",
+            "photo": "sofa",
+            "brand": "Nội thất Mộc",
+            "title": "Hẹn xem sofa",
+            "fields": [
+              ["Sản phẩm", "Sofa xanh · 1,6 m"],
+              ["Giờ xem", "Hôm nay · 15:00"]
+            ],
+            "input": "Số điện thoại",
+            "action": "Đặt lịch",
+            "focus": 1
+          }
+        }
+      ],
+      "captions": [
+        {"at": 0, "text": "Thử đặt mình vào vị trí người mua."},
+        {"at": 3.3, "text": "Một cặp vợ chồng vừa nhận nhà, đã đo xong phòng khách"},
+        {"at": 7.9, "text": "và đang tìm “sofa nhỏ cho chung cư”."},
+        {"at": 11.1, "text": "Với Google Ads, ONMATE có thể đưa họ đến thẳng bộ sưu tập sofa nhỏ của cửa hàng."},
+        {"at": 18.7, "text": "Ở đó, họ thấy giá, kích thước và có thể đặt lịch xem ngay."}
+      ]
+    },
+    {
+      "type": "overview",
+      "d": 26,
+      "ch": "Khi khách tìm ý tưởng",
+      "points": [
+        {
+          "at": 0,
+          "text": "Facebook và Instagram",
+          "screen": {
+            "kind": "post",
+            "network": "Facebook · Được tài trợ",
+            "brand": "Nội thất Mộc",
+            "photo": "sofa",
+            "title": "Một phòng, ba cách phối",
+            "action": "Xem mẫu"
+          }
+        },
+        {
+          "at": 12.9,
+          "text": "TikTok",
+          "screen": {
+            "kind": "post",
+            "network": "TikTok · Video ngắn",
+            "brand": "Nội thất Mộc",
+            "photo": "sofa",
+            "title": "Ghế 1,6 m qua cửa hẹp",
+            "action": "Xem chi tiết",
+            "video": "0:18"
+          }
+        },
+        {
+          "at": 18.5,
+          "text": "YouTube",
+          "screen": {
+            "kind": "post",
+            "network": "YouTube · Video",
+            "brand": "Nội thất Mộc",
+            "photo": "fabric",
+            "title": "Nhà có bé nên chọn vải gì?",
+            "action": "Xem video",
+            "video": "2:36"
+          }
+        }
+      ],
+      "captions": [
+        {"at": 0, "text": "Còn những người đang tìm ý tưởng cho căn hộ thì sao?"},
+        {"at": 4.5, "text": "Trên Facebook và Instagram, bạn có thể cho họ xem"},
+        {"at": 9.4, "text": "cùng một căn phòng với ba cách phối sofa."},
+        {"at": 12.9, "text": "Trên TikTok, một đoạn phim ngắn cho thấy cách đưa ghế qua cửa hẹp."},
+        {"at": 18.5, "text": "Với YouTube, bạn có thêm thời gian để so sánh hai loại vải khi nhà có trẻ nhỏ."}
+      ]
+    },
+    {
+      "type": "overview",
+      "d": 24,
+      "ch": "Trò chuyện trước khi mua",
+      "points": [
+        {
+          "at": 0,
+          "text": "Zalo",
+          "screen": {
+            "kind": "dialog",
+            "source": "Zalo · 14:20",
+            "title": "Nội thất Mộc",
+            "photo": "fabric",
+            "messages": ["Chiều nay mình xem mẫu vải được không?", "Dạ được. Anh ghé lúc 15 giờ nhé?", "Mình sẽ ghé lúc 15 giờ."],
+            "status": "Lịch hẹn · Hôm nay"
+          }
+        },
+        {
+          "at": 7,
+          "text": "ChatGPT Ads",
+          "screen": {
+            "kind": "dialog",
+            "source": "Câu hỏi trước khi mua",
+            "title": "Chọn sofa",
+            "photo": "sofa",
+            "messages": ["Nhà có trẻ nhỏ nên chọn vải nào?", "Bạn ưu tiên vải dễ vệ sinh hay vải thoáng?", "Mình muốn dễ vệ sinh."],
+            "status": "Ví dụ nhu cầu của người mua"
+          }
+        },
+        {
+          "at": 17,
+          "text": "Điều kiện triển khai",
+          "screen": {
+            "kind": "record",
+            "source": "Khảo sát · ChatGPT Ads",
+            "title": "Điều kiện triển khai",
+            "rows": [
+              ["Thị trường", "Cần xác minh"],
+              ["Ngành hàng", "Nội thất"],
+              ["Tài khoản", "Chờ kiểm tra"]
+            ],
+            "note": "Chỉ đề xuất khi đủ điều kiện"
+          }
+        }
+      ],
+      "captions": [
+        {"at": 0, "text": "Trên Zalo, cửa hàng có thể mời khách ở gần nhắn tin để hẹn xem mẫu vải."},
+        {"at": 6.9, "text": "Còn với ChatGPT Ads, chúng tôi bắt đầu"},
+        {"at": 10.7, "text": "từ những câu hỏi khách đặt ra khi cân nhắc mua hàng."},
+        {"at": 15.3, "text": "ONMATE sẽ kiểm tra thị trường, ngành hàng"},
+        {"at": 19.2, "text": "và điều kiện tài khoản trước khi đề xuất triển khai."}
+      ]
+    },
+    {
+      "type": "overview",
+      "d": 26,
+      "ch": "Thử hai kênh đầu tiên",
+      "points": [
+        {
+          "at": 0,
+          "text": "Google và Facebook",
+          "screen": {
+            "kind": "compare",
+            "source": "Kế hoạch · Sofa hai chỗ",
+            "title": "Hai kênh thử nghiệm",
+            "columns": ["Kênh", "Nội dung", "Mục tiêu"],
+            "rows": [
+              ["Google", "Tìm sofa", "Đặt hẹn"],
+              ["Facebook", "Ảnh phòng", "Hỏi mẫu"]
+            ]
+          }
+        },
+        {
+          "at": 11,
+          "text": "Ngân sách thử nghiệm",
+          "screen": {
+            "kind": "report",
+            "source": "Ngân sách mẫu · 5 triệu đồng",
+            "title": "Phân bổ chi phí",
+            "rows": [
+              ["Google", "3 triệu ₫", 60],
+              ["Facebook", "2 triệu ₫", 40]
+            ],
+            "note": "Theo dõi số khách đến xem ghế"
+          }
+        },
+        {
+          "at": 18,
+          "text": "Tiếp thị lại",
+          "screen": {
+            "kind": "post",
+            "network": "Facebook · Được tài trợ",
+            "brand": "Nội thất Mộc",
+            "photo": "sofa",
+            "title": "Muốn thử ghế trước khi mua?",
+            "action": "Hẹn xem ghế"
+          }
+        }
+      ],
+      "captions": [
+        {"at": 0, "text": "Vậy hai kênh đầu tiên là gì?"},
+        {"at": 3.4, "text": "ONMATE đề xuất thử Google để đón người đang tìm mua"},
+        {"at": 8.7, "text": "và Facebook để giới thiệu mẫu ghế trong phòng thật."},
+        {"at": 13.1, "text": "Chúng tôi chuẩn bị nội dung, chia ngân sách thử nghiệm và cài đo lường lượt đặt hẹn."},
+        {"at": 19.7, "text": "Quảng cáo tiếp thị lại có thể nhắc những người đã xem mẫu nhưng chưa đặt lịch."}
+      ]
+    },
+    {
+      "type": "overview",
+      "d": 22,
+      "ch": "Kênh nào đáng đầu tư?",
+      "points": [
+        {
+          "at": 0,
+          "text": "Chi phí mỗi lượt đến",
+          "screen": {
+            "kind": "compare",
+            "source": "Chi phí mỗi lượt đến · Đồng",
+            "title": "Khách đến cửa hàng",
+            "columns": ["Kênh", "Lượt đến", "Chi phí / lượt"],
+            "rows": [
+              ["Google", "30", "100.000"],
+              ["Facebook", "16", "125.000"]
+            ]
+          }
+        },
+        {
+          "at": 8,
+          "text": "Chi phí mỗi đơn",
+          "screen": {
+            "kind": "compare",
+            "source": "Chi phí mỗi đơn · Đồng",
+            "title": "Đơn đã bán",
+            "columns": ["Kênh", "Số đơn", "Chi phí / đơn"],
+            "rows": [
+              ["Google", "6", "500.000"],
+              ["Facebook", "5", "400.000"]
+            ]
+          }
+        },
+        {
+          "at": 12,
+          "text": "Kiểm tra trang đích",
+          "screen": {
+            "kind": "landing",
+            "address": "noithat.example/sofa",
+            "photo": "sofa",
+            "brand": "Nội thất Mộc",
+            "title": "Hẹn xem sofa",
+            "fields": [
+              ["Sản phẩm", "Sofa xanh · 1,6 m"],
+              ["Giờ xem", "Hôm nay · 15:00"]
+            ],
+            "input": "Số điện thoại",
+            "action": "Đặt lịch",
+            "focus": 1
+          }
+        }
+      ],
+      "captions": [
+        {"at": 0, "text": "Để biết nên đầu tư thêm vào kênh nào,"},
+        {"at": 3.7, "text": "chúng tôi cùng đội bán hàng tính chi phí cho mỗi khách đến xem và mỗi đơn bán được."},
+        {"at": 11, "text": "Nếu nhiều người vào trang rồi bỏ dở,"},
+        {"at": 14.3, "text": "chúng tôi kiểm tra xem lời mời có khớp với trang đích"},
+        {"at": 18.8, "text": "và biểu mẫu có quá dài hay không."}
+      ]
+    },
+    {
+      "type": "overview",
+      "d": 18,
+      "ch": "Bạn cần thêm điều gì?",
+      "points": [
+        {"at": 0, "text": "Cuộc gọi"},
+        {"at": 3, "text": "Lịch hẹn"},
+        {"at": 4, "text": "Đơn hàng"}
+      ],
+      "captions": [
+        {"at": 0, "text": "Còn doanh nghiệp của bạn cần thêm cuộc gọi, lịch hẹn hay đơn hàng?"},
+        {"at": 5.5, "text": "Hãy gửi ONMATE mục tiêu, khu vực bán và ngân sách dự kiến."},
+        {"at": 11.1, "text": "Từ đó, chúng ta sẽ chọn kênh đầu tiên để thử và thống nhất cách đo kết quả."}
+      ],
+      "contact": 5.5,
+      "screen": {
+        "kind": "record",
+        "source": "Nội thất Mộc · Tháng này",
+        "title": "Kết quả bán hàng",
+        "rows": [
+          ["Cuộc gọi", "64"],
+          ["Khách đến hẹn", "46"],
+          ["Đơn đã bán", "11"]
+        ],
+        "note": "Ngân sách thử · 5.000.000 ₫",
+        "photo": "sofa"
+      }
+    }
+  ]
+}

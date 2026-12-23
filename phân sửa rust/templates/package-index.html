@@ -1,0 +1,51 @@
+{% from "package-media.html" import media %}
+{% from "package-price.html" import starting %}
+<div id="packages" class="flow-frame pkg-directory pkg-index">
+  <div class="pkg-topline">
+    <nav class="crumbs" aria-label="Đường dẫn">
+      <a href="/">Trang chủ</a><b aria-hidden="true">/</b>
+      <h1 aria-current="page">Chọn gói dịch vụ</h1>
+    </nav>
+    <nav class="pkg-modes" aria-label="Đến phần dịch vụ">
+      <a href="#tiet-kiem">Trọn gói tiết kiệm {{ icons.down | safe }}</a>
+      <a href="#rieng-le">Dịch vụ riêng lẻ {{ icons.down | safe }}</a>
+    </nav>
+  </div>
+  <section class="pkg-combined" id="tiet-kiem" aria-labelledby="all-in">
+    <div class="pkg-section-heading">
+      <h2 id="all-in">Trọn gói <em>tiết kiệm.</em></h2>
+      <p>Giá đã giảm <strong>{{ discount }}%</strong> trên tổng các hạng mục.</p>
+    </div>
+    <div class="pkg-bundles">
+      {% for offer in bundles %}
+      <a class="pkg-bundle" href="{{ offer.selection.href }}">
+        {{ media(offer.scope.photo, offer.site, "", loop.first) }}
+        <h3>{{ offer.title|join(" ") }} {{ icons.arrow | safe }}</h3>
+        <p>{{ offer.scope.summary }}</p>
+        {{ starting(offer.price) }}
+      </a>
+      {% endfor %}
+    </div>
+  </section>
+  <section class="pkg-individual" id="rieng-le" aria-labelledby="one-service">
+    <div class="pkg-section-heading">
+      <h2 id="one-service">Dịch vụ <em>riêng lẻ.</em></h2>
+      <p>Chọn dịch vụ để xem 3 mức triển khai.</p>
+    </div>
+    <div class="pkg-families">
+      {% for family in families %}
+      <section id="nhom-{{ loop.index }}">
+        <h3>{{ family.name }}</h3>
+        {% for item in family.groups %}
+        <a href="/tron-goi/{{ item.id }}/">
+          <h4>{{ item.name }} {{ icons.arrow | safe }}</h4>
+          <p>{{ item.lead }}</p>
+          {{ starting(prices[item.id][0]) }}
+        </a>
+        {% endfor %}
+      </section>
+      {% endfor %}
+    </div>
+    <a class="flow-link pkg-return" href="#tiet-kiem">{{ icons.down | safe }} Xem trọn gói tiết kiệm</a>
+  </section>
+</div>

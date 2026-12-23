@@ -1,0 +1,330 @@
+{
+ "start": "2026-12-08T04:22:27.094Z",
+ "round": 3,
+ "idle": 0,
+ "errors": 0,
+ "status": "open",
+ "history": [
+  {
+   "at": "2026-12-08T04:39:19.265Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 20,
+   "round": 1,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-08T04:53:31.350Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 5,
+   "round": 2,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-08T05:17:29.023Z",
+   "mode": "manual",
+   "status": "open",
+   "fails": 1,
+   "round": 3,
+   "reused": false,
+   "stopHookActive": false
+  }
+ ],
+ "max": 3,
+ "marker": {
+  "page": "build/index.html",
+  "url": null,
+  "root": "build",
+  "kind": "service",
+  "category": "marketing",
+  "primary": "Xem dịch vụ",
+  "rounds": 3,
+  "start": "2026-12-08T04:22:27.094Z",
+  "by": "gate.mjs --start"
+ },
+ "manual": true,
+ "roundKey": "5168c2e5c73e866f:838a9de3",
+ "roundFree": false,
+ "idleFree": false,
+ "blockKey": null,
+ "fp": "5168c2e5c73e866f",
+ "page": "build/index.html",
+ "found": {
+  "fails": [
+   {
+    "check": "tap-size",
+    "where": "section#gateway > div.wrap > aside.ed-partners > a \"Khách hàng ↗\"",
+    "msg": "a 272x25px tap target: 0px from the next one (\"ONMATE\"), so a thumb lands on the wrong one",
+    "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box",
+    "widths": [
+     320
+    ],
+    "from": "consistency",
+    "ids": [
+     "tap-size"
+    ],
+    "wheres": [
+     "section#gateway > div.wrap > aside.ed-partners > a \"Khách hàng ↗\""
+    ]
+   },
+   {
+    "check": "hero-lines",
+    "where": "section.hero h1",
+    "msg": "the check fills the h1 to 45 characters (this hero's maxChars in heroes.json), not the page's own: it takes 4 lines at 1440, 3 at most",
+    "fix": "the check fills the h1 to this hero's maxChars, not your own: take the next type pairing the deal printed (start.mjs); when the h1 is final and fits, waive it (target: section.hero h1)",
+    "widths": [
+     1440
+    ],
+    "from": "layout",
+    "ids": [
+     "hero-lines"
+    ],
+    "wheres": [
+     "section.hero h1"
+    ]
+   }
+  ],
+  "warns": [
+   {
+    "check": "scroll-reveal",
+    "where": "section#chon-huong > div.wrap > div.ed-service-grid > figure.mo-pd.mo-pd--film",
+    "msg": "starts an animation (1.6 s) the moment it is scrolled into view (an IntersectionObserver) on img (inside a dealt moment's section, [data-moment]: an enter moment is expected on every kind; its still is judged under reduced motion)",
+    "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "scroll-reveal",
+    "where": "section#lo-trinh \"Quy trình marketing Kế hoạch marketing C\"",
+    "msg": "starts \"border-left-color\" (0.3 s) the moment it is scrolled into view (an IntersectionObserver) on li.mo-pc__step:nth-of-type(1) (inside a dealt moment's section, [data-moment]: an enter moment is expected on every kind; its still is judged under reduced motion)",
+    "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "pinned",
+    "where": "section#lo-trinh > div.wrap.mo-pc__grid \"Quy trình marketing Kế hoạch marketing C\"",
+    "msg": "held on screen for 1 screen of scroll (position: sticky) while the page moves on (inside a dealt moment's section, [data-moment]: expected on every kind, two moments at most, house rule; its still is judged under reduced motion)",
+    "fix": "let the section scroll with the page",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "cta",
+    "where": "section#lo-trinh \"Quy trình marketing\"",
+    "msg": "a section over 1.5 screens long with no link or button in it",
+    "fix": "add the action: a button in the hero, one on every priced item, one in the closing section",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-headings",
+    "where": "div.mo-pc__text > ol.mo-pc__steps > li.mo-pc__step:nth-of-type(3) > h3 \"Báo cáo chiến dịch\"",
+    "msg": "\"Báo cáo chiến dịch\" names no product, part, place or section (the one brand line a page may have)",
+    "fix": "name the thing in every heading: the product, a part, the place or a section noun",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-buttons",
+    "where": "header.edition-bar.nav > div.edition-row.wrap > a.edition-inquiry \"Liên hệ ↗\"",
+    "msg": "\"Liên hệ ↗\" does not start with a verb (book, buy, try, start, get, see...) (and 3 more like it: \"Xem dịch vụ\", \"Đọc tất cả bài viết\", \"Trao đổi về dự án\")",
+    "fix": "label buttons with a verb and what the visitor gets (\"Book a room\", \"Start free trial\")",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-actions",
+    "where": "header.edition-bar.nav > div.edition-row.wrap > a.edition-inquiry \"Liên hệ ↗\"",
+    "msg": "2 labels for one target /lien-he/: \"Liên hệ ↗\", \"Trao đổi về dự án\"",
+    "fix": "few actions, one wording: at most 2 in the hero, the main action word for word in nav, hero and close",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-actions",
+    "where": "(the page)",
+    "msg": "the main action \"Xem dịch vụ\" does not read word for word the same in the closing section",
+    "fix": "few actions, one wording: at most 2 in the hero, the main action word for word in nav, hero and close",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#gateway / section#chon-huong",
+    "msg": "181px between these sections, -34% against the median 276px of gaps at a change of ground",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#chon-huong / section#lo-trinh",
+    "msg": "430px between these sections, +56% against the median 276px of gaps at a change of ground",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "hole",
+    "where": "section#gateway \"Marketing cho doanh nghiệp.\"",
+    "msg": "an empty hole 732x264px inside the section (29% of the screen's height), with content above and below it",
+    "fix": "close the empty space: move the content together, or give the space the visual it lacks",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "photo-set",
+    "where": "div.wrap > div.hero-text.grid > div.hero__media.span-6 > img \"rate-card-p11-x23.webp\"",
+    "msg": "4 photographs in more than one look: warm and cool photographs mixed (b* -7 to +16); the odd one out is rate-card-p11-x23.webp",
+    "fix": "grade the photographs to one look (light, colour, warmth), or replace the odd one out",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-labels",
+    "where": "header.edition-bar.nav > div.edition-row.wrap > a.skip-link.edition-skip \"Đến nội dung chính\"",
+    "msg": "\"Đến nội dung chính\" opens a section headed \"Marketing cho doanh nghiệp.\"",
+    "fix": "name each nav link after the heading of the section it opens",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "skip-link",
+    "where": "header.edition-bar.nav > div.edition-row.wrap > a.skip-link.edition-skip:nth-of-type(1) \"Đến nội dung chính\"",
+    "msg": "the first Tab stop is \"Đến nội dung chính\", not a skip link: a keyboard user tabs through the whole nav on every visit",
+    "fix": "add the starter's skip link as the header's first child: <a class=\"skip-link\" href=\"#top\">Skip to content</a>",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "share-meta",
+    "where": "head",
+    "msg": "the head lacks og:image, twitter:card: a shared link shows no picture or title of its own",
+    "fix": "copy the head block of starter.html: og tags, twitter:card, the icon and theme-color (references/system.md, Head)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "container-edges",
+    "where": "div.wrap.mo-pc__grid > div.mo-pc__text > ol.mo-pc__steps > li.mo-pc__step:nth-of-type(1) \"Kế hoạch marketingCùng xem sản phẩm, khá\"",
+    "msg": "3 text blocks start on a left line at x 106, 26px from the container's left: text starts on the container's left, or on one split line (x 623, 732, 841) (also \"Nội dung marketingChốt thông điệ\", \"Báo cáo chiến dịchĐọc số liệu th\") (it is in a scroll scene: told as a WARN) (SR-6)",
+    "fix": "start the text on the container's left, or on the one split line every split shares",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "tap-size",
+    "where": "section#gateway > div.wrap > aside.ed-partners > a \"Khách hàng ↗\"",
+    "msg": "a 342x25px tap target: under the 44px a phone needs",
+    "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "no-visual",
+    "where": "section#kien-thuc \"Góc đọc marketing\"",
+    "msg": "pictures, effects and mocks cover 21% of this section; a feature section needs a visual (about 25% or more)",
+    "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "photo-weight",
+    "where": "div.wrap > div.closing__cta.close--photo > div.close__media > img \"rate-card-p02-x16.webp\"",
+    "msg": "a photograph is 3x or more wider than drawn on the phone, with no srcset: rate-card-p02-x16.webp is 1551px (228 KB, lazy) for a 342px frame; on a phone it arrives late and its frame shows only its ground until then",
+    "fix": "give each photograph srcset and sizes (a 800px and a 1600px file), or a smaller file: the frame never shows empty",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   }
+  ],
+  "crashed": [],
+  "seconds": {
+   "consistency": 91,
+   "layout": 14
+  }
+ },
+ "open": [
+  {
+   "check": "tap-size",
+   "where": "section#gateway > div.wrap > aside.ed-partners > a \"Khách hàng ↗\"",
+   "msg": "a 272x25px tap target: 0px from the next one (\"ONMATE\"), so a thumb lands on the wrong one",
+   "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box",
+   "widths": [
+    320
+   ],
+   "from": "consistency",
+   "ids": [
+    "tap-size"
+   ],
+   "wheres": [
+    "section#gateway > div.wrap > aside.ed-partners > a \"Khách hàng ↗\""
+   ]
+  }
+ ],
+ "waived": [
+  {
+   "check": "hero-lines",
+   "where": "section.hero h1",
+   "msg": "the check fills the h1 to 45 characters (this hero's maxChars in heroes.json), not the page's own: it takes 4 lines at 1440, 3 at most",
+   "fix": "the check fills the h1 to this hero's maxChars, not your own: take the next type pairing the deal printed (start.mjs); when the h1 is final and fits, waive it (target: section.hero h1)",
+   "widths": [
+    1440
+   ],
+   "from": "layout",
+   "ids": [
+    "hero-lines"
+   ],
+   "wheres": [
+    "section.hero h1"
+   ],
+   "reason": "Tiêu đề tiếng Việt đã chốt cho trang chủ hiển thị trọn vẹn trong hai dòng ở 1440px và 390px. Phép thử thay nó bằng chuỗi giả dài 45 ký tự."
+  }
+ ],
+ "warnCount": 19,
+ "at": "2026-12-08T05:17:29.024Z",
+ "openTold": true
+}

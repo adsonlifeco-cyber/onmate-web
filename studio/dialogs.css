@@ -1,0 +1,75 @@
+html:has(dialog.st-modal[open]) {overflow:hidden;}
+#onmate-identity dialog.st-modal {
+  position:fixed;
+  inset:0;
+  margin:auto;
+  width:min(1060px,94vw);
+  max-width:none;
+  max-height:90dvh;
+  overflow:auto;
+  padding:0 clamp(18px,3vw,38px) clamp(22px,2.4vw,38px);
+  border-radius:10px;
+  border:1px solid var(--rule);
+  color:var(--ink);
+  background:var(--panel);
+  overscroll-behavior:contain;
+  font:400 15px/1.6 var(--type);
+}
+.st-modal::backdrop {background:rgb(9 26 36 / 62%);}
+#onmate-identity dialog.st-modal:not([open]) {display:none;}
+#onmate-identity dialog.st-modal .st-modal-head {
+  display:flex;
+  position:sticky;
+  top:0;
+  background:var(--panel);
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  padding-block:18px;
+  border-bottom:1px solid var(--rule);
+  z-index:1;
+}
+#onmate-identity dialog.st-modal .st-modal-head h2 {font-size:clamp(28px,3vw,43px);margin:0;}
+#onmate-identity dialog.st-modal [data-close] {font:400 26px/1 var(--type);min-width:44px;min-height:44px;text-align:center;}
+#onmate-identity dialog#st-finder {width:min(680px,95vw);}
+#st-finder .st-filters {display:grid;grid-template-columns:1.1fr 1fr;gap:12px;margin-top:18px;}
+#st-finder .st-result-count {padding:14px 0;color:var(--secondary);font-size:13px;}
+#st-finder .st-results {overflow:auto;max-height:calc(86dvh - 220px);scrollbar-width:thin;scroll-padding-block:6px;}
+#st-finder .st-results > div {display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid var(--rule);}
+#onmate-identity #st-finder .st-results button {flex:1;padding:12px 5px;font-weight:500;text-align:left;}
+#onmate-identity #st-finder .st-results small {display:block;color:var(--secondary);font:400 12px/1.6 var(--type);}
+#onmate-identity #st-finder .st-results a {flex:none;margin-right:10px;padding:12px 2px;font-size:13px;color:var(--signal);}
+#onmate-identity #st-finder .st-results :focus-visible {outline-offset:-3px;}
+#onmate-identity dialog#st-chat {width:min(550px,95vw);}
+#onmate-identity #st-chat .conversation-switch button {font-size:15px;}
+#st-chat .chat-name {display:flex;align-items:center;justify-content:space-between;margin:16px 0;font-weight:600;}
+#st-chat .chat-name small {color:var(--secondary);font-weight:400;}
+#st-chat #thread {max-height:min(220px,27dvh);overflow:auto;scrollbar-width:thin;}
+#onmate-identity #st-chat :is(.bot,.buyer) {
+  width:fit-content;
+  max-width:90%;
+  padding:10px 14px;
+  background:var(--raised);
+  border-radius:12px 12px 12px 2px;
+  margin-bottom:10px;
+  font-size:14px;
+}
+#onmate-identity #st-chat .buyer {margin-left:auto;background:var(--action);color:var(--action-ink);border-radius:12px 12px 2px 12px;}
+#st-chat #replies {display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;}
+#onmate-identity #st-chat :is(#replies button,#chat-back) {
+  padding:7px 11px;
+  border:1px solid var(--rule);
+  border-radius:6px;
+  color:var(--signal);
+  font-size:13px;
+}
+#onmate-identity #st-chat :is(#replies button,#chat-back):hover {background:var(--raised);}
+#onmate-identity #st-chat h3 {font-size:26px;}
+#onmate-identity #st-chat #ticket {margin-block:15px;}
+#onmate-identity #st-chat .restart {font-size:13px;text-decoration:underline;text-underline-offset:4px;margin-bottom:6px;}
+#onmate-identity #st-chat #chat-offer {width:100%;text-align:center;}
+@media(max-width:540px) {
+  #st-finder .st-filters {grid-template-columns:1fr;gap:8px;margin-top:10px;}
+  #st-finder .st-results {max-height:max(120px,calc(85dvh - 254px));}
+  #onmate-identity dialog.st-modal .st-modal-head {padding:10px 0;}
+}

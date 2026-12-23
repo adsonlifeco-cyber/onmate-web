@@ -1,0 +1,44 @@
+<div id="header-navigation">
+  <div class="menu-shade" aria-hidden="true"></div>
+  <nav id="pow-navigation" aria-label="Điều hướng chính">
+    {% for link in nav.links %}
+    {% if loop.index0 == 2 %}
+    <div class="services-disclosure">
+      <button type="button" class="services-trigger" aria-expanded="false" aria-controls="services-mega"{% if active == "/dich-vu/" %} aria-current="page"{% endif %}>Dịch vụ</button>
+      <div id="services-mega" hidden>
+        <div class="mega-heading">
+          <button type="button" class="menu-back" data-back="main"><span aria-hidden="true">←</span> Menu</button>
+          <a class="mega-page" href="/dich-vu/">Tất cả dịch vụ <span aria-hidden="true">↗</span></a>
+          <a class="mega-solutions" href="/#giai-phap">Chọn theo nhu cầu <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="category-index">
+          {% for group in nav.groups %}
+          <button type="button" class="category-choice" data-group="{{ loop.index0 }}" aria-expanded="false" aria-controls="category-detail">
+            <span>{{ group.title }}</span><span aria-hidden="true">→</span>
+          </button>
+          {% endfor %}
+          <a class="menu-solutions" href="/#giai-phap">Chọn theo nhu cầu <span aria-hidden="true">↗</span></a>
+        </div>
+        <div id="category-detail" hidden>
+          <button type="button" class="category-back" data-back="services"><span aria-hidden="true">←</span> Nhóm dịch vụ</button>
+          <div class="category-body">
+            {% for group in nav.groups %}
+            <div class="category-services" data-category="{{ loop.index0 }}" hidden>
+              <a class="category-all" href="{{ group.href }}">{{ group.title }} <span aria-hidden="true">↗</span></a>
+              <ul>
+                {%- for child in group.children -%}
+                <li data-i="{{ loop.index0 }}"><a href="{{ child.href }}"><span>{{ child.title }}</span><span aria-hidden="true">↗</span></a></li>
+                {%- endfor -%}
+              </ul>
+            </div>
+            {% endfor %}
+            <div class="menu-demo"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    {% endif %}
+    <a href="{{ link.href }}"{% if active == link.href %} aria-current="page"{% endif %}>{{ link.title }}</a>
+    {% endfor %}
+  </nav>
+</div>

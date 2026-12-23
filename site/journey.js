@@ -1630,7 +1630,7 @@ function boot() {
   if (navigator.connection?.saveData) {
     flatten();
     if (hint) {
-      hint.textContent = 'Chế độ tiết kiệm dữ liệu đang bật nên cảnh 3D chưa được tải. Nội dung mười tình huống vẫn đọc được bình thường. ';
+      hint.textContent = 'Chế độ tiết kiệm dữ liệu đang bật nên cảnh 3D chưa được tải. Nội dung chín tình huống vẫn đọc được bình thường. ';
       const button = document.createElement('button');
       button.type = 'button';
       button.className = 'btn btn-ghost';

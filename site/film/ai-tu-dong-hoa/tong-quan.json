@@ -1,0 +1,256 @@
+{
+  "title": "AI & tự động hóa",
+  "summary": "Chọn việc để AI xử lý và thời điểm cần chuyển yêu cầu cho nhân viên.",
+  "scenes": [
+    {
+      "type": "overview",
+      "d": 23,
+      "ch": "Còn phòng cho bốn người?",
+      "points": [
+        {
+          "at": 0,
+          "text": "21 giờ",
+          "screen": {
+            "kind": "dialog",
+            "source": "Khách sạn Mây · 21:00",
+            "title": "Phòng gia đình",
+            "photo": "reception",
+            "messages": [
+              "Tối thứ bảy còn phòng cho 4 người không?"
+            ],
+            "status": "Tin nhắn mới"
+          }
+        },
+        {
+          "at": 3,
+          "text": "Cuối tuần này",
+          "screen": {
+            "kind": "dialog",
+            "source": "Khách sạn Mây · 21:00",
+            "title": "Phòng gia đình",
+            "photo": "reception",
+            "messages": ["Cuối tuần này gia đình mình đi 4 người.", "Anh chị dự định ở mấy đêm ạ?", "Một đêm, trả phòng chủ nhật."],
+            "status": "Đã có ngày đến và ngày đi"
+          }
+        },
+        {
+          "at": 11,
+          "text": "Cần xác nhận phòng",
+          "screen": {
+            "kind": "record",
+            "source": "Yêu cầu mới · 21:00",
+            "title": "Phòng gia đình",
+            "rows": [
+              ["Số khách", "4 người"],
+              ["Lưu trú", "Thứ bảy – Chủ nhật"],
+              ["Tình trạng", "Chưa xác nhận"]
+            ],
+            "note": "Cần kiểm tra lịch phòng",
+            "photo": "reception"
+          }
+        }
+      ],
+      "captions": [
+        {"at": 0, "text": "Chín giờ tối, một gia đình hỏi khách sạn"},
+        {"at": 3.4, "text": "còn phòng cho bốn người cuối tuần này không."},
+        {"at": 6.9, "text": "Trả lời chậm, khách có thể đặt nơi khác."},
+        {"at": 10.2, "text": "Trả lời sai, lễ tân có thể phải xử lý hai đoàn cùng đặt một phòng."},
+        {"at": 17.2, "text": "Vậy việc nào nên giao cho AI, việc nào cần con người xác nhận?"}
+      ]
+    },
+    {
+      "type": "overview",
+      "d": 25,
+      "ch": "Chatbot và AI Agent",
+      "points": [
+        {
+          "at": 0,
+          "text": "Giải đáp chính sách",
+          "screen": {
+            "kind": "dialog",
+            "source": "Khách sạn Mây · 21:00",
+            "title": "Phòng gia đình",
+            "photo": "reception",
+            "messages": ["Mấy giờ được nhận phòng?", "Dạ từ 14 giờ. Anh chị cần gửi hành lý trước không?"],
+            "status": "Nguồn · Chính sách nhận phòng"
+          }
+        },
+        {
+          "at": 12,
+          "text": "Hỏi ngày đến, ngày đi",
+          "screen": {
+            "kind": "dialog",
+            "source": "Khách sạn Mây · 21:00",
+            "title": "Phòng gia đình",
+            "photo": "reception",
+            "messages": ["Tôi muốn đặt phòng cho 4 người.", "Anh chị đến và đi ngày nào ạ?", "Tối thứ bảy đến sáng chủ nhật."],
+            "status": "Chờ tra cứu lịch"
+          }
+        },
+        {
+          "at": 20,
+          "text": "Tra cứu theo quyền",
+          "screen": {
+            "kind": "record",
+            "source": "AI Agent · Lịch phòng",
+            "title": "Quyền tra cứu",
+            "rows": [
+              ["Phòng", "Gia đình · 4 khách"],
+              ["Xem lịch", "Được phép"],
+              ["Giữ phòng", "Cần lễ tân duyệt"]
+            ],
+            "note": "Đang kiểm tra lịch trống"
+          }
+        }
+      ],
+      "captions": [
+        {"at": 0, "text": "Ở khâu tư vấn, chatbot có thể trả lời những câu hỏi"},
+        {"at": 4.7, "text": "đã có trong chính sách khách sạn, như giờ nhận phòng hay phụ phí trẻ em."},
+        {"at": 11.2, "text": "Còn một trợ lý có thể thực hiện tác vụ, thường gọi là AI Agent,"},
+        {"at": 17.4, "text": "sẽ hỏi ngày đến, ngày đi và số khách,"},
+        {"at": 21, "text": "rồi tra lịch phòng nếu được cấp quyền kết nối."}
+      ]
+    },
+    {
+      "type": "overview",
+      "d": 24,
+      "ch": "Khi nào cần lễ tân?",
+      "points": [
+        {"at": 0, "text": "Lịch chưa cập nhật"},
+        {"at": 4, "text": "Mức giá đặc biệt"},
+        {"at": 8, "text": "Chuyển kèm tóm tắt"}
+      ],
+      "captions": [
+        {"at": 0, "text": "Nếu lịch phòng chưa cập nhật hoặc khách muốn một mức giá đặc biệt,"},
+        {"at": 5.4, "text": "trợ lý chuyển cuộc trò chuyện cho lễ tân."},
+        {"at": 9.1, "text": "Nhân viên nhận được bản tóm tắt yêu cầu và những thông tin còn thiếu."},
+        {"at": 14.9, "text": "Lễ tân có thể trả lời ngay phần giá và tình trạng phòng,"},
+        {"at": 20, "text": "vì khách đã cung cấp ngày đến cùng số người."}
+      ],
+      "screen": {
+        "kind": "record",
+        "source": "Yêu cầu chuyển tiếp · 21:01",
+        "title": "Lễ tân tiếp nhận",
+        "rows": [
+          ["Lịch phòng", "Chưa cập nhật"],
+          ["Giá gia đình", "Chờ xác nhận"],
+          ["Nhu cầu", "4 khách · Thứ bảy"]
+        ],
+        "note": "Chưa gửi giá cho khách",
+        "photo": "reception"
+      }
+    },
+    {
+      "type": "overview",
+      "d": 24,
+      "ch": "Sau khi xác nhận",
+      "points": [
+        {"at": 0, "text": "Lưu hồ sơ"},
+        {"at": 11, "text": "Giao người phụ trách"},
+        {"at": 14, "text": "Nhắc gọi lại"}
+      ],
+      "captions": [
+        {"at": 0, "text": "ONMATE cũng thiết lập quy trình tự động cho những việc lặp lại."},
+        {"at": 5.5, "text": "Chẳng hạn, khi lễ tân xác nhận yêu cầu, hệ thống tạo hồ sơ khách,"},
+        {"at": 11.1, "text": "giao việc cho người phụ trách và nhắc gọi lại đúng hẹn."},
+        {"at": 15.7, "text": "Chúng tôi kết nối các phần mềm đang dùng"},
+        {"at": 19.4, "text": "để nhân viên đỡ phải nhập cùng một thông tin nhiều lần."}
+      ],
+      "screen": {
+        "kind": "schedule",
+        "source": "Tự động hóa · Sau xác nhận",
+        "title": "Chăm sóc khách đặt phòng",
+        "rows": [
+          ["21:05", "Lưu hồ sơ khách", "CRM"],
+          ["21:06", "Giao việc cho Mai", "Lễ tân"],
+          ["08:30", "Nhắc gọi lại", "Ngày mai"]
+        ]
+      }
+    },
+    {
+      "type": "overview",
+      "d": 26,
+      "ch": "AI trong công việc",
+      "points": [
+        {
+          "at": 0,
+          "text": "Soạn nội dung",
+          "screen": {
+            "kind": "record",
+            "source": "Soạn thảo · Chờ duyệt",
+            "title": "Kỳ nghỉ gia đình",
+            "rows": [
+              ["Thời gian", "Cuối tuần"],
+              ["Đề xuất", "Phòng 4 khách"],
+              ["Nội dung", "Bữa sáng tại vườn"]
+            ],
+            "note": "Duyệt bản nháp trước khi gửi",
+            "photo": "reception"
+          }
+        },
+        {
+          "at": 7,
+          "text": "Tra cứu nội bộ",
+          "screen": {
+            "kind": "dialog",
+            "source": "Khách sạn Mây · 21:00",
+            "title": "Phòng gia đình",
+            "photo": "reception",
+            "messages": ["Khách xin trả phòng muộn thì sao?", "Kiểm tra lịch phòng và xin lễ tân xác nhận phụ phí."],
+            "status": "Tra cứu nội bộ · Quy trình lưu trú"
+          }
+        },
+        {
+          "at": 10,
+          "text": "Tổng hợp báo cáo",
+          "screen": {
+            "kind": "report",
+            "source": "Tổng hợp cuối ngày",
+            "title": "Hộp thư khách sạn",
+            "rows": [
+              ["Yêu cầu mới", "24", 100],
+              ["Đã hỗ trợ", "18", 75],
+              ["Chờ lễ tân", "6", 25]
+            ],
+            "note": "Báo cáo nội bộ · Chờ duyệt"
+          }
+        }
+      ],
+      "captions": [
+        {"at": 0, "text": "Ngoài bán hàng và chăm sóc khách,"},
+        {"at": 3.2, "text": "AI còn có thể soạn bản nháp cho một chương trình nghỉ dưỡng,"},
+        {"at": 8.5, "text": "giúp nhân viên tra cứu quy trình nội bộ hoặc tổng hợp báo cáo cuối ngày."},
+        {"at": 14.6, "text": "Mỗi nhóm được dùng nguồn dữ liệu phù hợp với công việc của mình."},
+        {"at": 20, "text": "Bạn cũng có thể yêu cầu nhân viên duyệt nội dung trước khi gửi cho khách."}
+      ]
+    },
+    {
+      "type": "overview",
+      "d": 25,
+      "ch": "Chọn việc để làm thử",
+      "points": [
+        {"at": 0, "text": "Thời gian xử lý"},
+        {"at": 14, "text": "Số lần cần sửa"},
+        {"at": 16, "text": "Yêu cầu bị bỏ sót"}
+      ],
+      "captions": [
+        {"at": 0, "text": "Để bắt đầu, ONMATE cùng bạn chọn một việc tốn nhiều thời gian,"},
+        {"at": 5.3, "text": "thống nhất dữ liệu được phép dùng và thử cả những tình huống dễ trả lời sai."},
+        {"at": 12, "text": "Hai bên so sánh thời gian xử lý, số lần cần sửa và các yêu cầu còn bỏ sót."},
+        {"at": 19.3, "text": "Hãy kể cho ONMATE một việc đội bạn đang phải lặp lại mỗi ngày."}
+      ],
+      "contact": 19.3,
+      "screen": {
+        "kind": "compare",
+        "source": "Thử nghiệm · 20 yêu cầu",
+        "title": "Trước và sau khi dùng AI",
+        "columns": ["Tiêu chí", "Trước", "Thử nghiệm"],
+        "rows": [
+          ["Thời gian", "6 phút", "4 phút"],
+          ["Cần sửa", "3 lần", "4 lần"],
+          ["Bỏ sót", "2 yêu cầu", "1 yêu cầu"]
+        ]
+      }
+    }
+  ]
+}

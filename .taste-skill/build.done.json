@@ -1,0 +1,11 @@
+{
+ "page": "build/index.html",
+ "url": null,
+ "root": "build",
+ "kind": "service",
+ "category": "marketing",
+ "primary": "Xem dịch vụ",
+ "rounds": 3,
+ "start": "2026-12-08T04:22:27.094Z",
+ "by": "gate.mjs --start"
+}

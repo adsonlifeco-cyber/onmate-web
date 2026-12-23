@@ -1,9 +1,6 @@
-// ONMATE site footer, one source for every page (FOOTER_PLAN.md).
-//   4 columns: company details | customer support (policies) | site links | map of the representative office.
-// Pages built by scripts/pages/lib.mjs call siteFooter(); the service/film pages are not regenerated any more,
-// so scripts/patch-footer.mjs applies the same markup to dist/**/*.html (idempotent).
+// Shared contact details and navigation for the public site.
 import { channels, channelGlyph } from '../channels.mjs';
-import { brandMini } from '../brand/logo.mjs';
+import { siteBrand } from '../brand/site-link.mjs';
 
 // Facts from the registry (masothue.com, read 2026-10-19) plus the representative office the owner gave.
 // Deliberately left out by the owner: legal representative and the registry "date of operation". No email yet: a null email hides the row.
@@ -28,35 +25,45 @@ export const policies = [
 ];
 export const policyHref = slug => `/chinh-sach/${slug}/`;
 
-export const siteLinks = [['/gioi-thieu/', 'Giới thiệu'], ['/dich-vu/', 'Dịch vụ'], ['/du-an/', 'Dự án'], ['/hanh-trinh/', 'Hành trình khách hàng'], ['/phan-mem/', 'Phần mềm'], ['/blog/', 'Blog'], ['/lien-he/', 'Liên hệ']];
+export const siteLinks = [['/gioi-thieu/', 'Giới thiệu'], ['/dich-vu/', 'Dịch vụ'], ['/tron-goi/', 'Trọn gói'], ['/du-an/', 'Dự án'], ['/phan-mem/', 'Phần mềm'], ['/blog/', 'Blog'], ['/lien-he/', 'Liên hệ']];
 
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const MAP_QUERY = company.office.replace('Phường 2 Bảo Lộc', 'Phường 2, Bảo Lộc');
 export const MAP_EMBED = `https://www.google.com/maps?q=${encodeURIComponent(MAP_QUERY)}&hl=vi&z=16&output=embed`;
 export const MAP_LINK = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(MAP_QUERY)}`;
 
-// current = route of the page being rendered (marks aria-current in the link columns)
 export function siteFooter({ brandHref = '/#gateway', current = '' } = {}) {
-  const link = (href, label) => `<li><a href="${href}"${href === current ? ' aria-current="page"' : ''}>${esc(label)}</a></li>`;
-  const social = channels.filter(c => c.href && channelGlyph[c.id])
-    .map(c => `<a class="sf-chan" href="${esc(c.href)}" target="_blank" rel="noopener" aria-label="${esc(c.kind)} ONMATE">${channelGlyph[c.id]}<span>${esc(c.kind)}</span></a>`).join('');
-  const rows = [
-    ['Trụ sở', esc(company.hq)],
-    ['Văn phòng đại diện', esc(company.office)],
-    ['Mã số thuế', esc(company.taxCode)],
-    ['Hotline', `<a href="tel:${company.phone}">${company.phoneText}</a>`],
-    ...(company.email ? [['Email', `<a href="mailto:${esc(company.email)}">${esc(company.email)}</a>`]] : [])
-  ];
-  return `<footer class="site-footer" aria-label="Thông tin công ty ONMATE"><div class="sf-wrap">`
-    + `<div class="sf-top">${brandMini(brandHref)}<p class="sf-tag">Marketing × Technology × AI</p>${social ? `<div class="sf-chans">${social}</div>` : ''}</div>`
-    + `<div class="sf-grid">`
-    + `<section class="sf-col sf-company" aria-labelledby="sf-h-company"><p class="sf-h" id="sf-h-company">${esc(company.name)}</p><dl>${rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl></section>`
-    + `<nav class="sf-col" aria-labelledby="sf-h-support"><p class="sf-h" id="sf-h-support">Hỗ trợ khách hàng</p><ul>${policies.map(p => link(policyHref(p.slug), p.label)).join('')}</ul></nav>`
-    + `<nav class="sf-col" aria-labelledby="sf-h-about"><p class="sf-h" id="sf-h-about">Giới thiệu</p><ul>${siteLinks.map(([h, l]) => link(h, l)).join('')}</ul></nav>`
-    + `<section class="sf-col sf-map" aria-labelledby="sf-h-map"><p class="sf-h" id="sf-h-map">Văn phòng đại diện</p>`
-    + `<div class="sf-mapbox"><iframe title="Bản đồ văn phòng đại diện ONMATE, ${esc(company.office)}" src="${esc(MAP_EMBED)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>`
-    + `<a class="sf-dir" href="${esc(MAP_LINK)}" target="_blank" rel="noopener">Chỉ đường trên Google Maps <span aria-hidden="true">↗</span></a></section>`
-    + `</div>`
-    + `<div class="sf-bottom"><p>© 2026 ${esc(company.name)} · MST ${esc(company.taxCode)}</p></div>`
-    + `</div></footer>`;
+  const link = (href, label) => `<li><a href="${esc(href)}"${href === current ? ' aria-current="page"' : ''}>${esc(label)}</a></li>`;
+  const navigation = (id, title, items) => `<nav aria-labelledby="${id}"><h2 id="${id}">${title}</h2><ul>${items.join('')}</ul></nav>`;
+  const social = channels.filter(c => c.href && channelGlyph[c.id]).map(c =>
+    `<a href="${esc(c.href)}" target="_blank" rel="noopener" aria-label="${esc(c.kind)} ONMATE">${channelGlyph[c.id]}<span>${esc(c.kind)}</span></a>`
+  ).join('');
+  const email = company.email ? `<a href="mailto:${esc(company.email)}">${esc(company.email)}</a>` : '';
+  return `<footer id="lien-he-onmate" class="site-footer" aria-label="Thông tin công ty ONMATE">
+  <div class="directory-mast">
+    <div class="directory-frame">
+      ${siteBrand(brandHref,true)}
+      <div class="directory-contact-info"><h2 class="directory-contact">Liên hệ ONMATE</h2>
+      <a class="directory-phone" aria-label="Gọi ONMATE, ${esc(company.phoneText)}" href="tel:${esc(company.phone)}">${esc(company.phoneText)}</a>
+      <div class="directory-social">${social}${email}</div></div>
+    </div>
+  </div>
+  <div class="directory-frame">
+    <div class="directory-columns">
+      <section class="directory-offices" aria-labelledby="sf-offices"><h2 id="sf-offices">Địa chỉ</h2>
+        <dl><dt>Trụ sở</dt><dd>${esc(company.hq)}</dd>
+        <dt>Văn phòng đại diện</dt><dd>${esc(company.office)}</dd></dl>
+        <div class="directory-map-actions">
+          <a href="${esc(MAP_LINK)}" target="_blank" rel="noopener"><span>Chỉ đường</span><span aria-hidden="true">↗</span></a>
+          <details><summary>Bản đồ văn phòng</summary><iframe title="Bản đồ văn phòng đại diện ONMATE, ${esc(company.office)}" src="${esc(MAP_EMBED)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></details>
+        </div>
+      </section>
+      ${navigation('sf-explore','Khám phá',siteLinks.map(([href,label]) => link(href,label)))}
+      ${navigation('sf-support','Hỗ trợ khách hàng',policies.map(p => link(policyHref(p.slug),p.label)))}
+    </div>
+    <div class="directory-colophon">
+      <p>© 2026 ${esc(company.name)}</p><p>MST ${esc(company.taxCode)}</p>
+    </div>
+  </div>
+</footer>`;
 }

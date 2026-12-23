@@ -1,0 +1,59 @@
+{% macro art(item, priority=false) -%}
+<span class="jr-art jr-art-photo"><img src="{{ item.image }}" alt="{{ item.coverAlt }}" {% if priority %}fetchpriority="high"{% else %}loading="lazy"{% endif %} decoding="async"></span>
+{%- endmacro %}
+{% macro meta(item) -%}
+<time datetime="{{ item.date }}">{{ item.dateVi }}</time><span>{{ item.minutes }} phút đọc</span>
+{%- endmacro %}
+{% macro step(item, label, cls) -%}
+{% if item %}<a class="{{ cls }}" href="/blog/{{ item.slug }}/"><small>{{ label }}</small><b>{{ item.title }}</b></a>{% else %}<span></span>{% endif %}
+{%- endmacro %}
+{% macro consultation(form, accent, index=false) -%}
+<section class="bm-lead" id="tu-van" data-accent="{{ accent }}" aria-labelledby="lead-title"><div class="bm-wide"><div class="bm-lead-card rv">
+<div class="bm-lead-copy"><p class="kicker">{% if index %}Chưa thấy đúng việc của bạn?{% else %}Từ đọc đến làm{% endif %}</p><h2 id="lead-title">{% if index %}Kể ngắn tình huống, <em>biết nên bắt đầu từ đâu.</em>{% else %}Muốn áp dụng vào <em>doanh nghiệp của bạn?</em>{% endif %}</h2><p class="lead">Bài viết chỉ là điểm khởi đầu. Phạm vi cụ thể cần dữ liệu của chính doanh nghiệp bạn.</p>{% if index %}<a class="flow-link" href="/tron-goi/">Xem các gói dịch vụ <span aria-hidden="true">↗</span></a>{% endif %}{{ channels|safe }}</div>
+<div class="bm-lead-form">{{ form|safe }}</div>
+</div></div></section>
+{%- endmacro %}
+{% if article %}
+<section class="jr-article-hero" data-accent="{{ article.accent }}" aria-labelledby="page-title"><div class="wrap"><div class="ah-grid">
+<div class="ah-copy">
+{{ article.crumbs|safe }}
+<p class="kicker">{{ article.category }}</p><h1 id="page-title">{{ article.title }}</h1><p class="lead">{{ article.excerpt }}</p>
+<div class="art-meta"><span>{{ icons.cal|safe }}<time datetime="{{ article.date }}">{{ article.dateVi }}</time></span><span>{{ icons.clock|safe }}{{ article.minutes }} phút đọc</span><span>{{ icons.book|safe }}{{ article.category }}</span></div>
+</div>
+<figure class="ah-cover" role="img" aria-label="{{ article.coverAlt }}">{{ art(article, true) }}</figure>
+</div></div></section>
+
+<section class="jr-reading" data-accent="{{ article.accent }}"><div class="wrap art-layout">
+<aside class="toc" aria-label="Mục lục bài viết"><details open><summary>Trong bài này</summary><nav aria-label="Các phần của bài viết">{% for section in article.renderedSections %}<a href="#muc-{{ loop.index }}">{{ section.heading }}</a>{% endfor %}</nav></details><a class="back" href="/blog/#articles">← Tất cả bài viết</a></aside>
+<article class="prose">
+{% for section in article.renderedSections %}<section id="muc-{{ loop.index }}"><h2><span>{% if loop.index < 10 %}0{% endif %}{{ loop.index }}</span>{{ section.heading }}</h2>{{ section.html|safe }}</section>{% endfor %}
+<aside class="takeaway" aria-labelledby="note-title"><span class="rc-badge">{{ icons.info|safe }}</span><div><h2 id="note-title">Lưu ý khi đọc</h2><p>Các ví dụ trong bài mang tính minh họa để giải thích khái niệm. Chúng không phải kết quả của một dự án hay khách hàng cụ thể, và con số thực tế sẽ khác nhau tùy ngành, dữ liệu và nguồn lực của từng doanh nghiệp.</p></div></aside>
+<aside class="svc-card" aria-labelledby="svc-title"><p class="kicker">Nhóm dịch vụ liên quan</p><h2 id="svc-title">{{ article.serviceTitle }}</h2><p>{{ article.serviceHeadline }}</p><ul class="checks">{% for task in article.scope %}<li>{{ task }}</li>{% endfor %}</ul>{% include "offer-link.html" %}<div class="ctas"><a class="btn btn-cyan" href="{{ article.serviceHref }}">Xem {{ article.serviceTitle }} <b aria-hidden="true">→</b></a><a class="btn btn-ghost" href="#tu-van">Tư vấn ngay <b aria-hidden="true">↓</b></a></div></aside>
+<nav class="art-next" aria-label="Bài viết khác">{{ step(newer, 'Bài mới hơn', 'is-prev') }}{{ step(older, 'Bài cũ hơn', 'is-next') }}</nav>
+</article>
+</div></section>
+
+{{ consultation(article.form, article.formAccent) }}
+
+{% else %}
+{% if not articles %}
+<section class="jr-top"><div class="jr-wrap"><p class="jr-eyebrow">ONMATE JOURNAL</p><h1>Góc nhìn ONMATE</h1><p>Các bài viết mới đang được chuẩn bị.</p></div></section>
+{% else %}
+<section class="jr-top" aria-labelledby="page-title"><div class="jr-wrap">
+<div class="jr-masthead">{{ crumbs|safe }}<span>MARKETING · CÔNG NGHỆ · AI</span></div>
+<div class="jr-intro"><div><p class="jr-eyebrow"><i></i>ONMATE JOURNAL</p><h1 id="page-title">Marketing, dữ liệu<br><em>và ứng dụng AI</em></h1></div><div class="jr-intro-note"><p>Góc nhìn về marketing, công nghệ và AI. <br>Từ những câu hỏi thực tế đến gợi ý cho bước tiếp theo.</p><a href="#articles">Khám phá {{ articles|length }} bài viết <span aria-hidden="true">↘</span></a></div></div>
+<div class="jr-feature-grid"><a class="jr-feature" href="/blog/{{ featured.slug }}/" aria-labelledby="featured-title"><span class="jr-feature-image">{{ art(featured, true) }}<span class="jr-feature-tag"><i></i>BÀI MỚI NHẤT</span></span><span class="jr-feature-copy"><span class="jr-category">{{ featured.category }}</span><h2 id="featured-title">{{ featured.title }}</h2><p>{{ featured.excerpt }}</p><span class="jr-feature-foot">{{ meta(featured) }}<b>Đọc bài viết <span aria-hidden="true">↗</span></b></span></span></a>
+<aside class="jr-picks" aria-labelledby="picks-title"><div class="jr-picks-head"><h2 id="picks-title">Gợi ý cho bạn</h2></div>{% for a in picks %}
+<a class="jr-pick" href="/blog/{{ a.slug }}/"><span class="jr-pick-art">{{ art(a) }}</span><span class="jr-pick-copy"><span class="jr-category">{{ a.category }}</span><h3>{{ a.title }}</h3><span class="jr-pick-meta">{{ a.minutes }} phút đọc <b aria-hidden="true">↗</b></span></span></a>
+{% endfor %}</aside></div>
+</div></section>
+<section class="jr-library" id="articles" aria-labelledby="list-title"><div class="jr-wrap"><div class="jr-library-head" id="danh-sach"><div><p class="jr-eyebrow"><i></i>THƯ VIỆN GÓC NHÌN</p><h2 id="list-title">Tất cả bài viết</h2><p id="blog-result-count" role="status" aria-live="polite">{{ articles|length }} bài · mới nhất trước</p></div><div class="jr-search-wrap"><div class="bm-search" role="search">{{ icons.search|safe }}<label class="sr-only" for="article-search">Tìm bài viết</label><input id="article-search" type="search" placeholder="Tìm điều bạn đang quan tâm…" autocomplete="off" spellcheck="false"><kbd aria-hidden="true">/</kbd><button id="blog-x" type="button" hidden aria-label="Xóa từ khóa">×</button></div><p class="jr-search-hints">Thử: {% for word in ["GA4","SEO","AI Agent","Ngân sách"] %}<button class="bm-kw" type="button" data-q="{{ word }}">{{ word }}</button>{% endfor %}</p></div></div>
+<div class="jr-filter-bar"><div class="jr-categories" role="group" aria-label="Lọc theo chủ đề"><button type="button" data-category-filter="" aria-pressed="true">Tất cả <span>{{ articles|length }}</span></button>{% for c in categories %}
+<button type="button" data-category-filter="{{ c.id }}" aria-pressed="false">{{ c.label }} <span>{{ c.count }}</span></button>
+{% endfor %}</div><button id="blog-clear" type="button" hidden>Xóa lọc <span aria-hidden="true">×</span></button></div>
+<div class="jr-grid" id="blog-grid">{% for article in articles %}
+<article class="jr-card bm-card" data-slug="{{ article.slug }}" data-category="{{ article.categoryId }}" data-search="{{ article.search }}"><a class="jr-card-link" href="/blog/{{ article.slug }}/" aria-labelledby="t-{{ article.slug }}"><span class="jr-card-art">{{ art(article) }}</span><span class="jr-card-body"><span class="jr-category">{{ article.category }}</span><h3 id="t-{{ article.slug }}">{{ article.title }}</h3><p>{{ article.excerpt }}</p><span class="jr-card-foot">{{ meta(article) }}<b class="jr-read-arrow" aria-hidden="true">↗</b><b class="bm-done">{{ icons.check|safe }} Đã đọc</b></span></span></a></article>
+{% endfor %}</div><div class="jr-empty" id="blog-empty" hidden>{{ icons.search|safe }}<h3>Chưa có bài viết phù hợp</h3><p>Thử từ khóa ngắn hơn hoặc xóa bộ lọc để xem tất cả bài viết.</p><button type="button" id="blog-reset">Xóa bộ lọc</button></div></div></section>
+{{ consultation(form, 'ai', true) }}
+{% endif %}
+{% endif %}

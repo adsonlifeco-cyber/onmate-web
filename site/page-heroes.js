@@ -22,30 +22,51 @@ if (aboutNav && 'IntersectionObserver' in window) {
   targets.forEach(target => target && spy.observe(target));
 }
 
-/* Phần mềm: the OS window. Tiles become buttons; the chosen app opens a generic "minh hoạ" panel (never a real product screen). */
+/* Examples describe intended use, with the same selection for keyboard and pointer. */
 const win = document.querySelector('[data-os]');
 if (win) {
   const peek = document.getElementById('os-peek');
   const items = [...win.querySelectorAll('.os-app')];
   const hoverable = matchMedia('(hover:hover)');
-  const bars = [46, 72, 38, 88, 60, 80].map(h => `<s style="--h:${h}%"></s>`).join('');
+  const picker = document.createElement('select');
+  picker.className = 'os-picker';
+  picker.setAttribute('aria-label', 'Chọn ứng dụng');
+  picker.setAttribute('aria-controls', peek.id);
+  picker.add(new Option('Chọn ứng dụng', ''));
+  for (const list of win.querySelectorAll('.os-apps')) {
+    const group = document.createElement('optgroup');
+    group.label = list.getAttribute('aria-label');
+    for (const item of list.children) {
+      group.append(new Option(item.dataset.name + ' · ' + item.dataset.hint, item.dataset.name));
+    }
+    picker.add(group);
+  }
+  win.querySelector('.os-desk').before(picker);
+  peek.innerHTML = `
+    <div class="pk-bar">
+      <b></b><em>Ví dụ</em>
+      <button class="pk-x" type="button" aria-label="Đóng ví dụ">×</button>
+    </div>
+    <div class="pk-body">
+      <p class="pk-hint"></p>
+      <p class="pk-example"></p>
+      <p class="pk-custom">Chúng tôi sẽ làm theo nhu cầu của khách.</p>
+    </div>`;
+  peek.querySelector('.pk-x').addEventListener('click', () => close(true));
   const buttons = [];
   let current = null;
 
-  const open = (button, focus = false) => {
+  const open = button => {
     if (current === button && !peek.hidden) return;
     current = button;
     buttons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
-    peek.dataset.accent = button.closest('[data-accent]').dataset.accent;
-    peek.innerHTML = `<div class="pk-bar"><b></b><em>Minh hoạ</em><button class="pk-x" type="button" aria-label="Đóng minh hoạ">×</button></div><div class="pk-body"><p class="pk-group"></p><p class="pk-hint"></p><div class="pk-skel" aria-hidden="true"><i></i><i></i><div class="pk-cols"><s></s><s></s><s></s></div><div class="pk-bars">${bars}</div><div class="pk-lines"><s></s><s></s><s></s></div></div><p class="pk-note">Minh hoạ chung, không phải giao diện thật.</p></div>`;
+    picker.value = button.dataset.name;
     peek.querySelector('.pk-bar b').textContent = button.dataset.name;
-    peek.querySelector('.pk-group').textContent = button.dataset.group;
     peek.querySelector('.pk-hint').textContent = button.dataset.hint;
-    peek.querySelector('.pk-hint').hidden = !button.dataset.hint;
-    peek.querySelector('.pk-x').addEventListener('click', () => close(true));
+    peek.querySelector('.pk-example').textContent = button.dataset.example;
     peek.hidden = false;
     win.classList.add('has-peek');
-    if (focus) button.focus();
+
   };
   const close = focus => {
     const was = current;
@@ -53,7 +74,8 @@ if (win) {
     peek.hidden = true;
     win.classList.remove('has-peek');
     buttons.forEach(item => item.setAttribute('aria-pressed', 'false'));
-    if (focus && was) was.focus();
+    picker.value = '';
+    if (focus && was) (picker.offsetWidth ? picker : was).focus();
   };
 
   items.forEach(li => {
@@ -63,11 +85,18 @@ if (win) {
     button.innerHTML = li.innerHTML;
     Object.assign(button.dataset, li.dataset);
     button.setAttribute('aria-pressed', 'false');
+    button.setAttribute('aria-controls', peek.id);
+    button.setAttribute('aria-label', button.dataset.name + ' · ' + button.dataset.hint);
     li.className = '';
     li.replaceChildren(button);
     buttons.push(button);
     button.addEventListener('click', () => open(button));
     button.addEventListener('mouseenter', () => { if (hoverable.matches && current) open(button); });
+  });
+  picker.addEventListener('change', () => {
+    const match = buttons.find(item => item.dataset.name === picker.value);
+    if (match) open(match);
+    else close(false);
   });
   win.addEventListener('keydown', event => { if (event.key === 'Escape' && !peek.hidden) close(true); });
   open(buttons.find(item => item.dataset.name === 'MateCRM') || buttons[0]);

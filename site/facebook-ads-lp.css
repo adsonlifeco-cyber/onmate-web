@@ -292,33 +292,6 @@ body.fb-lp{--accent:#8ec5ff;--fb-ink:#050505;--fb-sub:#65676b;--fb-line:#dadde1;
 .fbm-meas .fbm-post{flex:1}
 .fbm-inline{margin:0;padding:8px 12px 12px}
 
-/* ---------- page 01 hero stack ---------- */
-.fbh-feed{overflow:hidden;border-radius:8px;background:#fff;
-& .fbm-post{margin:0;padding-top:8px}
-& .fbm-text{-webkit-line-clamp:2}
-}
-.fbh-story{position:relative;display:block;aspect-ratio:9/16;overflow:hidden;border-radius:10px;background:#111;
-& .photo{height:100%;aspect-ratio:auto;border-radius:0}
-}
-.fbh-prog{position:absolute;top:7px;left:7px;right:7px;display:flex;gap:3px;
-& i{flex:1;height:2px;background:#fff}
-& i+i{background:#fff6}
-}
-.fbh-cta{position:absolute;left:50%;bottom:12px;padding:5px 12px;border-radius:14px;background:#fff;font-size:11px;font-weight:600;color:#111;white-space:nowrap;transform:translateX(-50%)}
-.fbh-chat{display:grid;gap:7px;font-size:12px;line-height:1.35;
-& span{justify-self:start;max-width:90%;padding:6px 10px;border-radius:14px;background:#e4e6eb;color:#111}
-& .is-me{justify-self:end;background:#c0a2ff;color:#1a1030}
-}
-.fbh-form{display:grid;gap:6px;padding:10px;border-radius:10px;background:#fff;font-size:12px;color:#111;
-& b{font-size:13px}
-& span{display:flex;align-items:center;justify-content:space-between;gap:4px;padding:5px 8px;border:1px solid var(--fb-line);border-radius:6px;white-space:nowrap}
-& .ico{width:12px;height:12px;color:var(--fb-ok)}
-& i{padding:6px;border-radius:6px;background:#ffbd80;font-weight:700;text-align:center;color:#2a1600}
-}
-.card3d.fbc-story{width:150px}
-.card3d.fbc-chat{width:230px}
-.card3d.fbc-form{width:176px}
-
 /* ---------- picker art ---------- */
 .pa-fbst{display:flex;align-items:end;justify-content:center;gap:10px;height:190px;padding-bottom:6px}
 .pa-fbs{position:relative;display:block;width:30%;max-width:92px;aspect-ratio:9/16;overflow:hidden;border-radius:10px;background:#111;box-shadow:0 12px 26px #0007;
@@ -379,8 +352,6 @@ background:linear-gradient(#fff 2px,#0000 2px) 0 0/26px 26px,linear-gradient(90d
 
 @media(max-width:760px){
 .fb-lp{
-.card3d.fbc-story,.card3d.fbc-chat{width:auto}
-.fbh-story{max-height:260px;margin:0 auto}
 .pa-fbcat{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
 .fba-map{width:180px}
 }

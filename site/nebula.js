@@ -11,7 +11,7 @@
     ['/gioi-thieu/', 'orbits'], ['/du-an/', 'constellation'], ['/blog/', 'comets'], ['/lien-he/', 'signal'], ['/phan-mem/', 'stream'],
     ['/dich-vu/quang-cao-da-kenh/', 'ads'], ['/dich-vu/website-landing-page/', 'web'], ['/dich-vu/seo/', 'seo'], ['/dich-vu/social-media/', 'social'],
     ['/dich-vu/ai-tu-dong-hoa/', 'ai'], ['/dich-vu/du-lieu-phan-tich/', 'data'], ['/dich-vu/tu-van-chien-luoc/', 'strategy'],
-    ['/dich-vu/dao-tao-digital-marketing/', 'training'], ['/dich-vu/crm-quan-ly-khach-hang/', 'crm'], ['/dich-vu/thuong-mai-dien-tu/', 'commerce'], ['/dich-vu/', 'starmap']
+    ['/dich-vu/crm-quan-ly-khach-hang/', 'crm'], ['/dich-vu/thuong-mai-dien-tu/', 'commerce'], ['/dich-vu/', 'starmap']
   ];
   const hit = MAP.find(m => location.pathname.startsWith(m[0]));
   const scene = home ? 'home' : hit ? hit[1] : 'constellation';
@@ -204,18 +204,6 @@
       P.forEach((p, i) => { h += A('nb-ring k-v', p[0], p[1], `--d:26px;--o:.45`) + A('nb-dot nb-step k-w', p[0], p[1], `--s:5px;--dl:${n(i * 2)}s`); });
       h += A('nb-dot nb-offset k-w', 0, 0, `--s:7px;offset-path:path('${path}');--t:16s`);
       return h + dust(mob ? 8 : 12, 0, W, 0, H);
-    },
-    // Đào tạo: stairs of stars, one star climbing
-    training() {
-      const P = (mob ? [[.12, .9], [.3, .76], [.48, .62], [.66, .48], [.82, .34], [.94, .2]] : [[.52, .86], [.6, .72], [.69, .58], [.78, .44], [.87, .3], [.95, .16]]).map(p => pt(p[0], p[1]));
-      let path = `M${n(P[0][0])} ${n(P[0][1])}`;
-      for (let i = 1; i < P.length; i++) path += `H${n(P[i][0])}V${n(P[i][1])}`;
-      let h = lines([path], 'k-c', 0.3, 1);
-      P.forEach((p, i) => { h += A(`nb-dot nb-step ${i % 2 ? 'k-a' : 'k-w'}`, p[0], p[1], `--s:6px;--dl:${n(i * 1.8)}s`); });
-      h += A('nb-dot nb-offset k-a', 0, 0, `--s:8px;offset-path:path('${path}');--t:13s`);
-      h += A('nb-glow k-a', P[5][0], P[5][1], `--d:${n(S * 0.7)}px;--o:.16`);
-      for (let i = 0; i < (mob ? 7 : 11); i++) { const t = 30 + rnd() * 22; h += A('nb-rise', rnd() * W, H + 20, `--t:${n(t)}s;--dl:${n(-rnd() * t)}s`, A(`nb-dot ${i % 2 ? 'k-a' : 'k-w'}`, 0, 0, `--s:${n(2 + rnd() * 2.5)}px`)); }
-      return h + dust(mob ? 6 : 10, 0, W, 0, H);
     },
     // CRM: customers orbiting one core
     crm() {

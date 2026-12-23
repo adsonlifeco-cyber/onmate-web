@@ -1,0 +1,154 @@
+{% from "package-media.html" import media %}
+{% from "package-price.html" import starting, headline, breakdown %}
+{% macro menu() -%}
+<nav class="pkg-menu" aria-label="Chọn dịch vụ">
+  {% for family in families %}
+  <div>
+    <strong>{{ family.name }}</strong>
+    {% for item in family.groups %}
+    <a href="/tron-goi/{{ item.id }}/"{% if item.id == group.id %} aria-current="page"{% endif %}>
+      {{ item.name }}{% if item.id == group.id %}{{ icons.arrow | safe }}{% endif %}
+    </a>
+    {% endfor %}
+  </div>
+  {% endfor %}
+</nav>
+{%- endmacro %}
+
+{% macro options(target) -%}
+<div class="pkg-config">
+  {% if plan %}
+  <div class="pkg-options-head">
+    <h2 id="pkg-options-title">Dịch vụ bổ sung</h2>
+    <output aria-live="polite">Tùy chọn</output>
+  </div>
+  {% endif %}
+  <fieldset aria-labelledby="pkg-options-title">
+    {% for id, name, fee in group.options %}
+    <label>
+      <input type="checkbox" name="them" value="{{ id }}">
+      <span>{{ name }}</span>
+      <span class="pkg-extra-price">+{{ fee|vnd }}</span>
+    </label>
+    {% endfor %}
+  </fieldset>
+  {% if group.id in ["website", "landing-page", "social-media"] %}
+  <p class="pkg-extra-note">Ngân sách nạp vào Google hoặc Meta tính riêng.</p>
+  {% endif %}
+  <div class="pkg-running" data-subtotal aria-live="polite" hidden>
+    <span>{% if plan %}Tạm tính cả gói{% else %}Phần bổ sung{% endif %}</span>
+    <strong data-estimate="{% if plan %}{{ plan.price.total }}{% else %}0{% endif %}"></strong>
+  </div>
+  <div class="pkg-request">
+    <a class="flow-button" href="{{ target }}" data-inquiry><span data-choice>Tư vấn ngay</span> {{ icons.arrow | safe }}</a>
+  </div>
+</div>
+{%- endmacro %}
+
+{% macro bundle_link() -%}
+{% if related %}
+<a class="flow-link pkg-related" href="{{ related.selection.href }}">
+  Xem gói {{ related.title|join(" ") }} {{ icons.arrow | safe }}
+</a>
+{% endif %}
+{%- endmacro %}
+
+{% macro steps() -%}
+<section class="pkg-steps">
+  <h2>Cách triển khai</h2>
+  <ol>{% for title, body in group.steps %}
+    <li><h3>{{ title }}</h3><p>{{ body }}</p></li>{% endfor %}
+  </ol>
+</section>
+{%- endmacro %}
+
+<div id="packages" data-package="{{ group.id }}"{% if plan %} data-plan="{{ plan.id }}"{% endif %} class="flow-frame {% if plan %}pkg-landing{% else %}pkg-directory{% endif %}">
+  <div class="pkg-context">
+    <nav class="crumbs" aria-label="Đường dẫn">
+      <a href="/">Trang chủ</a><b aria-hidden="true">/</b>
+      <a href="/tron-goi/#rieng-le">Dịch vụ riêng lẻ</a><b aria-hidden="true">/</b>
+      {% if plan %}
+      <a data-switch href="/tron-goi/{{ group.id }}/">{{ group.name }}</a><b aria-hidden="true">/</b><span aria-current="page">{{ plan.name }}</span>
+      {% else %}
+      <span aria-current="page">{{ group.name }}</span>
+      {% endif %}
+    </nav>
+    {% if not plan %}
+    <details class="pkg-switcher">
+      <summary>Đổi dịch vụ {{ icons.down | safe }}</summary>
+      {{ menu() }}
+    </details>
+    {% endif %}
+  </div>
+  {% set service_name = group.name %}
+  {% set question = group.question %}
+  {% if plan %}
+  {% set choice = plan.selection %}
+  <div class="pkg-hero">
+    <div>
+      <h1>{{ plan.offer.headline[0] }} <em>{{ plan.offer.headline[1] }}</em></h1>
+      <p>{{ plan.preview.intro }}</p>
+      {{ headline(plan.price) }}
+      <div class="flow-actions">
+        <a class="flow-button" href="#nhan-tu-van">Tư vấn ngay {{ icons.arrow | safe }}</a>
+        <a class="flow-link" href="#chi-phi">Xem chi phí {{ icons.down | safe }}</a>
+      </div>
+    </div>
+    {% set example = plan.preview.example %}
+    {% set photo = plan.offer.image %}
+    {% set site = plan.site %}
+    {% set alt = "" %}
+    {% include "package-proof.html" %}
+  </div>
+  <div class="pkg-scope" id="hang-muc">
+    <div>
+      {{ breakdown(plan.price) }}
+      <p class="pkg-acceptance">{{ icons.check | safe }}<span><strong>Bạn nhận được</strong> {{ plan.offer.handover }}</span></p>
+      <details class="pkg-includes">
+        <summary>ONMATE thực hiện những gì? {{ icons.down | safe }}</summary>
+        <dl>
+          {% for criterion in group.criteria %}
+          <div><dt>{{ criterion }}</dt><dd>{{ plan.offer.details[loop.index0] }}</dd></div>
+          {% endfor %}
+        </dl>
+      </details>
+      {{ bundle_link() }}
+    </div>
+    <section id="dich-vu-di-kem">{{ options(plan.selection.contact) }}</section>
+  </div>
+  {{ steps() }}
+  {% include "package-lead.html" %}
+  <nav class="pkg-others" aria-label="Các gói {{ group.name }} khác">
+    <h2>Các gói {{ group.name }} khác</h2>
+    {% for tier in tiers if tier.id != plan.id %}
+    <a class="flow-link" data-switch href="{{ tier.selection.href }}">{{ tier.name }} {{ icons.arrow | safe }}</a>
+    {% endfor %}
+    <a class="flow-link" data-switch href="/tron-goi/{{ group.id }}/">Tất cả gói {{ icons.arrow | safe }}</a>
+  </nav>
+  {% else %}
+  <div class="pkg-main" id="so-sanh">
+    <h1>Gói <em>{{ group.name }}.</em></h1>
+    <div class="pkg-guidance">
+      <p class="pkg-advice">{{ group.advice }}</p>
+      <a class="flow-link" href="#nhan-tu-van">{{ icons.chat | safe }} Tư vấn ngay</a>
+    </div>
+    <section class="pkg-offers" aria-label="Các gói {{ group.name }}">
+      {% for tier in tiers %}
+      <a class="pkg-offer" data-tier="{{ tier.id }}" data-switch href="{{ tier.selection.href }}">
+        {{ media(tier.offer.image, tier.site) }}
+        <h2>{{ tier.name }}<span data-current-plan hidden>{{ icons.check | safe }} Đã chọn</span></h2>
+        <p>{{ tier.offer.goal }}</p>
+        <span class="pkg-action">{{ starting(tier.price) }} {{ icons.arrow | safe }}</span>
+      </a>
+      {% endfor %}
+    </section>
+    <details class="pkg-custom" id="hang-muc">
+      <summary id="pkg-options-title">Dịch vụ bổ sung <output aria-label="Số dịch vụ đã chọn" aria-live="polite"></output>{{ icons.down | safe }}</summary>
+      <div id="dich-vu-di-kem">{{ options(inquiry.contact) }}</div>
+    </details>
+    {{ bundle_link() }}
+  </div>
+  {% set choice = inquiry %}
+  {% include "package-lead.html" %}
+  {% endif %}
+</div>

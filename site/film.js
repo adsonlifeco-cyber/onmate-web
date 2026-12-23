@@ -1,7 +1,7 @@
 // "Phòng chiếu" on /dich-vu/: a group list on the left, one player on the right. Every video is a JSON script (/film/<group>/<slug>.json)
 // played on the page with simulated screens (dist/film-scenes.js + the kits in dist/film-kits, loaded on demand): no audio, Vietnamese captions, nothing downloaded until a video is picked.
 // Solo mode (data-film-solo="group/slug", used by the home page): one fixed video, no list; it loads when the section nears the screen and plays on its own once half of it is visible.
-import {SCENES, FULL, Timeline, W, H, h} from './film-scenes.js';
+import {SCENES, FULL, Timeline, W, H, h} from './film-scenes.js?v=5';
 import {loadKits} from './film-kit-loader.js';
 
 const room = document.querySelector('[data-film-root]');
@@ -18,8 +18,6 @@ function boot(room) {
   cursor.innerHTML = '<svg viewBox="0 0 24 24"><path d="M4 2l15 10-6.5 1.4L9 20z"/></svg><b></b>';
   const chaptersEl = $('.film-chapters'), timeEl = $('.fk-time'), playBtn = $('.fk-play'), speedBtn = $('.fk-speed'), fsBtn = $('.fk-full');
   const fmt = s => { s = Math.max(0, Math.round(s)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
-  const pad = n => String(n).padStart(2, '0');
-
   let film = null, scenes = [], starts = [], total = 0, t = 0, cur = -1, playing = false, last = 0, raf = 0, speed = 1, ended = false, k = 1;
   let curRow = null, wasPlaying = false, inView = true, wantPlay = false, token = 0;
   const cache = new Map();
@@ -40,14 +38,22 @@ function boot(room) {
   };
   const build = (script, ctx) => {
     clear();
-    let acc = 0, step = 0;
+    let acc = 0;
     script.scenes.forEach((sc, i) => {
       const tl = new Timeline(), type = FULL.has(sc.type) ? full : fv;
       let node;
       try { node = SCENES[sc.type](sc, tl, ctx); } catch (e) { console.error('film scene', i, sc.type, e); node = h('div', 'mk-fill'); }
       const box = h('div', 'fscene' + (FULL.has(sc.type) ? ' full' : ''), node, {'data-i': i, 'data-type': sc.type});
       type.append(box);
-      scenes.push({sc, tl, box, step: FULL.has(sc.type) ? 0 : ++step, path: null});
+      // Register cues once so pausing, replaying and seeking use the same clock as the screen.
+      const cues = sc.cues?.map((cue, index) => {
+        const row = h('li', '', [h('time', '', cue.time), cue.text]);
+        tl.on(row, cue.at, 'current');
+        const next = sc.cues[index + 1];
+        if (next) tl.on(row, next.at, 'past');
+        return row;
+      });
+      scenes.push({sc, tl, box, cues, path: null});
       starts.push(acc); acc += sc.d;
     });
     total = acc;
@@ -56,7 +62,6 @@ function boot(room) {
       b.style.flexGrow = s.sc.d;
       chaptersEl.append(b);
     });
-    scenes.forEach(s => (s.nSteps = step));
   };
 
   /* ---------- rendering a moment ---------- */
@@ -85,13 +90,11 @@ function boot(room) {
     const s = scenes[i], sc = s.sc;
     cap.replaceChildren();
     if (FULL.has(sc.type)) return;
-    let w = 0;
-    const words = (sc.cap || '').split(' ').map(x => h('span', 'fc-w', x + ' ', {style: `--i:${w++}`}));
-    cap.append(...[
-      h('div', 'fc-step', [h('span', 0, `BƯỚC ${pad(s.step)} / ${pad(s.nSteps)}`), sc.ch ? h('em', 0, sc.ch) : null]),
-      h('p', 'fc-text', [sc.lead ? h('b', 'fc-w', sc.lead + ' ', {style: '--i:0'}) : null, ...words]),
-      sc.note ? h('small', 'fc-note', sc.note) : null
-    ].filter(Boolean));
+    cap.append(
+      h('div', 'fc-heading', sc.ch),
+      s.cues ? h('ol', 'fc-cues', s.cues) : h('p', 'fc-text', sc.cap)
+    );
+    if (sc.note) cap.append(h('small', 'fc-note', sc.note));
   };
 
   const enter = i => {
@@ -105,7 +108,6 @@ function boot(room) {
     if (!s.path) layoutPath(s);
     caption(i);
     $$('.fc-seg', chaptersEl).forEach((b, j) => b.classList.toggle('is-cur', j === i));
-    $$('.fi-chip').forEach(c => c.classList.toggle('on', !!s.sc.chip && c.dataset.chip === s.sc.chip));
     $$('.ftr-line').forEach((c, j) => c.classList.toggle('on', j === i));
     stage.dispatchEvent(new CustomEvent('filmscene', {detail: {i, type: s.sc.type}}));
   };
@@ -116,6 +118,9 @@ function boot(room) {
     if (i !== cur) enter(i);
     const s = scenes[i], local = t - starts[i];
     s.tl.update(local);
+    if (s.sc.type === 'overview' && !reduced.matches) {
+      s.box.style.setProperty('--story-time', (local / s.sc.d).toFixed(4));
+    }
     const c = cursorAt(s.path || [], local);
     if (c) { cursor.style.transform = `translate(${c.x.toFixed(1)}px,${c.y.toFixed(1)}px)`; cursor.classList.add('on'); cursor.classList.toggle('press', c.press); } else cursor.classList.remove('on', 'press');
     const segs = chaptersEl.children;
@@ -145,7 +150,7 @@ function boot(room) {
   };
   const play = () => {
     if (!scenes.length) return;
-    if (ended || t >= total - .01) { t = 0; ended = false; cur = -1; }
+    if (ended || t >= total - .01) { t = 0; ended = false; }
     wantPlay = true;
     setPlaying(true);
     last = performance.now();
@@ -162,8 +167,9 @@ function boot(room) {
   };
   const seekScene = i => {
     i = Math.min(scenes.length - 1, Math.max(0, i));
-    // reduced motion: a scene is shown settled (everything already in place), not replayed
-    seek(reduced.matches && !playing ? starts[i] + scenes[i].sc.d - .01 : starts[i]);
+    // Only the animated homepage mocks need to settle. Narration starts at the first caption.
+    const settle = solo && reduced.matches && !playing;
+    seek(settle ? starts[i] + scenes[i].sc.d - .01 : starts[i]);
   };
   const toggle = () => { if (playing) pause(); else play(); };
 
@@ -193,6 +199,7 @@ function boot(room) {
   });
   new IntersectionObserver(es => {
     inView = es[0].isIntersecting;
+    if (!solo) document.body.classList.toggle('service-film-in-view', inView);
     if (!inView && playing) { wasPlaying = true; pause(); } else if (inView && wasPlaying) { wasPlaying = false; play(); }
   }, {threshold: .25}).observe(stage);
 
@@ -207,11 +214,11 @@ function boot(room) {
       loading = true;
       st('loading');
       try {
-        const r = await fetch(`/film/${solo}.json?v=1`);
+        const r = await fetch(`/film/${solo}.json?v=2`);
         if (!r.ok) throw new Error(r.status);
         const script = await r.json();
         await loadKits(script);
-        build(script, {title: script.title, links: {detail: '#chon-huong', contact: '/lien-he/'}});
+        build(script, {title: script.title, links: {detail: '#chon-huong', contact: '/lien-he/#bieu-mau'}});
         film = script;
         stage.style.setProperty('--sc-ac', script.ac || '');
         ready = true;
@@ -246,27 +253,33 @@ function boot(room) {
   if (solo) { bootSolo(); return; }
 
   /* ---------- information under the player ---------- */
-  const info = {title: $('.fi-title'), sum: $('.fi-sum'), meta: $('.fi-meta'), chips: $('.fi-chips'), detail: $('.fi-detail'), contact: $('.fi-contact'), tr: $('.ftr-list'), trWrap: $('.film-transcript')};
+  const info = {title: $('.fi-title'), sum: $('.fi-sum'), meta: $('.fi-meta'), detail: $('.fi-detail'), contact: $('.fi-contact'), tr: $('.ftr-list'), trWrap: $('.film-transcript')};
   const setInfo = (it, script) => {
     info.title.textContent = it.dataset.title;
     info.sum.textContent = it.dataset.focus || '';
     info.detail.href = it.getAttribute('href');
-    info.detail.textContent = (it.dataset.film.endsWith('/tong-quan') ? 'Xem nhóm dịch vụ' : 'Xem trang chi tiết') + ' →';
-    info.chips.replaceChildren(); info.tr.replaceChildren();
-    info.chips.parentElement.hidden = !script; info.trWrap.hidden = !script;
-    info.meta.textContent = script ? `${fmt(total)} · không tiếng, có phụ đề tiếng Việt · giao diện mô phỏng` : 'Video đang được dựng · xem trang chi tiết trong lúc chờ';
+    info.detail.textContent = 'Xem nhóm dịch vụ →';
+    info.contact.href = it.dataset.contact || '/lien-he/#bieu-mau';
+    info.tr.replaceChildren();
+    info.trWrap.hidden = !script;
+    info.meta.textContent = script ? 'Tình huống và số liệu minh họa' : '';
     if (!script) return;
-    const seen = new Map();
-    script.scenes.forEach((sc, i) => { if (sc.chip && !seen.has(sc.chip)) seen.set(sc.chip, i); });
-    seen.forEach((i, label) => info.chips.append(h('button', 'fi-chip', label, {type: 'button', 'data-chip': label, 'data-i': i})));
-    script.scenes.forEach((sc, i) => info.tr.append(h('li', 0, h('button', 'ftr-line', [h('time', 0, fmt(starts[i])), h('span', 0, [sc.lead ? h('b', 0, sc.lead + ' ') : null, sc.cap || ''])], {type: 'button', 'data-i': i}))));
+    script.scenes.forEach((scene, i) => {
+      const text = scene.captions.map(c => c.text).join(' ');
+      const label = h('b', '', scene.ch);
+      const entry = h('button', 'ftr-line', [
+        h('time', '', fmt(starts[i])), h('span', '', [label, text])
+      ], {type:'button', 'data-i':i});
+      info.tr.append(h('li', '', entry));
+    });
   };
-  info.chips.addEventListener('click', e => { const b = e.target.closest('.fi-chip'); if (b) { seekScene(+b.dataset.i); play(); } });
   info.tr.addEventListener('click', e => { const b = e.target.closest('.ftr-line'); if (b) { seekScene(+b.dataset.i); } });
   $('.fi-copy').addEventListener('click', async ev => {
     const b = ev.currentTarget, old = b.dataset.label || b.textContent;
     b.dataset.label = old;
-    try { await navigator.clipboard.writeText(location.href); b.textContent = 'Đã sao chép liên kết'; } catch { b.textContent = 'Chọn và sao chép địa chỉ trên thanh trình duyệt'; }
+    const url = new URL(location.href);
+    url.hash = curRow.dataset.film;
+    try { await navigator.clipboard.writeText(url.href); b.textContent = 'Đã sao chép liên kết'; } catch { b.textContent = 'Chọn và sao chép địa chỉ trên thanh trình duyệt'; }
     setTimeout(() => { b.textContent = old; }, 2200);
   });
 
@@ -280,9 +293,17 @@ function boot(room) {
   });
 
   /* ---------- picking a video ---------- */
-  const items = $$('.fn-item'), groups = $$('.fn-group');
-  const byKey = key => items.find(a => a.dataset.film === key);
-  const openGroup = g => groups.forEach(x => { const on = x === g; x.classList.toggle('is-open', on); $('.fn-head', x).setAttribute('aria-expanded', String(on)); });
+  const items = $$('.fn-item');
+  const picker = h('select', 'film-choice', null, {'aria-label':'Chọn video dịch vụ'});
+  for (const item of items) {
+    const label = $('.fn-t', item).textContent;
+    picker.add(new Option(label + ' · ' + fmt(Number(item.dataset.d)), item.dataset.film));
+  }
+  $('.film-nav').append(picker);
+  picker.addEventListener('change', () => select(picker.value, {push:true}));
+
+  // Old links to individual videos resolve to the overview for that service.
+  const byKey = key => items.find(a => a.dataset.film === key.split('/')[0] + '/tong-quan');
   const state = (s, msg) => { player.dataset.state = s; if (msg !== undefined) $('.fs-soon-msg').textContent = msg; };
 
   const select = async (key, o = {}) => {
@@ -290,26 +311,33 @@ function boot(room) {
     key = it.dataset.film;
     const my = ++token;
     pause();
+    wasPlaying = false;
     curRow = it;
-    items.forEach(a => { a.classList.toggle('is-on', a === it); a.toggleAttribute('aria-current', a === it); a.style.removeProperty('--p'); });
-    const g = it.closest('.fn-group');
-    openGroup(g);
-    room.style.setProperty('--ac', getComputedStyle(g).getPropertyValue('--ac') || '#8ee0ef');
+    picker.value = key;
+    items.forEach(a => {
+      a.classList.toggle('is-on', a === it);
+      if (a === it) a.setAttribute('aria-current', 'true');
+      else a.removeAttribute('aria-current');
+      a.style.removeProperty('--p');
+    });
     $('.fs-soon-t').textContent = it.dataset.title;
     $('.fs-soon-s').textContent = it.dataset.focus || '';
     if (o.push) history.replaceState(null, '', '#' + key);
-    if (!it.dataset.d) { clear(); film = null; state('soon', 'Video này đang được dựng. Bạn có thể xem trang chi tiết của dịch vụ trong lúc chờ.'); setInfo(it, null); setPlaying(false); return; }
     state('loading');
     let script = cache.get(key);
     try {
-      if (!script) { const r = await fetch(`/film/${key}.json?v=1`); if (!r.ok) throw new Error(r.status); script = await r.json(); cache.set(key, script); }
-      await loadKits(script); // the platform kits this video uses (google, zalo, ...)
+      if (!script) {
+        const r = await fetch(`/film/${key}.json?v=5`);
+        if (!r.ok) throw new Error(r.status);
+        script = await r.json();
+        cache.set(key, script);
+      }
     } catch (e) {
       if (my === token) { clear(); film = null; state('soon', 'Chưa tải được video. Hãy thử lại sau hoặc xem trang chi tiết.'); setInfo(it, null); }
       return;
     }
     if (my !== token) return;
-    const ctx = {title: script.title, links: {detail: it.getAttribute('href'), contact: '/#horizon'}};
+    const ctx = {title: script.title, links: {detail: it.getAttribute('href'), contact: it.dataset.contact || '/lien-he/#bieu-mau'}};
     build(script, ctx);
     film = script;
     stage.style.setProperty('--sc-ac', script.ac || '');
@@ -317,8 +345,11 @@ function boot(room) {
     state('ready');
     fit();
     ended = false;
-    if (reduced.matches) seek(starts[0] + scenes[0].sc.d - .01);
-    else { seek(0); if (o.play !== false) { if (inView) play(); else wasPlaying = true; } }
+    seek(0);
+    if (!reduced.matches && o.play !== false) {
+      if (inView) play();
+      else wasPlaying = true;
+    }
   };
 
   items.forEach(a => a.addEventListener('click', e => {
@@ -327,19 +358,7 @@ function boot(room) {
     select(a.dataset.film, {push: true});
     if (matchMedia('(max-width:900px)').matches) player.scrollIntoView({behavior: reduced.matches ? 'auto' : 'smooth', block: 'start'});
   }));
-  groups.forEach(g => $('.fn-head', g).addEventListener('click', () => {
-    if (g.classList.contains('is-open')) return;
-    const first = $('.fn-item', g);
-    select(first.dataset.film, {push: true});
-  }));
-
-  const fromHash = () => {
-    const raw = decodeURIComponent(location.hash.slice(1));
-    if (!raw) return null;
-    if (byKey(raw)) return raw;
-    const g = groups.find(x => x.dataset.group === raw);
-    return g ? $('.fn-item', g).dataset.film : null;
-  };
+  const fromHash = () => byKey(location.hash.slice(1))?.dataset.film;
   addEventListener('hashchange', () => { const k2 = fromHash(); if (k2 && (!byKey(k2).classList.contains('is-on'))) select(k2); });
   const first = fromHash();
   select(first || items[0].dataset.film, {play: true});

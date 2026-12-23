@@ -24,184 +24,111 @@ function reveals() {
   items.forEach(el => io.observe(el));
 }
 
-/* ---------------- hero card stack ---------------- */
-function heroStack() {
-  const stack = $('#heroStack');
-  if (!stack) return;
-  const hero = stack.closest('.ga-hero');
-  if (!hero || reduced.matches || !matchMedia('(pointer: fine)').matches) return;
-
-  let raf = 0;
-  let rx = 7;
-  let ry = -15;
-
-  const apply = () => {
-    raf = 0;
-    stack.style.setProperty('--rx', rx.toFixed(2) + 'deg');
-    stack.style.setProperty('--ry', ry.toFixed(2) + 'deg');
-  };
-  const queue = () => {
-    if (!raf) raf = requestAnimationFrame(apply);
-  };
-
-  hero.addEventListener('pointermove', e => {
-    const r = hero.getBoundingClientRect();
-    const px = (e.clientX - r.left) / r.width - 0.5;
-    const py = (e.clientY - r.top) / r.height - 0.5;
-    ry = -15 + px * 14;
-    rx = 7 - py * 10;
-    queue();
-  });
-  hero.addEventListener('pointerleave', () => {
-    rx = 7;
-    ry = -15;
-    queue();
-  });
-}
-
-/* ---------------- ecosystem orbit ---------------- */
-function orbit() {
-  const stage = $('#gaOrbit');
-  if (!stage) return;
-  const nodes = $$('.orbit-node', stage);
-  const details = $$('[data-orbit-detail]');
-  if (!nodes.length) return;
-
-  const n = nodes.length;
-  const select = i => {
-    nodes.forEach((b, j) => b.setAttribute('aria-pressed', String(j === i)));
-    details.forEach((d, j) => {
-      d.hidden = j !== i;
-    });
-  };
-  nodes.forEach((b, i) => b.addEventListener('click', () => select(i)));
-
-  if (reduced.matches || !('IntersectionObserver' in window)) return;
-  // On phones the orbit is laid out as a plain chip list (see the 760px media
-  // query), so there is nothing to animate.
-  const phone = matchMedia('(max-width: 760px)');
-  if (phone.matches) return;
-
-  let raf = 0;
-  let angle = 0;
-  let last = 0;
-
-  const frame = now => {
-    const dt = last ? Math.min(now - last, 50) : 16;
-    last = now;
-    angle += dt * 0.00004;
-    for (let i = 0; i < n; i++) {
-      const a = angle + (i / n) * Math.PI * 2;
-      nodes[i].style.left = (50 + Math.cos(a) * 37).toFixed(2) + '%';
-      nodes[i].style.top = (50 + Math.sin(a) * 30).toFixed(2) + '%';
-    }
-    raf = requestAnimationFrame(frame);
-  };
-
-  const io = new IntersectionObserver(entries => {
-    const visible = entries.some(e => e.isIntersecting);
-    if (visible && !raf) {
-      last = 0;
-      raf = requestAnimationFrame(frame);
-    } else if (!visible && raf) {
-      cancelAnimationFrame(raf);
-      raf = 0;
-    }
-  }, {threshold: 0.05});
-  io.observe(stage);
-
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden && raf) {
-      cancelAnimationFrame(raf);
-      raf = 0;
-    }
-  });
-}
-
 /* ---------------- campaign picker ---------------- */
 function campaigns() {
   const tabs = $$('[data-pick]');
   const panels = $$('[data-panel]');
   if (!panels.length) return;
 
-  const guides = $$('.pick-guide');
-  const nows = $$('[data-pick-now]');
-  const behavior = () => (reduced.matches ? 'auto' : 'smooth');
-  let toast = null;
-  let toastTimer = 0;
+  const picker = $('.picker');
+  const disclosure = picker?.classList.contains('web-items');
+  const state = disclosure ? 'aria-expanded' : 'aria-selected';
+  const behavior = () => reduced.matches ? 'auto' : 'smooth';
+  const selectCampaign = (id, scroll) => {
+    const target = panels.find(panel => panel.dataset.panel === id);
+    if (!target) return false;
 
-  // A tap swaps the content far below the cards, so confirm it where the eye is.
-  const notify = (title, accent) => {
-    if (!toast) {
-      toast = document.createElement('div');
-      toast.className = 'pick-toast';
-      toast.setAttribute('role', 'status');
-      toast.setAttribute('aria-live', 'polite');
-      document.body.appendChild(toast);
+    for (const button of tabs) {
+      if (button.classList.contains('pick')) button.setAttribute(state, String(button.dataset.pick === id));
     }
-    toast.style.setProperty('--accent', accent);
-    toast.innerHTML = '<i aria-hidden="true"></i><span>Đã đổi nội dung bên dưới: <b></b></span>';
-    $('b', toast).textContent = title;
-    toast.classList.add('on');
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => toast.classList.remove('on'), 2800);
-  };
-
-  const selectCampaign = (id, scroll, tapped = false) => {
-    if (!panels.some(p => p.dataset.panel === id)) return false;
-    const pick = tabs.find(b => b.dataset.pick === id);
-    $$('.pick').forEach(b => b.setAttribute('aria-selected', String(b.dataset.pick === id)));
-    panels.forEach(p => {
-      p.hidden = p.dataset.panel !== id;
-    });
-
-    const title = pick ? $('strong', pick).textContent.trim() : '';
-    const accent = pick ? getComputedStyle(pick).getPropertyValue('--accent').trim() : '';
-    nows.forEach(n => {
-      n.textContent = title;
-    });
-    if (accent) guides.forEach(g => g.style.setProperty('--accent', accent));
-
-    const target = $(`#panel-${id}`);
-    if (scroll && target) target.scrollIntoView({behavior: behavior(), block: 'start'});
-    if (tapped && target) {
-      target.classList.remove('is-switched');
-      void target.offsetWidth;
-      target.classList.add('is-switched');
-      notify(title, accent || 'var(--accent)');
+    for (const panel of panels) panel.hidden = panel !== target;
+    if (scroll) {
+      target.tabIndex = -1;
+      target.focus({preventScroll: true});
+      target.scrollIntoView({behavior: behavior(), block: 'start'});
     }
     return true;
   };
 
-  tabs.forEach(b => b.addEventListener('click', () => selectCampaign(b.dataset.pick, true, true)));
-
-  // "Chọn thẻ khác" in the panel note: back up to the cards, not to the section top.
-  $$('[data-pick-back]').forEach(a => a.addEventListener('click', e => {
-    const guide = $('.pick-guide');
-    if (!guide) return;
-    e.preventDefault();
-    guide.scrollIntoView({behavior: behavior(), block: 'start'});
+  tabs.forEach(button => button.addEventListener('click', () => {
+    if (!selectCampaign(button.dataset.pick, true)) return;
+    const active = $('.panel[data-panel]:not([hidden]) .panel-toc [aria-selected=true]');
+    if (active) history.replaceState(history.state, '', active.hash);
   }));
-
-  // Once, when the cards first come into view, nudge the first card that is not open.
-  const idle = tabs.find(b => b.getAttribute('aria-selected') !== 'true');
-  if (idle && !reduced.matches && 'IntersectionObserver' in window) {
-    const io = new IntersectionObserver(entries => {
-      if (!entries.some(e => e.isIntersecting)) return;
-      io.disconnect();
-      idle.classList.add('is-nudge');
-      idle.addEventListener('animationend', () => idle.classList.remove('is-nudge'), {once: true});
-    }, {threshold: 0.6});
-    io.observe(idle);
-  }
+  $$('[data-pick-back]').forEach(link => link.addEventListener('click', event => {
+    if (!picker) return;
+    event.preventDefault();
+    const selected = $('.pick[' + state + '=true]', picker);
+    selected?.focus({preventScroll: true});
+    if (disclosure) {
+      selected?.setAttribute(state, 'false');
+      for (const panel of panels) panel.hidden = true;
+      history.replaceState(history.state, '', '#campaigns');
+    }
+    const destination = disclosure && selected ? selected : picker;
+    destination.scrollIntoView({behavior: behavior(), block: disclosure ? 'center' : 'start'});
+  }));
   return selectCampaign;
 }
 
 /* ---------------- format workbench ---------------- */
+/* The example selector uses the same pane identifiers as the original format buttons. */
+function sampleControls(wb, buttons, panes) {
+  const list = $('.wb-list', wb);
+  if (!list || buttons.length < 2 || buttons.length !== panes.length) return false;
+  const formats = buttons.map(button => button.dataset.format);
+  if (panes.some(pane => !formats.includes(pane.dataset.formatPane))) return false;
+
+  const select = document.createElement('select');
+  select.setAttribute('aria-label', 'Chọn mẫu minh họa');
+  const controls = document.createElement('div');
+  controls.className = 'format-controls';
+  const choice = document.createElement('div');
+  choice.className = 'format-choice';
+  for (const button of buttons) {
+    const label = button.textContent.trim();
+    const value = button.dataset.format;
+    const option = new Option(label, value);
+    option.selected = button.getAttribute('aria-pressed') === 'true';
+    select.add(option);
+    const pane = panes.find(item => item.dataset.formatPane === value);
+    const heading = $('.wb-body h4', pane);
+    if (heading?.textContent.trim() === label) heading.classList.add('format-duplicate');
+  }
+  // Keep the selected title readable even when it needs two lines on a phone.
+  const caption = document.createElement('span');
+  caption.setAttribute('aria-hidden', 'true');
+  const counter = document.createElement('output');
+  counter.setAttribute('aria-live', 'polite');
+  const change = () => {
+    for (const pane of panes) pane.hidden = pane.dataset.formatPane !== select.value;
+    caption.textContent = select.selectedOptions[0].text;
+    counter.textContent = (select.selectedIndex + 1) + ' / ' + buttons.length;
+  };
+  const step = direction => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.setAttribute('aria-label', direction < 0 ? 'Mẫu trước' : 'Mẫu tiếp theo');
+    button.addEventListener('click', () => {
+      select.selectedIndex = (select.selectedIndex + direction + buttons.length) % buttons.length;
+      change();
+    });
+    return button;
+  };
+  choice.append(caption, select);
+  controls.append(choice, step(-1), counter, step(1));
+  select.addEventListener('change', change);
+  list.replaceWith(controls);
+  wb.classList.add('format-view');
+  change();
+  return true;
+}
+
 function workbench() {
   $$('.workbench').forEach(wb => {
     const buttons = $$('[data-format]', wb);
     const panes = $$('[data-format-pane]', wb);
+    if (wb.closest('.panel[data-panel]') && sampleControls(wb, buttons, panes)) return;
     buttons.forEach(b => b.addEventListener('click', () => {
       buttons.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
       panes.forEach(p => {
@@ -251,30 +178,9 @@ function rsa() {
   });
 }
 
-/* ---------------- readiness checklist ---------------- */
-function checklists() {
-  $$('[data-checklist]').forEach(box => {
-    const inputs = $$('input[type="checkbox"]', box);
-    const ring = $('[data-ring]', box);
-    const text = $('[data-ring-text]', box);
-    if (!inputs.length || !ring) return;
-    const total = 2 * Math.PI * 60;
-    ring.setAttribute('stroke-dasharray', total.toFixed(1));
-
-    const sync = () => {
-      const done = inputs.filter(i => i.checked).length;
-      const pct = done / inputs.length;
-      ring.setAttribute('stroke-dashoffset', (total * (1 - pct)).toFixed(1));
-      if (text) text.textContent = Math.round(pct * 100) + '%';
-    };
-    inputs.forEach(i => i.addEventListener('change', sync));
-    sync();
-  });
-}
-
 /* ---------------- sticky chapter index ---------------- */
 function scrollspy() {
-  const tocs = $$('.panel-toc');
+  const tocs = $$('.panel-toc').filter(nav => !nav.closest('[data-panel]'));
   if (!tocs.length || !('IntersectionObserver' in window)) return;
 
   tocs.forEach(toc => {
@@ -284,15 +190,20 @@ function scrollspy() {
       .filter(Boolean);
     if (!targets.length) return;
 
+    // When two chapters share the reading area, either one can leave first on resize.
+    const visible = new Set();
     const io = new IntersectionObserver(entries => {
-      for (const e of entries) {
-        if (!e.isIntersecting) continue;
-        links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id));
-        const on = links.find(a => a.classList.contains('on'));
-        if (on && toc.scrollWidth > toc.clientWidth + 4) {   // phone strip: keep the tab being read in the middle
-          const d = on.getBoundingClientRect().left - toc.getBoundingClientRect().left - (toc.clientWidth - on.offsetWidth) / 2;
-          toc.scrollBy({left: d, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
-        }
+      for (const entry of entries) {
+        if (entry.isIntersecting) visible.add(entry.target);
+        else visible.delete(entry.target);
+      }
+      const chapter = targets.find(target => visible.has(target));
+      if (!chapter) return;
+      const on = links.find(a => a.getAttribute('href') === '#' + chapter.id);
+      links.forEach(a => a.classList.toggle('on', a === on));
+      if (on && toc.scrollWidth > toc.clientWidth + 4) {
+        const d = on.getBoundingClientRect().left - toc.getBoundingClientRect().left - (toc.clientWidth - on.offsetWidth) / 2;
+        toc.scrollBy({left: d, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
       }
     }, {rootMargin: '-45% 0px -50% 0px'});
     targets.forEach(t => io.observe(t));
@@ -317,42 +228,68 @@ function tocEdges() {
   });
 }
 
-/* phone: fold the chapters of every panel (only pages whose body has .ga-short); the first chapter of a panel stays open */
-function foldChapters() {
-  if (!document.body.classList.contains('ga-short')) return;
-  const chaps = $$('.panel .chap');
-  if (!chaps.length) return;
-  const setFold = (chap, folded) => {
-    const btn = $('.chap-fold', chap);
-    if (!btn) return;
-    chap.classList.toggle('is-fold', folded);
-    btn.setAttribute('aria-expanded', String(!folded));
-    $('span', btn).textContent = folded ? 'Xem cách làm' : 'Thu gọn';
-  };
-  chaps.forEach(chap => {
-    const host = $('.chap-title', chap) || $('.chap-head', chap);
-    if (!host) return;
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'chap-fold';
-    btn.innerHTML = '<span></span>';
-    host.appendChild(btn);
-    setFold(chap, chap !== $('.chap', chap.closest('.panel')));
-    btn.addEventListener('click', () => {
-      const folded = !chap.classList.contains('is-fold');
-      setFold(chap, folded);
-      if (folded && chap.getBoundingClientRect().top < 0) chap.scrollIntoView({block: 'start'});
+/* Each panel keeps its original links so an address still opens the exact example. */
+function guideChapters() {
+  $$('.panel[data-panel] > .panel-toc').forEach(nav => {
+    const panel = nav.parentElement;
+    const links = $$('a[href^="#"]', nav);
+    const sections = links.map(link => document.getElementById(link.hash.slice(1)));
+    if (!links.length || sections.some(section => section?.parentElement !== panel)) return;
+
+    const activate = index => {
+      links.forEach((link, i) => {
+        const visible = i === index;
+        link.setAttribute('aria-selected', String(visible));
+        link.tabIndex = visible ? 0 : -1;
+        sections[i].hidden = !visible;
+      });
+      const tab = links[index];
+      if (nav.scrollWidth > nav.clientWidth) {
+        nav.scrollLeft = tab.offsetLeft - (nav.clientWidth - tab.offsetWidth) / 2;
+      }
+    };
+    nav.setAttribute('role', 'tablist');
+    links.forEach((link, index) => {
+      const section = sections[index];
+      link.id = 'topic-' + section.id;
+      link.setAttribute('role', 'tab');
+      link.setAttribute('aria-controls', section.id);
+      section.setAttribute('role', 'tabpanel');
+      section.setAttribute('aria-labelledby', link.id);
+      section.tabIndex = 0;
+      link.addEventListener('click', event => {
+        if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+        event.preventDefault();
+        activate(index);
+        if (location.hash !== link.hash) history.replaceState(history.state, '', link.hash);
+      });
+    });
+    nav.addEventListener('keydown', event => {
+      const current = links.indexOf(event.target);
+      if (current < 0) return;
+      const last = links.length - 1;
+      const positions = {
+        ArrowRight: current === last ? 0 : current + 1,
+        ArrowLeft: current === 0 ? last : current - 1,
+        Home: 0, End: last
+      };
+      const position = positions[event.key];
+      if (position === undefined) return;
+      event.preventDefault();
+      links[position].focus({preventScroll: true});
+      links[position].click();
+    });
+    const linkedSection = () => {
+      const target = document.getElementById(location.hash.slice(1));
+      return sections.findIndex(section => section.contains(target));
+    };
+    activate(Math.max(0, linkedSection()));
+    panel.classList.add('guide-ready');
+    window.addEventListener('hashchange', () => {
+      const index = linkedSection();
+      if (index >= 0) activate(index);
     });
   });
-  const open = id => {
-    const el = id && document.getElementById(id);
-    const chap = el && el.closest('.chap');
-    if (chap) setFold(chap, false);
-  };
-  $$('.panel-toc a').forEach(a => a.addEventListener('click', () => open(a.getAttribute('href').slice(1))));
-  const fromHash = () => open(decodeURIComponent(location.hash.slice(1)));
-  window.addEventListener('hashchange', fromHash);
-  fromHash();
 }
 
 /* ---------------- old anchors ---------------- */
@@ -460,13 +397,36 @@ const CHANNELS = [
 ];
 const CHANNEL = CHANNELS.find(ch => document.body.classList.contains(ch.cls)) || CHANNELS[CHANNELS.length - 1];
 
+function followGuideAnchor(selectCampaign) {
+  const target = document.getElementById(location.hash.slice(1));
+  const panel = target?.closest('[data-panel]');
+  if (!panel || (target !== panel && !target.closest('.chap'))) return;
+  if (panel.hidden && selectCampaign) selectCampaign(panel.dataset.panel, false);
+  if (target.matches('details.guide-notes')) target.open = true;
+  const destination = target.matches('.chap') ? panel : target;
+  const reveal = () => destination.scrollIntoView({block: 'start', behavior: 'instant'});
+  reveal();
+  // A browser's initial fragment scroll can run after module scripts.
+  if (document.readyState !== 'complete' && destination === panel) {
+    window.addEventListener('load', () => {
+      if (location.hash !== '#' + target.id) return;
+      panel.tabIndex = -1;
+      panel.focus({preventScroll: true});
+      reveal();
+    }, {once: true});
+  }
+}
+
 function legacyHash(selectCampaign) {
   const page = document.body.dataset.gaPage
     || ($('#page-content') && $('#page-content').dataset.gaPage);
 
   const handle = () => {
     const target = CHANNEL.resolve(location.hash);
-    if (!target) return;
+    if (!target) {
+      followGuideAnchor(selectCampaign);
+      return;
+    }
     if (target.sheet !== page) {
       const url = CHANNEL.urls[target.sheet];
       if (url) location.replace(url + (target.campaign ? '#' + target.campaign : ''));
@@ -501,46 +461,6 @@ function live() {
   };
   if (!reduced.matches) start();
   reduced.addEventListener('change', () => (reduced.matches ? stop() : start()));
-}
-
-/* ---------------- phone hero: a long intro folds to three lines ----------------
-   The "Cập nhật theo tài liệu…" note lives inside the same <p class="lead">, so
-   only the text is wrapped and clamped; the note always stays visible. Folding
-   only happens when it hides two lines or more (a "Xem thêm" for one line is
-   silly) and only below 600px; the markup is otherwise untouched. */
-function heroLead() {
-  const lead = $('.hero-copy .lead');
-  if (!lead) return;
-  const note = $('.op-upd', lead);
-  const text = document.createElement('span');
-  text.className = 'lead-t';
-  text.id = 'lead-t';
-  Array.from(lead.childNodes).forEach(n => { if (n !== note) text.append(n); });
-  lead.prepend(text);
-  const btn = document.createElement('button');
-  btn.type = 'button';
-  btn.className = 'lead-more';
-  btn.hidden = true;
-  btn.setAttribute('aria-controls', 'lead-t');
-  lead.insertBefore(btn, note);
-  const phone = matchMedia('(max-width: 599px)');
-  let open = false;
-  const sync = () => {
-    lead.classList.remove('is-folded');
-    const lh = parseFloat(getComputedStyle(text).lineHeight) || 28;
-    const long = phone.matches && Math.round(text.getBoundingClientRect().height / lh) >= 5;
-    btn.hidden = !long;
-    if (!long) return;
-    btn.setAttribute('aria-expanded', String(open));
-    btn.textContent = open ? 'Thu gọn' : 'Xem thêm';
-    lead.classList.toggle('is-folded', !open);
-  };
-  btn.addEventListener('click', () => { open = !open; sync(); });
-  let timer = 0;
-  addEventListener('resize', () => { clearTimeout(timer); timer = setTimeout(sync, 120); });
-  phone.addEventListener('change', sync);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(sync);
-  sync();
 }
 
 /* ---------------- visual kit: tabs ----------------
@@ -603,6 +523,82 @@ function markers() {
   });
 }
 
+// Choose a single engraving for each concept. Keep technical diagrams and dimensions intact.
+const subjects = [
+  [/bản đồ|định hướng/i, 'compass'],
+  [/từ khóa|tìm kiếm|truy vấn|search|seo/i, 'lens'],
+  [/câu hỏi|trả lời|tin nhắn|hội thoại|chat|bình luận/i, 'dialogue'],
+  [/người viết|tác giả|nhân viên|khách hàng|nhân sự|người phụ trách/i, 'head-small'],
+  [/hình ảnh|ảnh |video|khung hình|hiển thị|giao diện/i, 'iris'],
+  [/chính sách|hàng loạt|hướng dẫn|quy định|tài liệu|báo cáo/i, 'book'],
+  [/bài viết|tiêu đề|nội dung|mô tả|kịch bản|văn bản/i, 'quill'],
+  [/sản phẩm|đơn hàng|gian hàng|kho hàng|vận chuyển/i, 'parcel'],
+  [/trang|website|danh mục|cấu trúc|biểu mẫu|thẻ /i, 'layers'],
+  [/chi phí|thời gian|ngày|giờ|lịch|ngân sách|tốc độ/i, 'hourglass'],
+  [/chiến dịch|kế hoạch|phạm vi|chiến lược|mục tiêu/i, 'compass'],
+  [/email|thư |thông báo|liên hệ/i, 'envelope'],
+  [/dữ liệu|kết nối|tích hợp|liên kết|crm|nguồn/i, 'connect-small'],
+  [/tự động|phân tích|mô hình|\bAI\b|thuật toán/i, 'synapse']
+];
+const groupArt = {
+  'quang-cao-da-kenh':'prism', 'thuong-mai-dien-tu':'parcel', 'website-landing-page':'layers',
+  'social-media':'voices', 'ai-tu-dong-hoa':'synapse', 'du-lieu-phan-tich':'connect-small',
+  seo:'tree', 'tu-van-chien-luoc':'compass', 'crm-quan-ly-khach-hang':'dialogue'
+};
+
+function guideIllustrations() {
+  const theme = groupArt[location.pathname.split('/')[2]] || 'compass';
+  const artFor = (label, used) => {
+    const match = subjects.find(([pattern, art]) => !used.has(art) && pattern.test(label));
+    return match?.[1] || [theme, 'compass', 'layers', 'book', 'lens', 'quill', 'hourglass', 'prism'].find(art => !used.has(art));
+  };
+  const illustrate = (element, art) => element.style.setProperty('--guide-art', 'url("/studio/ink/' + art + '.webp")');
+  const panelArt = element => {
+    const image = element.closest('.panel')?.querySelector('.guide-ink');
+    return new Set([image?.src.split('/').pop().replace('.webp', '')]);
+  };
+  $$('.chap .v-core').forEach(core => {
+    illustrate(core, artFor(core.querySelector('b')?.textContent || '', panelArt(core)));
+    const note = $('small', core);
+    if (note?.textContent.trim() === 'ONMATE cùng doanh nghiệp') note.hidden = true;
+  });
+  $$('.files-row .sp-tiles').forEach(tiles => {
+    const used = panelArt(tiles);
+    $$('.sp-tile', tiles).forEach(tile => {
+      const picture = $('.sp-pic:has(> .sp-ico:only-child)', tile);
+      if (!picture) return;
+      const art = artFor($('h4', tile)?.textContent || tile.textContent, used);
+      if (!art) return;
+      used.add(art);
+      illustrate(picture, art);
+      picture.classList.add('sp-engraving');
+    });
+  });
+}
+
+// Show the actual title and description together as they are edited.
+function searchPreviews() {
+  if (!location.pathname.startsWith('/dich-vu/seo/')) return;
+  $$('.files .bp-text').forEach(fields => {
+    const title = $('input[data-limit]', fields);
+    const description = $('textarea[data-limit]', fields);
+    if (!title || fields.parentElement.querySelector('.bp-frames')) return;
+    const preview = document.createElement('div');
+    preview.className = 'search-preview';
+    preview.innerHTML = '<small>Ví dụ trên trang tìm kiếm</small><div><span>nhathom.example</span><strong></strong><p></p></div>';
+    const headline = $('strong', preview);
+    const summary = $('p', preview);
+    function render() {
+      headline.textContent = title.value.trim() || 'Tiêu đề của bạn';
+      summary.textContent = description?.value.trim() || '';
+      summary.hidden = !summary.textContent;
+    }
+    fields.after(preview);
+    fields.addEventListener('input', render);
+    render();
+  });
+}
+
 /* ---------------- visual kit: character counters ---------------- */
 function counters() {
   $$('[data-counter]').forEach(box => {
@@ -611,11 +607,16 @@ function counters() {
     const bar = $('.v-meter i', box);
     if (!field) return;
     const limit = Number(field.dataset.limit) || 1;
+    const feedback = document.createElement('small');
+    feedback.className = 'char-feedback';
+    feedback.setAttribute('role', 'status');
+    box.append(feedback);
     const update = () => {
       const n = Array.from(field.value).length;
       if (count) count.textContent = n;
       if (bar) bar.style.setProperty('--v', Math.min(n / limit, 1).toFixed(3));
       box.toggleAttribute('data-over', n > limit);
+      feedback.textContent = n > limit ? 'Vượt ' + (n - limit) + ' ký tự so với mốc trên.' : '';
     };
     field.addEventListener('input', update);
     update();
@@ -674,17 +675,15 @@ calculator();
 tabsets();
 measure();
 markers();
+guideIllustrations();
+searchPreviews();
 counters();
 reveals();
-heroStack();
-heroLead();
-orbit();
 const selectCampaign = campaigns();
 workbench();
 matchTypes();
 rsa();
-checklists();
 scrollspy();
 tocEdges();
-foldChapters();
+guideChapters();
 legacyHash(selectCampaign);

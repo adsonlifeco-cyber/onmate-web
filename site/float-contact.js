@@ -5,7 +5,7 @@
   if (window.__fcDock) return;
   window.__fcDock = true;
   const CONTACT = {"phone":"0977020305","phoneText":"0977 020 305","zalo":"https://zalo.me/0977020305","messenger":"https://m.me/Onlifeco"};
-  const compact = matchMedia('(max-width:599px),(pointer:coarse) and (max-height:500px)');
+  const compact = matchMedia('screen');
   const reduced = matchMedia('(prefers-reduced-motion:reduce)');
   const FALLBACK = '/lien-he/#bieu-mau';
   const PROMPT_KEY = 'onmate-contact-prompt-v4';
@@ -38,7 +38,7 @@ html[data-theme=ocean] .fc-dock{--fc-bg:#0b344c;--fc-ink:#effbff;--fc-muted:#b2d
 .fc-dock.fc-away,body:has(.pow-header.mobile-nav-open) .fc-dock,body:has(dialog[open]) .fc-dock{display:none!important}
 body.fc-contact-ready .pu-contact-dock{display:none!important}
 body.pw-journey .fc-dock{bottom:calc(112px + env(safe-area-inset-bottom,0px))}
-@media (max-width:599px),(pointer:coarse) and (max-height:500px){
+@media screen {
  .fc-dock{left:auto;right:calc(12px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));align-items:flex-end}
  body.pw-journey .fc-dock,body.pu-page .fc-dock,body:has(.hx-sticky.is-on) .fc-dock{bottom:calc(86px + env(safe-area-inset-bottom,0px))}
  .fc-main{position:relative;display:flex;align-items:center;justify-content:center;gap:7px;height:48px;min-width:101px;padding:0 15px 0 12px;border:1px solid #b0f4f466;border-radius:999px;background:linear-gradient(125deg,#a3f1f1,#74d4f7);color:#073147;font:600 12px/1 'Be Vietnam Pro',system-ui,sans-serif;box-shadow:0 6px 22px #00152633;cursor:pointer;-webkit-tap-highlight-color:transparent}

@@ -223,7 +223,7 @@ function setup(form) {
     name: input('name').value.trim(),
     phone: input('phone').value.trim(),
     service: serviceLabel(),
-    topic: input('topic').value.trim() || 'Chưa nêu',
+    topic: [form.dataset.quote, input('topic').value.trim()].filter(Boolean).join('\n') || 'Chưa nêu',
     budget: (form.querySelector('input[name="budget"]:checked') || {}).value || 'Chưa xác định'
   });
   const asText = v => [

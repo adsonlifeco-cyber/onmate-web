@@ -31,8 +31,3 @@
 
 /* ONMATE logo in the ocean palette: blue ring with a cyan band, light cyan ribbon (no violet) */
 :root:root[data-om-inner]{--om-a:#3fb4ff;--om-c:#7cecf8;--om-d:#3a9bf8;--om-e:#1478ee;--om-m:#8ff3fb;--om-b:#6fd8fb;--om-c2:#3aa0f4;--om-h1:#7ceafb;--om-h2:#2a86f0;--om-w1:#7cecf8;--om-w2:#3a9bf8}
-
-/* /hanh-trinh/: the still shown until the 3D scene is ready is taken from the scene in this theme's tint (journey.css has the nebula one) */
-:root:root[data-om-inner] .jr-cabin.is-live:not([data-still=off])::after{background-image:url(/assets/journey/poster-wide-ocean.webp)}
-@media(min-width:600px) and (max-width:999.98px) and (min-height:520px){:root:root[data-om-inner] .jr-cabin.is-live:not([data-still=off])::after{background-image:url(/assets/journey/poster-tablet-ocean.webp)}}
-@media(max-width:599.98px){:root:root[data-om-inner] .jr-cabin.is-live:not([data-still=off])::after{background-image:url(/assets/journey/poster-phone-ocean.webp)}}

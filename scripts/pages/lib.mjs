@@ -53,7 +53,6 @@ export const groupMeta = {
   'du-lieu-phan-tich': { accent: 'data', icon: 'chart', art: 'data' },
   'seo': { accent: 'seo', icon: 'search', art: 'seo' },
   'tu-van-chien-luoc': { accent: 'strategy', icon: 'compass', art: 'strategy' },
-  'dao-tao-digital-marketing': { accent: 'training', icon: 'grad', art: 'training' },
   'crm-quan-ly-khach-hang': { accent: 'crm', icon: 'users', art: 'crm' }
 };
 export const navGroup = slug => services.find(group => group.slug === slug);
@@ -73,13 +72,12 @@ export const art = {
   data: () => `<div class="pa pa-h"><div class="ui"><div class="ui-body"><div class="ui-row" style="justify-content:space-between"><b class="ui-tag">Tổng quan kênh</b><span class="ui-chip g">Đã kết nối</span></div><div style="margin-top:10px">${bars([38, 55, 44, 72, 60, 86, 70], 66)}</div></div></div></div>`,
   seo: () => `<div class="pa pa-h"><div class="ui"><div class="ui-body"><div class="ui-search">${ico('search')}<span>từ khóa khách hay tìm</span></div><div class="pa-res"><div><b>Kết quả khác</b><span class="ln d" style="--w:70%"></span></div><div class="is-on"><b>Trang của bạn</b><span class="ln a" style="--w:82%"></span></div><div><b>Kết quả khác</b><span class="ln d" style="--w:60%"></span></div></div></div></div></div>`,
   strategy: () => `<div class="pa pa-h"><div class="pa-board"><div class="pa-col"><b>Ưu tiên</b><div class="pa-card is-on"><span class="ln a" style="--w:80%"></span><span class="ln d" style="--w:55%"></span></div><div class="pa-card"><span class="ln" style="--w:70%"></span></div></div><div class="pa-col"><b>Thử nghiệm</b><div class="pa-card"><span class="ln" style="--w:85%"></span><span class="ln d" style="--w:40%"></span></div></div><div class="pa-col"><b>Mở rộng</b><div class="pa-card"><span class="ln d" style="--w:75%"></span></div></div></div></div>`,
-  training: () => `<div class="pa pa-h"><div class="ui"><div class="ui-body pa-slide"><h5>Thư viện prompt cho phòng ban</h5><span class="ln" style="--w:92%"></span><span class="ln d" style="--w:70%"></span><span class="ln d" style="--w:82%"></span><div class="pa-prog"><s></s></div></div></div></div>`,
   crm: () => `<div class="pa pa-h"><div class="pa-board"><div class="pa-col"><b>Mới</b><div class="pa-card is-on"><span class="ln a" style="--w:80%"></span><span class="ln d" style="--w:50%"></span></div><div class="pa-card"><span class="ln" style="--w:65%"></span></div></div><div class="pa-col"><b>Đang chăm sóc</b><div class="pa-card"><span class="ln" style="--w:75%"></span><span class="ln d" style="--w:45%"></span></div></div><div class="pa-col"><b>Báo giá</b><div class="pa-card"><span class="ln d" style="--w:70%"></span></div></div></div></div>`
 };
 art.website = art.web; art.ecommerce = art.shop;
 
 /* ---------- page shell ---------- */
-const nav = [['/gioi-thieu/', 'Giới thiệu'], ['/dich-vu/', 'Dịch vụ'], ['/du-an/', 'Dự án'], ['/hanh-trinh/', 'Hành trình khách hàng'], ['/phan-mem/', 'Phần mềm'], ['/blog/', 'Blog'], ['/lien-he/', 'Liên hệ']];
+const nav = [['/gioi-thieu/', 'Giới thiệu'], ['/dich-vu/', 'Dịch vụ'], ['/du-an/', 'Dự án'], ['/phan-mem/', 'Phần mềm'], ['/blog/', 'Blog'], ['/lien-he/', 'Liên hệ']];
 export function shell({ title, description, canonical, current, main, scripts = [], mainLabel = 'Nội dung chính', extraBodyClass = '', topExtra = '', styles = [], headExtra = '', sky = true, brandHref = '/#gateway', afterMain = '', pagesScript = true }) {
   return `<!doctype html>
 <html lang="vi">

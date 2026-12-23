@@ -70,9 +70,14 @@ export function preparePublicPage(html, route, related = []) {
   if (additions.length) markup = markup.replace(/<\/head>$/i, () => additions.join('\n') + '\n</head>');
   html = html.slice(0, match.index) + markup + html.slice(match.index + match[0].length);
   if (showRelated) {
-    const links = related.slice(0, 3).map(a => '<li><a href="/blog/' + esc(a.slug) + '/">' + esc(a.title) + '</a></li>');
-    const section = '<aside class="wrap onmate-reading" aria-label="Bài viết liên quan"><h2>Bài viết liên quan</h2><ul>' +
-      links.join('') + '</ul></aside>';
+    const heading = '<h2>Bài viết liên quan</h2>';
+    const single = related.length === 1;
+    const links = related.slice(0, 3).map(article => {
+      const cover = article.image ? `<img src="${esc(article.image)}" alt="" loading="lazy" decoding="async">` : '';
+      return `<li>${cover}<div>${single ? heading : ''}<a href="/blog/${esc(article.slug)}/">${esc(article.title)}</a></div>
+        <span class="reading-arrow" aria-hidden="true">↗</span></li>`;
+    });
+    const section = `<aside class="wrap onmate-reading" aria-label="Bài viết liên quan">${single ? '' : heading}<ul>${links.join('')}</ul></aside>`;
     html = html.replace(/<\/main>/i, () => section + '</main>');
   }
   return {html, sitemapUrl: indexable ? self : null};

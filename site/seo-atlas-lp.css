@@ -771,19 +771,6 @@ display:block;background:#fff;color:var(--ink);font:13px/1.45 Arial,"Helvetica N
 .sa-th.is-pick{width:100%;flex:none;border-radius:10px 10px 0 0;box-shadow:0 14px 36px #0007,0 0 0 1px #ffffff1f}
 .sa-lp .pick-art{align-items:flex-start;padding:22px 22px 0}
 
-/* ---------- Hero: four real screens floating in depth ---------- */
-.sa-lp .hero-stage.sa-stage .card3d{padding:7px;border-radius:12px}
-.sa-lp .hero-stage.sa-stage .card3d .sa-th{max-height:250px;border-radius:7px}
-.card3d.sa-c1{left:0;top:3%;width:60%;transform:translateZ(60px)}
-.card3d.sa-c2{right:0;top:0;width:50%;transform:translateZ(120px);animation-delay:-1.6s}
-.card3d.sa-c3{left:7%;bottom:2%;width:50%;transform:translateZ(95px);animation-delay:-4.6s}
-.card3d.sa-c4{right:0;bottom:6%;width:42%;transform:translateZ(40px);animation-delay:-3.2s}
-@media (max-width:900px){
-.ga-lp .card3d.sa-c1,.ga-lp .card3d.sa-c2,.ga-lp .card3d.sa-c3,.ga-lp .card3d.sa-c4{position:relative;inset:auto;width:auto;transform:none}
-.ga-lp .card3d.sa-c1,.ga-lp .card3d.sa-c4{grid-column:1/-1}
-.ga-lp .card3d.sa-c2,.ga-lp .card3d.sa-c3{align-self:start}
-.sa-lp .hero-stage.sa-stage .card3d .sa-th{max-height:200px}
-}
 @media (max-width:560px){
 .sa-lp .pick-art{padding:18px 16px 0}
 }

@@ -1,0 +1,43 @@
+{# The site-wide lead handler validates these fields and sends the selected package. #}
+<section id="nhan-tu-van" class="pkg-consult" tabindex="-1" aria-labelledby="pkg-consult-heading">
+  <div class="pkg-consult-copy">
+    <h2 id="pkg-consult-heading">{% if group is defined and not plan %}Bạn cần <em>tư vấn chọn gói?</em>{% else %}Tư vấn <em>theo nhu cầu.</em>{% endif %}</h2>
+    <div data-consult-title><span>{{ choice.title }}</span></div>
+    <div class="st-consult-fee" data-consult-fee aria-live="polite">{% if offer is defined %}Chỉ từ {{ offer.price.total|vnd }} {{ offer.price.period }} · Đã giảm {{ offer.price.discount }}%{% elif plan is defined and plan %}Chỉ từ {{ plan.price.total|vnd }} {{ plan.price.period }}{% endif %}</div>
+    <span class="st-related-note" data-consult-note>{% if fee_note %}{{ fee_note }}{% endif %}</span>
+  </div>
+  <div data-lead class="pkg-callback">
+    <form id="pkg-form" method="post" data-lead-form data-source="tron-goi" data-quote="Tư vấn: {{ choice.title }}" novalidate aria-labelledby="pkg-consult-heading">
+      <label class="lf-chip" hidden><input type="radio" name="service" value="{{ choice.service }}" checked><b>{{ service_name }}</b></label>
+      <div data-lf-field="name">
+        <label for="pkg-name">Họ và tên</label>
+        <input id="pkg-name" name="name" type="text" autocomplete="name" required maxlength="100" aria-describedby="pkg-name-e">
+        <span class="lf-err" id="pkg-name-e" role="alert"></span>
+      </div>
+      <div data-lf-field="phone">
+        <label for="pkg-phone">Số điện thoại</label>
+        <input id="pkg-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="20" aria-describedby="pkg-phone-e">
+        <span class="lf-err" id="pkg-phone-e" role="alert"></span>
+      </div>
+      <div class="pkg-note">
+        <label for="pkg-topic">{{ question }} <span>(Tùy chọn)</span></label>
+        <textarea id="pkg-topic" name="topic" rows="2" maxlength="1200"></textarea>
+      </div>
+      <button class="flow-button" type="submit">Tư vấn ngay {{ icons.arrow | safe }}</button>
+      <p class="lf-status" data-lf-status role="status"></p>
+    </form>
+    <noscript><a class="flow-button" href="{{ choice.contact }}">Liên hệ ONMATE {{ icons.arrow | safe }}</a></noscript>
+    <div data-lf-done hidden tabindex="-1" aria-labelledby="pkg-done">
+      <h3 id="pkg-done" data-lf-done-title></h3>
+      <p data-lf-done-lead></p>
+      <p><strong data-lf-out="name"></strong> · <span data-lf-out="phone"></span></p>
+      <p data-lf-out="topic"></p>
+      <button type="button" class="flow-button" data-lf-copy><span>Sao chép nội dung</span></button>
+      <button type="button" class="flow-link" data-lf-back>Sửa thông tin</button>
+    </div>
+  </div>
+  <div class="pkg-consult-info">
+    <p>{% if group is defined %}{{ follow_up }}{% else %}{{ scope.follow_up }}{% endif %}</p>
+    {{ channels | safe }}
+  </div>
+</section>

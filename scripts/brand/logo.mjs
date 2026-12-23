@@ -54,12 +54,12 @@ export const WORD_W = 594 + 72;
 
 export function wordSvg({ id = "omw", cls = "om-word", height } = {}) {
   const h = height ? ` height="${height}"` : "";
-  const pad = 9;
+  const pad = 11;
   const vb = `${-pad} ${-pad} ${WORD_W + pad * 2} ${100 + pad * 2}`;
   const g = (from, to) => LETTERS.slice(from, to).map((f, i) => f(XS[from + i])).join("");
   return `<svg class="${cls}" viewBox="${vb}"${h} aria-hidden="true" focusable="false">`
     + `<defs><linearGradient id="${id}" x1="0" y1="0" x2="208" y2="0" gradientUnits="userSpaceOnUse">${stop(0, "om-w1", "#20d4d4")}${stop(1, "om-w2", "#419cf0")}</linearGradient></defs>`
-    + `<g fill="none" stroke-width="18" stroke-linecap="round" stroke-linejoin="round">`
+    + `<g fill="none" stroke-width="19.5" stroke-linecap="round" stroke-linejoin="round">`
     + `<g stroke="url(#${id})">${g(0, 2)}</g><g stroke="currentColor">${g(2, 6)}</g></g></svg>`;
 }
 
@@ -68,8 +68,14 @@ export function faviconSvg() {
 }
 
 export function lockupSvg({ink='#eef8ff',background}={}) {
-  const on=ink==='#16374d'?'--om-w1:#087f98;--om-w2:#326fc1;':'';
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 150" style="color:${ink};${on}">${background?`<rect width="560" height="150" rx="18" fill="${background}"/>`:''}<svg x="33" y="25" width="100" height="100" viewBox="${MARK_VIEWBOX}">${markDefs('asset')}${markBody('asset')}</svg>${wordSvg({id:'assetw'}).replace('<svg ', '<svg x="155" y="42" width="357" height="62" ')}<text x="157" y="124" font-family="Arial,sans-serif" font-size="10" letter-spacing="2.4" fill="${ink}">${TAGLINE}</text></svg>`;
+  const palette = ink === '#16374d' ? '--om-w1:#067c9b;--om-w2:#1e54bd;' : '';
+  const word = wordSvg({id:'assetw'}).replace('<svg ', '<svg x="119" y="16" width="381" height="68" ');
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 100" style="color:${ink};${palette}">
+    <title>${BRAND_NAME}</title>
+    <desc>${TAGLINE}</desc>${background ? `<rect width="500" height="100" fill="${background}"/>` : ''}
+    <svg width="100" height="100" viewBox="${MARK_VIEWBOX}">${markDefs('asset')}${markBody('asset')}</svg>
+    ${word}
+  </svg>`;
 }
 
 // ---- markup used by every page (header + footer) ----

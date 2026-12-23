@@ -538,21 +538,6 @@
 /*@@next*/
 }
 /* ================= outside the .sa scope (hero, hub) ================= */
-/* ---------- hero with two phones: the phones stay whole, the two tables float beside them ---------- */
-.sa-lp .hero-stage.has-ph .card3d .sa-th{max-height:none}
-.sa-lp .hero-stage.has-ph .card3d.is-ph .sa-th{background:#eef2f7}
-.hero-stage.has-ph .card3d.sa-c1{left:0;top:1%;width:33%}
-.hero-stage.has-ph .card3d.sa-c2{right:0;top:3%;width:62%}
-.hero-stage.has-ph .card3d.sa-c3{left:31%;bottom:6%;width:33%}
-.hero-stage.has-ph .card3d.sa-c4{right:0;bottom:9%;width:38%}
-@media (max-width:900px){
-.sa-lp .hero-stage.has-ph .card3d .sa-th{max-height:none}
-.ga-lp .hero-stage.has-ph .card3d{inset:auto;width:auto;align-self:start}
-.ga-lp .hero-stage.has-ph .card3d.sa-c1{grid-column:1;grid-row:1}
-.ga-lp .hero-stage.has-ph .card3d.sa-c3{grid-column:2;grid-row:1}
-.ga-lp .hero-stage.has-ph .card3d.sa-c2{grid-column:1/-1;grid-row:2}
-.ga-lp .hero-stage.has-ph .card3d.sa-c4{display:none}
-}
 /* a picker picture that starts lower down the screen (art.up = natural pixels cut from the top) */
 .sa-th-in{top:calc(var(--s) * var(--up,0) * -1px)}
 /*@@out*/

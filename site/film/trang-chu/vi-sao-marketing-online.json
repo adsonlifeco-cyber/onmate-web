@@ -1,1 +1,454 @@
-{"title":"Vì sao phải làm marketing online?","long":true,"kits":["whyv","local","lpv","zalo","meta","google","seoov","ga4v","retarget"],"ac":"#8ee0ef","parts":["Khách đã lên mạng","Vắng mặt là mất cơ hội","Marketing online gồm gì","Đo được, chỉnh được","Bắt đầu từ đâu"],"scenes":[{"type":"title","d":4,"part":0,"ch":"Mở đầu","title":"Vì sao phải làm marketing online?","kicker":"ONMATE · THỜI ĐẠI SỐ","cap":"Khách đang tìm bạn trên mạng. Xem họ làm gì, và bạn mất gì nếu vắng mặt."},{"type":"situation","mock":"whyv.night","d":12,"part":0,"ch":"Một buổi tối","chip":"Một buổi tối của khách","lead":"Một buổi tối.","cap":"Khách xem video, tìm Google, xem cửa hàng rồi mới nhắn Zalo.","note":"Dựng lại giao diện điện thoại để minh hoạ · dữ liệu mẫu; giao diện thật có thể khác.","callout":"Khách đã xem trước khi nhắn","callAt":9.6},{"type":"compare","d":11,"part":0,"ch":"Trước và nay","chip":"Trước đây và bây giờ","lead":"Trước và nay.","cap":"Lời giới thiệu vẫn quan trọng, nhưng khách kiểm tra lại trên mạng.","cols":[{"sub":"Trước đây","h":"Hỏi người quen, đi ngang cửa hàng","items":["Nghe người quen giới thiệu","Đi ngang thấy biển hiệu","Nhận tờ rơi, gọi điện hỏi"],"ch":["Truyền miệng"]},{"sub":"Bây giờ","h":"Tìm và so sánh trên mạng","items":["Tìm trên Google, xem video","Đọc đánh giá, xem ảnh thật","Nhắn Zalo khi đã biết tên"],"ch":["Google","Video","Zalo"]}]},{"type":"journey","d":11,"part":0,"ch":"Năm chặng","lead":"Hành trình.","cap":"Mỗi chặng là một lần khách chọn bạn, hoặc chọn người khác.","tag":"Năm chặng trước khi mua","steps":[{"t":"Thấy","s":"Video, bài viết, quảng cáo"},{"t":"Tìm hiểu","s":"Google, website"},{"t":"So sánh","s":"Giá, đánh giá, ảnh thật"},{"t":"Liên hệ","s":"Zalo, gọi, biểu mẫu"},{"t":"Quay lại","s":"Được nhắc, được chăm sóc"}]},{"type":"feature","mock":"whyv.miss","d":10,"part":1,"ch":"Vắng mặt","chip":"Vắng mặt trên Google","lead":"Vắng mặt.","cap":"Khách tìm đúng thứ bạn bán, nhưng danh sách chỉ có người khác.","note":"Dựng lại Google Tìm kiếm · dữ liệu mẫu; kết quả thật thay đổi theo từng người tìm.","query":"nến thơm cho phòng ngủ","callout":"Không có mặt là không được so sánh","callAt":5.2,"organic":[{"n":"Góc Nhà Xinh","t":"Cách chọn nến thơm cho phòng ngủ","u":"gocnhaxinh.example › chon-nen-thom","s":"Gợi ý chọn hương và loại sáp phù hợp từng không gian."},{"n":"Tư Vấn Sáp Nến","t":"So sánh các loại sáp nến","u":"tuvan.example › sap-nen","s":"Mùi hương, thời gian cháy, cách bảo quản."}]},{"type":"feature","mock":"local.lcProfile","d":9,"part":1,"ch":"Hồ sơ Google","chip":"Hồ sơ Google","lead":"Hồ sơ Google.","cap":"Thiếu hay sai thông tin thì khách dễ chọn nơi khác.","note":"Dựng lại hồ sơ doanh nghiệp Google · dữ liệu mẫu; giao diện thật có thể khác.","callout":"Giờ Chủ nhật đang sai","callAt":6.4},{"type":"feature","mock":"lpv.lqHero","d":9,"part":1,"ch":"Website","chip":"Website","lead":"Website.","cap":"Website là nhà trên mạng: mọi kênh dẫn khách về đây.","note":"Dựng lại website mẫu của Nhà Thơm (mẫu) · dữ liệu mẫu.","callout":"Mọi kênh dẫn khách về đây","callAt":6.6},{"type":"feature","mock":"zalo.chat","hour":"21","d":10,"part":1,"ch":"Nhắn Zalo","chip":"Nhắn Zalo","lead":"Nhắn Zalo.","cap":"Khách nhắn buổi tối, có người trả lời nhanh thì khách ở lại.","note":"Mô phỏng; giao diện Zalo thật có thể khác.","pace":0.7,"callout":"Cần có người trực tin","callAt":7.4,"msgs":[{"w":"me","x":"Shop ơi, nến thơm hương nhài còn không ạ?","typed":true},{"w":"oa","x":"Chào bạn, Nhà Thơm (mẫu) đây ạ. Hương nhài vẫn còn. Bạn dùng cho phòng ngủ hay làm quà tặng ạ?"},{"w":"me","x":"Mình lấy làm quà tặng ạ"},{"w":"card","id":"qua-tang","btn":"Xem sản phẩm"}]},{"type":"feature","mock":"core.hub","d":11,"part":2,"ch":"Một hệ thống","chip":"Một hệ thống","lead":"Một hệ thống.","cap":"Các việc nối với nhau quanh một mục tiêu kinh doanh.","note":"Mô phỏng; phạm vi cụ thể chốt sau khi trao đổi.","center":{"t":"Mục tiêu kinh doanh","s":"Khách, đơn, doanh thu"},"nodes":["Website","Quảng cáo","SEO","Mạng xã hội","Dữ liệu","AI & CRM"],"callout":"Mỗi việc đỡ cho việc còn lại"},{"type":"feature","mock":"meta.fbFeed","d":9,"part":2,"ch":"Mạng xã hội","chip":"Mạng xã hội","lead":"Mạng xã hội.","cap":"Khách lướt bảng tin, gặp bạn vài lần rồi nhớ đến lúc cần mua.","note":"Dựng lại · dữ liệu mẫu; giao diện Facebook thật có thể khác.","ad":{"text":"Nến sáp thiên nhiên, hương dịu cho buổi tối ở nhà. Xem mẫu và đặt hàng.","title":"Nến thơm thiên nhiên","cta":"Mua ngay","product":"nhai"},"callout":"Có nhãn “Được tài trợ”","callAt":3.2},{"type":"feature","mock":"google.serp","d":7,"part":2,"ch":"Quảng cáo","chip":"Quảng cáo tìm kiếm","lead":"Quảng cáo.","cap":"Hiện đúng lúc khách đang tìm, theo ngân sách bạn đặt.","note":"Mô phỏng; giao diện thật do Google quyết định.","query":"nến thơm thiên nhiên","callout":"Hiện đúng lúc khách tìm","ad":{"n":"Nhà Thơm (mẫu)","t":"Nến thơm thiên nhiên | Nhà Thơm (mẫu)","u":"nhathom.example › nen-thom","s":"Sáp thiên nhiên, hương dịu. Xem mẫu và đặt hàng.","links":["Bộ sưu tập","Quà tặng","Cách đặt hàng"]},"organic":[{"n":"Góc Nhà Xinh","t":"Cách chọn nến thơm cho phòng ngủ","u":"gocnhaxinh.example › chon-nen-thom","s":"Gợi ý chọn hương và loại sáp phù hợp từng không gian."},{"n":"Tư Vấn Sáp Nến","t":"So sánh các loại sáp nến","u":"tuvan.example › sap-nen","s":"Mùi hương, thời gian cháy, cách bảo quản."}]},{"type":"feature","mock":"seoov.soMap","d":9,"part":2,"ch":"SEO","chip":"SEO","lead":"SEO.","cap":"Xây nền để được tìm thấy lâu dài, không hứa thứ hạng.","note":"Dựng lại · minh hoạ phạm vi; phạm vi cụ thể chốt sau khi xem website.","callout":"Chọn phần cần thiết","callAt":7},{"type":"feature","mock":"ga4v.gaAcq","d":11,"part":2,"ch":"Đo lường","chip":"Đo lường","lead":"Đo lường.","cap":"Khách đến từ kênh nào, bấm Zalo hay gọi: số liệu cho biết.","note":"Dựng lại Google Analytics 4 · dữ liệu mẫu; giao diện thật có thể khác.","callout":"So số đơn của từng nguồn","callAt":6.5},{"type":"feature","mock":"retarget.rtFeed","d":7,"part":2,"ch":"Chăm lại","chip":"Chăm lại người đã xem","lead":"Chăm lại.","cap":"Nhắc người đã xem thay vì bắt đầu lại từ đầu.","note":"Dựng lại · dữ liệu mẫu; giao diện thật do Meta quyết định.","callout":"Có nhãn “Được tài trợ”","callAt":2.2},{"type":"metrics","d":11,"part":3,"ch":"Đo được","chip":"Đo được từng kênh","lead":"Đo được.","cap":"Mỗi kênh có chi phí và số đơn riêng, nên so sánh và chỉnh được.","note":"Dữ liệu mẫu tháng 9/2026 của Nhà Thơm (mẫu).","cols":["Kênh","Chi phí và số đơn","Chi phí mỗi đơn"],"rows":[{"a":"Google Search","b":"13.221.500 ₫ · 153 đơn","c":"86.415 ₫"},{"a":"Facebook · Instagram","b":"11.872.000 ₫ · 95 đơn","c":"124.968 ₫"},{"a":"Zalo OA","b":"Không quảng cáo · 90 đơn","c":"Không tính"},{"a":"Tìm kiếm tự nhiên","b":"Không quảng cáo · 37 đơn","c":"Không tính"}]},{"type":"flow","d":10,"part":3,"ch":"Thử nhỏ","chip":"Thử nhỏ, đo, chỉnh","lead":"Thử nhỏ.","cap":"Không cần đặt cược lớn ngay: thử nhỏ, đo, rồi giữ, chỉnh hoặc dừng.","tag":"Từng vòng nhỏ","nodes":[{"t":"Mục tiêu","s":"Cần gì trước","out":["Liên hệ","Đơn hàng"]},{"t":"Thử nhỏ","s":"Ngân sách vừa phải","out":["Một kênh","Một thông điệp"]},{"t":"Đo","s":"Xem số thật","out":["Chi phí","Số liên hệ"]},{"t":"Quyết định","s":"Giữ, chỉnh hoặc dừng","out":["Giữ cái tốt","Dừng cái yếu"]}]},{"type":"compare","d":10,"part":3,"ch":"Hiểu lầm","chip":"Hiểu lầm hay gặp","lead":"Hiểu lầm.","cap":"Ba câu hay nghe, và điều cần nhớ đi kèm.","cols":[{"sub":"Hay nghe","h":"Hiểu lầm","items":["Chạy quảng cáo là đủ","Có website là có khách","Làm một lần là xong"]},{"sub":"Thực tế","h":"Điều cần nhớ","items":["Cần website, hồ sơ và người trả lời","Cần nội dung và lối liên hệ rõ","Cần đo và chỉnh đều đặn"]}]},{"type":"checklist","d":7,"part":4,"ch":"Cần chuẩn bị","chip":"Cần chuẩn bị","lead":"Cần chuẩn bị.","cap":"Bốn thứ nhỏ là đủ để bắt đầu.","head":"Bạn chuẩn bị","items":[{"t":"Mục tiêu rõ","s":"Cần thêm khách, đơn hay liên hệ"},{"t":"Sản phẩm, giá, ảnh thật","s":"Để khách nhìn là hiểu"},{"t":"Cách để khách liên hệ","s":"Zalo, điện thoại, biểu mẫu"},{"t":"Người trả lời tin nhắn","s":"Trả lời nhanh, lịch sự"}]},{"type":"feature","mock":"whyv.goals","d":6,"part":4,"ch":"Chọn hướng","chip":"Chọn hướng đi","lead":"Chọn hướng.","cap":"Chọn mục tiêu gần nhất, ONMATE gợi ý nhóm dịch vụ nên xem.","note":"Dựng lại giao diện trang chủ ONMATE.","callout":"Bắt đầu từ mục tiêu","callAt":4.6},{"type":"end","d":6,"part":4,"ch":"Kết","title":"Bắt đầu từ mục tiêu gần nhất.","kicker":"BƯỚC TIẾP THEO","cap":"Chọn hướng đi bên dưới, hoặc nhận tư vấn để cùng rà lại hiện trạng.","main":{"t":"Chọn hướng đi ↓","href":"#chon-huong"},"sub":{"t":"Nhận tư vấn","href":"/lien-he/"}}]}
+{
+  "title": "Vì sao cần marketing online?",
+  "long": true,
+  "kits": [
+    "whyv",
+    "local",
+    "lpv",
+    "zalo",
+    "meta",
+    "google",
+    "seoov",
+    "ga4v",
+    "retarget"
+  ],
+  "ac": "#174bd4",
+  "parts": [
+    "Trước khi khách nhắn",
+    "Khi khách tìm cửa hàng",
+    "Vai trò của từng kênh",
+    "Chi phí mỗi đơn",
+    "Bắt đầu từ đâu?"
+  ],
+  "scenes": [
+    {
+      "type": "title",
+      "d": 4,
+      "part": 0,
+      "ch": "Mở đầu",
+      "title": "Vì sao cần marketing online?",
+      "kicker": "ONMATE · PHIM MINH HỌA",
+      "cap": "Câu chuyện của tiệm nến Nhà Thơm."
+    },
+    {
+      "type": "situation",
+      "mock": "whyv.night",
+      "d": 12,
+      "part": 0,
+      "ch": "Trước tin nhắn đầu tiên",
+      "chip": "Một buổi tối của khách",
+      "cap": "Khách xem nến thơm, tìm trên Google rồi nhắn cho cửa hàng.",
+      "cues": [
+        {
+          "at": 0,
+          "time": "20:40",
+          "text": "Xem video nến thơm"
+        },
+        {
+          "at": 2.6,
+          "time": "21:05",
+          "text": "Tìm trên Google"
+        },
+        {
+          "at": 5.3,
+          "time": "21:20",
+          "text": "Xem cửa hàng"
+        },
+        {
+          "at": 7.6,
+          "time": "21:30",
+          "text": "Hỏi mua qua Zalo"
+        }
+      ]
+    },
+    {
+      "type": "compare",
+      "d": 11,
+      "part": 0,
+      "ch": "Lời giới thiệu",
+      "chip": "Trước đây và bây giờ",
+      "cap": "Bạn bè gợi ý một tiệm nến. Khách vẫn muốn xem ảnh, giá và đánh giá trước khi ghé.",
+      "cols": [
+        {
+          "sub": "Trước đây",
+          "h": "Nghe kể",
+          "items": [
+            "Hỏi người quen",
+            "Đi ngang cửa tiệm",
+            "Gọi hỏi giá"
+          ]
+        },
+        {
+          "sub": "Hôm nay",
+          "h": "Tự kiểm tra",
+          "items": [
+            "Tìm tên cửa hàng",
+            "Đọc đánh giá",
+            "Xem ảnh sản phẩm"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "journey",
+      "d": 11,
+      "part": 0,
+      "ch": "Khách chọn mua thế nào?",
+      "cap": "Mỗi lần chuyển kênh, khách cần thêm một lý do để chọn cửa hàng.",
+      "steps": [
+        {
+          "t": "Thấy",
+          "s": "Video, bài viết, quảng cáo"
+        },
+        {
+          "t": "Tìm hiểu",
+          "s": "Google, website"
+        },
+        {
+          "t": "So sánh",
+          "s": "Giá, đánh giá, ảnh thật"
+        },
+        {
+          "t": "Liên hệ",
+          "s": "Zalo, gọi, biểu mẫu"
+        },
+        {
+          "t": "Quay lại",
+          "s": "Hỏi thêm hoặc mua lần sau"
+        }
+      ]
+    },
+    {
+      "type": "feature",
+      "mock": "whyv.miss",
+      "d": 10,
+      "part": 1,
+      "ch": "Kết quả tìm kiếm",
+      "chip": "Vắng mặt trên Google",
+      "cap": "Khách tìm “nến thơm cho phòng ngủ”. Tiệm nào xuất hiện sẽ có cơ hội được cân nhắc.",
+      "query": "nến thơm cho phòng ngủ",
+      "callout": "Thiếu Nhà Thơm trong kết quả",
+      "callAt": 5.2,
+      "organic": [
+        {
+          "n": "Góc Nhà Xinh",
+          "t": "Cách chọn nến thơm cho phòng ngủ",
+          "u": "gocnhaxinh.example › chon-nen-thom",
+          "s": "Gợi ý chọn hương và loại sáp phù hợp từng không gian."
+        },
+        {
+          "n": "Tư Vấn Sáp Nến",
+          "t": "So sánh các loại sáp nến",
+          "u": "tuvan.example › sap-nen",
+          "s": "Mùi hương, thời gian cháy, cách bảo quản."
+        }
+      ]
+    },
+    {
+      "type": "feature",
+      "mock": "local.lcProfile",
+      "d": 9,
+      "part": 1,
+      "ch": "Giờ mở cửa",
+      "chip": "Hồ sơ Google",
+      "cap": "Tiệm mở Chủ nhật, nhưng Google lại báo đóng cửa. Khách có thể bỏ qua ngay lúc đó.",
+      "callout": "Cập nhật giờ Chủ nhật",
+      "callAt": 6.4
+    },
+    {
+      "type": "feature",
+      "mock": "lpv.lqHero",
+      "d": 9,
+      "part": 1,
+      "ch": "Trang sản phẩm",
+      "chip": "Website",
+      "cap": "Khách bấm vào quảng cáo quà tặng. Hãy đưa họ đến đúng hộp nến, kèm cách đặt và thời gian giao.",
+      "callout": "Liên kết đến hộp quà",
+      "callAt": 6.6
+    },
+    {
+      "type": "feature",
+      "mock": "zalo.chat",
+      "hour": "21",
+      "d": 10,
+      "part": 1,
+      "ch": "Cuộc trò chuyện",
+      "chip": "Nhắn Zalo",
+      "cap": "Khách hỏi còn hương nhài. Nhân viên xác nhận rồi gợi ý hộp quà phù hợp.",
+      "pace": 0.7,
+      "callout": "Gửi mẫu khách vừa hỏi",
+      "callAt": 7.4,
+      "msgs": [
+        {
+          "w": "me",
+          "x": "Shop ơi, nến thơm hương nhài còn không ạ?",
+          "typed": true
+        },
+        {
+          "w": "oa",
+          "x": "Chào bạn, Nhà Thơm (mẫu) đây ạ. Hương nhài vẫn còn. Bạn dùng cho phòng ngủ hay làm quà tặng ạ?"
+        },
+        {
+          "w": "me",
+          "x": "Mình lấy làm quà tặng ạ"
+        },
+        {
+          "w": "card",
+          "id": "qua-tang",
+          "btn": "Xem sản phẩm"
+        }
+      ]
+    },
+    {
+      "type": "feature",
+      "mock": "core.hub",
+      "d": 11,
+      "part": 2,
+      "ch": "Một mục tiêu chung",
+      "chip": "Một hệ thống",
+      "cap": "Quảng cáo đưa khách đến website. CRM giúp nhân viên nhớ ai đang cần tư vấn.",
+      "center": {
+        "t": "Mục tiêu kinh doanh",
+        "s": "Khách, đơn, doanh thu"
+      },
+      "nodes": [
+        "Website",
+        "Quảng cáo",
+        "SEO",
+        "Mạng xã hội",
+        "Dữ liệu",
+        "AI & CRM"
+      ],
+      "callout": "Theo dõi đến lúc có đơn"
+    },
+    {
+      "type": "feature",
+      "mock": "meta.fbFeed",
+      "d": 9,
+      "part": 2,
+      "ch": "Trên bảng tin",
+      "chip": "Mạng xã hội",
+      "cap": "Ảnh nến đang cháy giúp khách hình dung ánh sáng trong phòng. Giá và nút mua nằm ngay bên dưới.",
+      "ad": {
+        "text": "Nến sáp thiên nhiên, hương dịu cho buổi tối ở nhà. Xem mẫu và đặt hàng.",
+        "title": "Nến thơm thiên nhiên",
+        "cta": "Mua ngay",
+        "product": "nhai"
+      },
+      "callout": "Có nhãn “Được tài trợ”",
+      "callAt": 3.2
+    },
+    {
+      "type": "feature",
+      "mock": "google.serp",
+      "d": 7,
+      "part": 2,
+      "ch": "Google Ads",
+      "chip": "Quảng cáo tìm kiếm",
+      "cap": "Khi khách tìm nến thơm, mẫu quảng cáo có thể dẫn họ thẳng đến bộ sưu tập.",
+      "query": "nến thơm thiên nhiên",
+      "callout": "Đúng từ khóa, đúng sản phẩm",
+      "ad": {
+        "n": "Nhà Thơm (mẫu)",
+        "t": "Nến thơm thiên nhiên | Nhà Thơm (mẫu)",
+        "u": "nhathom.example › nen-thom",
+        "s": "Sáp thiên nhiên, hương dịu. Xem mẫu và đặt hàng.",
+        "links": [
+          "Bộ sưu tập",
+          "Quà tặng",
+          "Cách đặt hàng"
+        ]
+      },
+      "organic": [
+        {
+          "n": "Góc Nhà Xinh",
+          "t": "Cách chọn nến thơm cho phòng ngủ",
+          "u": "gocnhaxinh.example › chon-nen-thom",
+          "s": "Gợi ý chọn hương và loại sáp phù hợp từng không gian."
+        },
+        {
+          "n": "Tư Vấn Sáp Nến",
+          "t": "So sánh các loại sáp nến",
+          "u": "tuvan.example › sap-nen",
+          "s": "Mùi hương, thời gian cháy, cách bảo quản."
+        }
+      ]
+    },
+    {
+      "type": "feature",
+      "mock": "seoov.soMap",
+      "d": 9,
+      "part": 2,
+      "ch": "Tìm kiếm tự nhiên",
+      "chip": "SEO",
+      "cap": "Viết bài giải đáp cách chọn hương cho phòng ngủ, rồi dẫn đến các mẫu phù hợp.",
+      "callout": "Chọn chủ đề khách đang tìm",
+      "callAt": 7
+    },
+    {
+      "type": "feature",
+      "mock": "ga4v.gaAcq",
+      "d": 11,
+      "part": 2,
+      "ch": "Nguồn đơn hàng",
+      "chip": "Đo lường",
+      "cap": "Đối chiếu số lượt truy cập và đơn hàng để biết kênh nào đưa khách đến mua.",
+      "callout": "Đối chiếu số đơn",
+      "callAt": 6.5
+    },
+    {
+      "type": "feature",
+      "mock": "retarget.rtFeed",
+      "d": 7,
+      "part": 2,
+      "ch": "Gợi nhớ sản phẩm",
+      "chip": "Chăm lại người đã xem",
+      "cap": "Khách đã xem nến nhưng chưa mua. Lần sau, họ có thể quay lại đúng mẫu đang cân nhắc.",
+      "callout": "Có nhãn “Được tài trợ”",
+      "callAt": 2.2
+    },
+    {
+      "type": "metrics",
+      "d": 11,
+      "part": 3,
+      "ch": "Chi phí mỗi đơn",
+      "chip": "Đo được từng kênh",
+      "cap": "Lấy tiền quảng cáo chia cho số đơn từ cùng kênh. So sánh với lãi mỗi đơn trước khi tăng chi.",
+      "cols": [
+        "Kênh",
+        "Chi quảng cáo và số đơn",
+        "Chi phí / đơn"
+      ],
+      "rows": [
+        {
+          "a": "Google Search",
+          "b": "13.221.500 ₫ · 153 đơn",
+          "c": "86.415 ₫"
+        },
+        {
+          "a": "Facebook · Instagram",
+          "b": "11.872.000 ₫ · 95 đơn",
+          "c": "124.968 ₫"
+        },
+        {
+          "a": "Zalo OA",
+          "b": "Không quảng cáo · 90 đơn",
+          "c": "Không tính"
+        },
+        {
+          "a": "Tìm kiếm tự nhiên",
+          "b": "Không quảng cáo · 37 đơn",
+          "c": "Không tính"
+        }
+      ],
+      "note": "Số liệu minh họa của Nhà Thơm"
+    },
+    {
+      "type": "flow",
+      "d": 10,
+      "part": 3,
+      "ch": "Thử với một kênh",
+      "chip": "Thử nhỏ, đo, chỉnh",
+      "cap": "Đặt trước mức chi cho một đơn hàng. Đo kết quả rồi quyết định có tiếp tục hay cần sửa.",
+      "nodes": [
+        {
+          "t": "Đặt mục tiêu",
+          "s": "Chọn chi phí mỗi đơn"
+        },
+        {
+          "t": "Chạy thử",
+          "s": "Một kênh, một mẫu quảng cáo"
+        },
+        {
+          "t": "Đo kết quả",
+          "s": "Ghi nhận chi phí và số đơn"
+        },
+        {
+          "t": "Điều chỉnh",
+          "s": "Giữ, sửa hoặc dừng mẫu"
+        }
+      ]
+    },
+    {
+      "type": "compare",
+      "d": 10,
+      "part": 3,
+      "ch": "Sau lượt nhấp",
+      "chip": "Hiểu lầm hay gặp",
+      "cap": "Từ mẫu quảng cáo đến lúc đặt hàng, khách cần thấy đúng sản phẩm và biết liên hệ ở đâu.",
+      "cols": [
+        {
+          "sub": "Kỳ vọng",
+          "h": "Ban đầu",
+          "items": [
+            "Chạy quảng cáo là đủ",
+            "Có web là có khách",
+            "Chỉ cần làm một lần"
+          ]
+        },
+        {
+          "sub": "Thực tế",
+          "h": "Việc cần làm",
+          "items": [
+            "Trả lời khi khách hỏi",
+            "Làm rõ cách đặt mua",
+            "Đo và cải thiện đều đặn"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "checklist",
+      "d": 7,
+      "part": 4,
+      "ch": "Chuẩn bị gì?",
+      "chip": "Cần chuẩn bị",
+      "cap": "Chọn một sản phẩm, một cách nhận đơn và người phụ trách trả lời.",
+      "head": "Trước khi chạy quảng cáo",
+      "items": [
+        {
+          "t": "Mục tiêu rõ",
+          "s": "Cần thêm khách, đơn hay liên hệ"
+        },
+        {
+          "t": "Sản phẩm, giá, ảnh thật",
+          "s": "Để khách nhìn là hiểu"
+        },
+        {
+          "t": "Cách để khách liên hệ",
+          "s": "Zalo, điện thoại, biểu mẫu"
+        },
+        {
+          "t": "Người trả lời tin nhắn",
+          "s": "Trả lời nhanh, lịch sự"
+        }
+      ]
+    },
+    {
+      "type": "feature",
+      "mock": "whyv.goals",
+      "d": 6,
+      "part": 4,
+      "ch": "Chọn theo nhu cầu",
+      "chip": "Chọn hướng đi",
+      "cap": "Có lượt nhấp nhưng ít khách hỏi mua? Chọn vấn đề này để xem ONMATE sẽ kiểm tra những gì."
+    },
+    {
+      "type": "end",
+      "d": 6,
+      "part": 4,
+      "ch": "Kết",
+      "title": "Bạn muốn cải thiện điều gì?",
+      "kicker": "ONMATE",
+      "cap": "Chọn nhu cầu để xem hạng mục phù hợp hoặc trao đổi trực tiếp với ONMATE.",
+      "main": {
+        "t": "Chọn nhu cầu",
+        "href": "#giai-phap"
+      },
+      "sub": {
+        "t": "Nhận tư vấn",
+        "href": "/lien-he/"
+      }
+    }
+  ]
+}

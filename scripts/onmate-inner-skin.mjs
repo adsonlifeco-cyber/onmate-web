@@ -7,7 +7,7 @@ const hash=text=>crypto.createHash('sha256').update(text).digest('hex').slice(0,
 const marker=/<!-- ONMATE INNER SKIN -->[\s\S]*?<!-- \/ONMATE INNER SKIN -->/g;
 export const eligible=route=>route!=='/'&&!route.startsWith('/ve-pow/')&&!route.startsWith('/__');
 export function stripInnerSkin(html){return html.replace(marker,'').replace(/<html data-om-inner(?: data-om-tone="[^"]*")?/,'<html').replace(/(<body\b[^>]*class=")([^"]*) om-inner(" data-om-family="[^"]*")/,(_,a,b)=>a+b+'"');}
-function family(route){if(route==='/hanh-trinh/')return'journey';if(route.startsWith('/chinh-sach/'))return'policy';if(route.startsWith('/blog/'))return route==='/blog/'?'journal':'article';if(route.startsWith('/dich-vu/'))return'service';return({'/gioi-thieu/':'about','/du-an/':'projects','/phan-mem/':'software','/lien-he/':'contact'})[route]||'page';}
+function family(route){if(route.startsWith('/chinh-sach/'))return'policy';if(route.startsWith('/blog/'))return route==='/blog/'?'journal':'article';if(route.startsWith('/dich-vu/'))return'service';return({'/gioi-thieu/':'about','/du-an/':'projects','/phan-mem/':'software','/lien-he/':'contact'})[route]||'page';}
 const generated=new Set();
 export function styleInnerPage(input,route){
  if(!route.startsWith('/'))route='/'+route;
@@ -34,6 +34,6 @@ export function styleInnerPage(input,route){
   generated.add(id);
  }
  const directory=route==='/dich-vu/'?'<link rel="stylesheet" href="/services-showroom.css?v=1"><script type="module" src="/services-showroom.js?v=1"></script>':'';
- const links=`<!-- ONMATE INNER SKIN --><link rel="stylesheet" href="${url}?v=3"><link rel="stylesheet" href="/onmate-interiors.css?v=3"><link rel="stylesheet" href="/onmate-depth.css?v=6"><script type="module" src="/onmate-interiors.js?v=1"></script>${directory}<!-- /ONMATE INNER SKIN -->`;
+ const links=`<!-- ONMATE INNER SKIN --><link rel="stylesheet" href="${url}?v=3"><link rel="stylesheet" href="/onmate-interiors.css?v=3"><link rel="stylesheet" href="/onmate-depth.css?v=6">${directory}<!-- /ONMATE INNER SKIN -->`;
  return html.replace('<html','<html data-om-inner').replace('</head>',links+'</head>').replace(/(<body\b[^>]*class=")([^"]*)(")/,`$1$2 om-inner$3 data-om-family="${family(route)}"`);
 }

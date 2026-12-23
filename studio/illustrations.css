@@ -1,0 +1,95 @@
+/* Keep ink plates on their page background. The text hit areas stay outside the artwork. */
+#onmate-identity .abx-hero .hero-atlas {
+  --atlas-label:var(--ink);
+  --atlas-metal:var(--signal);
+  --atlas-rule:var(--rule);
+  padding:12px 0;
+  background:var(--panel);
+}
+#onmate-identity .hero-atlas .atlas-weave {
+  width:88%;
+  mask-image:none;
+  filter:var(--art-filter);
+  mix-blend-mode:var(--art-blend);
+}
+#onmate-identity .hero-atlas .atlas-pin {
+  --leader:clamp(18px,3vw,48px);
+  padding:0 6px;
+  font-weight:500;
+}
+#onmate-identity .hero-atlas .atlas-pin span {
+  padding:4px 0;
+  text-decoration:none;
+  background:var(--panel);
+}
+#onmate-identity .hero-atlas .atlas-pin:hover span {text-decoration:underline;}
+#onmate-identity .hero-atlas :is(.pin-ne,.pin-se) {right:0;}
+#onmate-identity .hero-atlas :is(.pin-nw,.pin-sw) {left:0;}
+#onmate-identity .abx-hero .hero-atlas {
+  --ink:var(--studio-type);
+  --signal:var(--foil);
+  --panel:var(--plate-night);
+}
+#onmate-identity .abx-hero .atlas-weave,
+#onmate-identity #lo-trinh #pu-process-title::after {
+  mix-blend-mode:screen;
+  filter:invert(1) hue-rotate(180deg) saturate(.65) brightness(1.45);
+}
+#onmate-identity .abx-hero .atlas-weave {width:93%;}
+#onmate-identity #lo-trinh #pu-process-title::after {
+  background:url('/studio/ink/connect-small.webp') center / contain no-repeat;
+  mask-image:none;
+  aspect-ratio:1.86;
+}
+#onmate-identity .ct-connect .ct-art {background:var(--panel);isolation:isolate;}
+#onmate-identity .ct-connect .ct-art::before {
+  inset:6%;
+  background:url('/studio/ink/flight.webp') center / contain no-repeat;
+  mix-blend-mode:var(--art-blend);
+  filter:var(--art-filter);
+}
+#onmate-identity :is(.abx-hero,.sw-copy,.pj-copy,.has-work>.hero-copy,.ah-copy,.po-head,.library-intro) {
+  --action-hover:#d9e6ff;
+}
+#onmate-identity .work-viewer .work-reel button span {color:inherit;}
+#onmate-identity .work-caption .work-enlarge:hover:enabled {color:var(--foil);}
+#onmate-identity .work-picture > img {object-fit:contain;}
+#onmate-identity .work-viewer .work-paging button {text-align:center;}
+#onmate-identity #buong-lai .c2-earth,
+#onmate-identity #buong-lai .c2-orb {
+  filter:sepia(1) hue-rotate(185deg) saturate(3) contrast(1.08);
+}
+#onmate-identity #buong-lai .c2-card::after {content:none;}
+#onmate-identity #buong-lai .c2-arrow {box-shadow:none;}
+#onmate-identity #buong-lai .c2-go {border-radius:var(--corner);}
+#onmate-identity .home-utilities {align-items:center;}
+
+@media (width <= 740px) {
+  #onmate-identity .abx-hero .hero-atlas {padding:36px 0;}
+  #onmate-identity .hero-atlas .atlas-pin {--leader:18px;font-size:13px;}
+  #onmate-identity .hero-atlas :is(.pin-ne,.pin-nw) {top:0;}
+  #onmate-identity .hero-atlas :is(.pin-se,.pin-sw) {bottom:0;}
+}
+
+#onmate-identity :is(#vi-sao,#svc-library) .hero-atlas {
+  container-type:inline-size;
+  grid-template-columns:minmax(0,1fr);
+  padding:0;
+}
+#onmate-identity .hero-atlas .atlas-product {display:block; width:100%; height:auto;}
+#onmate-identity #svc-library .hero-atlas {row-gap:clamp(8px,1vw,16px);}
+#onmate-identity #svc-library .atlas-product {max-width:500px;}
+#onmate-identity :is(#vi-sao,#svc-library) .atlas-links {
+  display:flex; align-items:center; justify-content:space-evenly; width:100%;
+}
+#onmate-identity :is(#vi-sao,#svc-library) .atlas-links a {
+  display:inline-flex; align-items:center; gap:6px; min-height:44px;
+  color:var(--ink); font:500 14px/1.5 var(--type); text-decoration:none;
+}
+#onmate-identity :is(#vi-sao,#svc-library) .atlas-links a::after {content:"↗"; color:var(--signal); font-size:12px;}
+#onmate-identity :is(#vi-sao,#svc-library) .atlas-links a:is(:hover,:focus-visible) {
+  color:var(--signal); text-decoration:underline; text-underline-offset:4px;
+}
+@container (width < 420px) {
+  #onmate-identity :is(#vi-sao,#svc-library) .atlas-links {display:grid; grid-template-columns:auto auto;}
+}

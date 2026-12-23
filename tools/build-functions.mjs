@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import {fileURLToPath} from 'node:url';
 import {spawnSync} from 'node:child_process';
 
 // Preserve upstream cryptography byte-for-byte; Workers requires WASM to be
@@ -27,4 +28,8 @@ export function buildFunctions(root,output){
  fs.writeFileSync(path.join(directory,'cms.js'),compiled.replaceAll('from "@serenity-kit/opaque"','from "./opaque.js"'));
  prepareOpaque(root,directory,path.join(output,'admin'));
  fs.writeFileSync(entry,"export {default} from './cms.js';\n");
+}
+
+if (process.argv[2] === '--compile' && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  buildFunctions(path.resolve(import.meta.dirname,'..'), process.env.ONMATE_OUTPUT_DIR);
 }

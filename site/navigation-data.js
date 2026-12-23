@@ -529,84 +529,6 @@ export const services = [
     ]
   },
   {
-    "title": "Đào tạo Digital Marketing",
-    "slug": "dao-tao-digital-marketing",
-    "href": "/dich-vu/dao-tao-digital-marketing/",
-    "preview": [
-      1,
-      2,
-      4,
-      9
-    ],
-    "children": [
-      {
-        "title": "Digital Marketing tổng thể",
-        "slug": "digital-marketing-tong-the",
-        "href": "/dich-vu/dao-tao-digital-marketing/digital-marketing-tong-the/"
-      },
-      {
-        "title": "Google Ads",
-        "slug": "google-ads",
-        "href": "/dich-vu/dao-tao-digital-marketing/google-ads/"
-      },
-      {
-        "title": "Facebook Ads",
-        "slug": "facebook-ads",
-        "href": "/dich-vu/dao-tao-digital-marketing/facebook-ads/"
-      },
-      {
-        "title": "TikTok Ads",
-        "slug": "tiktok-ads",
-        "href": "/dich-vu/dao-tao-digital-marketing/tiktok-ads/"
-      },
-      {
-        "title": "SEO",
-        "slug": "seo",
-        "href": "/dich-vu/dao-tao-digital-marketing/seo/"
-      },
-      {
-        "title": "Content Marketing",
-        "slug": "content-marketing",
-        "href": "/dich-vu/dao-tao-digital-marketing/content-marketing/"
-      },
-      {
-        "title": "Social Media Marketing",
-        "slug": "social-media-marketing",
-        "href": "/dich-vu/dao-tao-digital-marketing/social-media-marketing/"
-      },
-      {
-        "title": "Website Marketing",
-        "slug": "website-marketing",
-        "href": "/dich-vu/dao-tao-digital-marketing/website-marketing/"
-      },
-      {
-        "title": "GA4 & Tracking",
-        "slug": "ga4-tracking",
-        "href": "/dich-vu/dao-tao-digital-marketing/ga4-tracking/"
-      },
-      {
-        "title": "AI Marketing",
-        "slug": "ai-marketing",
-        "href": "/dich-vu/dao-tao-digital-marketing/ai-marketing/"
-      },
-      {
-        "title": "Automation",
-        "slug": "automation",
-        "href": "/dich-vu/dao-tao-digital-marketing/automation/"
-      },
-      {
-        "title": "Marketing thực chiến cho doanh nghiệp",
-        "slug": "marketing-thuc-chien-cho-doanh-nghiep",
-        "href": "/dich-vu/dao-tao-digital-marketing/marketing-thuc-chien-cho-doanh-nghiep/"
-      },
-      {
-        "title": "Đào tạo đội ngũ Marketing nội bộ",
-        "slug": "dao-tao-doi-ngu-marketing-noi-bo",
-        "href": "/dich-vu/dao-tao-digital-marketing/dao-tao-doi-ngu-marketing-noi-bo/"
-      }
-    ]
-  },
-  {
     "title": "CRM & Quản lý khách hàng",
     "slug": "crm-quan-ly-khach-hang",
     "href": "/dich-vu/crm-quan-ly-khach-hang/",
@@ -660,15 +582,13 @@ export const services = [
         "title": "Chuyển dữ liệu sang CRM",
         "slug": "chuyen-du-lieu-sang-crm",
         "href": "/dich-vu/crm-quan-ly-khach-hang/chuyen-du-lieu-sang-crm/"
-      },
-      {
-        "title": "Đào tạo & vận hành CRM",
-        "slug": "dao-tao-van-hanh-crm",
-        "href": "/dich-vu/crm-quan-ly-khach-hang/dao-tao-van-hanh-crm/"
       }
     ]
   }
 ];
+// Retain the original catalogue for existing examples and bookmarked pages.
+export const offeredServices = services.filter(group => group.slug !== 'thuong-mai-dien-tu');
+
 export const mainNavigation = [
   {
     "title": "Trang chủ",
@@ -679,12 +599,12 @@ export const mainNavigation = [
     "href": "/gioi-thieu/"
   },
   {
-    "title": "Dự án",
-    "href": "/du-an/"
+    "title": "Trọn gói",
+    "href": "/tron-goi/"
   },
   {
-    "title": "Hành trình khách hàng",
-    "href": "/hanh-trinh/"
+    "title": "Dự án",
+    "href": "/du-an/"
   },
   {
     "title": "Phần mềm",

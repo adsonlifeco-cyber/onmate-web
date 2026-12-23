@@ -18,8 +18,9 @@ export function blogIndexPage() {
 }
 export function articlePage(article, index) {
   const accent = accentOf(article);
-  const group = serviceBySlug[article.categoryId] || {headline:article.category,scope:[]};
-  const nav = navGroup(article.categoryId) || {title:article.category};
+  const service = article.categoryId === 'thuong-mai-dien-tu' ? 'website-landing-page' : article.categoryId;
+  const group = serviceBySlug[service] || {headline:article.category,scope:[]};
+  const nav = navGroup(service) || {title:article.category};
   const newer = articles[index - 1];
   const older = articles[index + 1];
   const toc = article.sections.map(([heading], i) => `<a href="#muc-${i + 1}">${esc(heading)}</a>`).join('');
@@ -34,7 +35,7 @@ ${crumbs([['Trang chủ', '/'], ['Blog', '/blog/'], [article.title]])}
 <p class="kicker">${esc(article.category)}</p><h1 id="page-title">${esc(article.title)}</h1><p class="lead">${esc(article.excerpt)}</p>
 <div class="art-meta"><span>${ico('cal')}<time datetime="${article.date}">${dateVi(article.date)}</time></span><span>${ico('clock')}${readingMinutes(article)} phút đọc</span><span>${ico('book')}${esc(article.category)}</span></div>
 </div>
-<figure class="ah-cover" role="img" aria-label="${esc(article.coverAlt)}">${journalArt(article)}</figure>
+<figure class="ah-cover" role="img" aria-label="${esc(article.coverAlt)}">${journalArt(article, true)}</figure>
 </div></div></section>
 
 <section class="jr-reading" data-accent="${accent}"><div class="wrap art-layout">
@@ -42,12 +43,12 @@ ${crumbs([['Trang chủ', '/'], ['Blog', '/blog/'], [article.title]])}
 <article class="prose">
 ${sections}
 <aside class="takeaway" aria-labelledby="note-title"><span class="rc-badge">${ico('info')}</span><div><h2 id="note-title">Lưu ý khi đọc</h2><p>Các ví dụ trong bài mang tính minh họa để giải thích khái niệm. Chúng không phải kết quả của một dự án hay khách hàng cụ thể, và con số thực tế sẽ khác nhau tùy ngành, dữ liệu và nguồn lực của từng doanh nghiệp.</p></div></aside>
-<aside class="svc-card" aria-labelledby="svc-title"><p class="kicker">Nhóm dịch vụ liên quan</p><h2 id="svc-title">${esc(nav.title)}</h2><p>${esc(group.headline)}</p>${list(group.scope.slice(0, 3))}<div class="ctas"><a class="btn btn-cyan" href="${article.service}">Xem ${esc(article.serviceName)} <b aria-hidden="true">→</b></a><a class="btn btn-ghost" href="#tu-van">Nhận tư vấn <b aria-hidden="true">↓</b></a></div></aside>
+<aside class="svc-card" aria-labelledby="svc-title"><p class="kicker">Nhóm dịch vụ liên quan</p><h2 id="svc-title">${esc(nav.title)}</h2><p>${esc(group.headline)}</p>${list(group.scope.slice(0, 3))}<div class="ctas"><a class="btn btn-cyan" href="${nav.href || article.service}">Xem ${esc(nav.title)} <b aria-hidden="true">→</b></a><a class="btn btn-ghost" href="#tu-van">Nhận tư vấn <b aria-hidden="true">↓</b></a></div></aside>
 <nav class="art-next" aria-label="Bài viết khác">${step(newer, 'Bài mới hơn', 'is-prev')}${step(older, 'Bài cũ hơn', 'is-next')}</nav>
 </article>
 </div></section>
 
-${leadSection(article.categoryId, 'bai-viet')}`;
+${leadSection(service, 'bai-viet')}`;
 
   return shell({
     title: `${article.title} | ONMATE`,

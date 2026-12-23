@@ -1,0 +1,7 @@
+{% if offer %}
+<a class="st-related" href="{{ offer.href }}">
+  <span class="st-related-name">{{ offer.title }} <span aria-hidden="true">↗</span></span>
+  {% if offer.amount %}<span class="st-related-price">{{ offer.amount }}</span>{% endif %}
+  {% if offer.note %}<span class="st-related-note">{{ offer.note }}</span>{% endif %}
+</a>
+{% endif %}

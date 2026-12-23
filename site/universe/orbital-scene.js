@@ -19,7 +19,7 @@ const WORLDS = [
   ['social-media',[.15,-2.15,.8],.90,'/assets/earth.jpg',0xffffff,0x50bdff],
   ['du-lieu-phan-tich',[2.75,-1.25,-1.1],.68,'/assets/solar/neptune.jpg',0xc0dcff,0x99b4ff],
 ];
-const VALID = new Set([...WORLDS.map(x=>x[0]),'seo','tu-van-chien-luoc','dao-tao-digital-marketing','crm-quan-ly-khach-hang']);
+const VALID = new Set([...WORLDS.map(x=>x[0]),'seo','tu-van-chien-luoc','crm-quan-ly-khach-hang']);
 
 export async function createUniverse({container,onSelect,onReady,onError,onProject,onFocusProject}={}) {
   if (!container) throw new Error('ONMATE needs a scene container.');

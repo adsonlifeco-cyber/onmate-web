@@ -1,0 +1,105 @@
+#onmate-identity.work-ready #main {background:var(--ground);isolation:isolate;}
+#onmate-identity.work-ready #gateway {
+ display:block; position:relative; height:auto; min-height:0; max-height:none; padding:var(--nav-space) 0 0; margin:0;
+ background:var(--ground)!important; color:var(--ink); overflow:visible;
+}
+#onmate-identity #gateway>.pu-hero-shade,#onmate-identity #main .om-home-crystal {display:none!important;}
+#onmate-identity.work-ready #gateway>.pu-wrap {
+ display:block; position:relative; inset:auto; width:100%;max-width:none;height:auto;min-height:0;margin:0;
+ padding:clamp(30px,4vw,62px) var(--inset) clamp(28px,3vw,52px); pointer-events:auto;box-sizing:border-box;--focus:var(--studio-highlight);
+ background:linear-gradient(90deg,rgba(2,12,32,.68) 0%,rgba(2,12,32,.45) 36%,transparent 59%),url('/identity/art/optics-wide.webp') center center/cover no-repeat var(--photo-ground);
+}
+#onmate-identity.work-ready #gateway .pu-hero-copy {width:100%;max-width:55%;margin:0;padding:0;}
+#onmate-identity #gateway .pu-eyebrow {color:#b9cdd6;background:transparent;text-shadow:none;letter-spacing:.08em;font:500 12px/1.5 var(--type);}
+#onmate-identity #gateway h1 {font:600 clamp(48px,5.25vw,90px)/1.075 var(--type);letter-spacing:-.053em;margin:14px 0 16px;text-align:left;color:var(--studio-type);text-shadow:none;max-width:100%;}
+#onmate-identity #gateway .pu-lead {font:400 clamp(15px,1.18vw,18px)/1.65 var(--type);color:var(--studio-secondary);max-width:47ch;text-shadow:none;margin:0 0 18px;}
+#onmate-identity #gateway .pu-link {display:inline-flex;align-items:center;min-height:44px;color:var(--studio-type);text-decoration:underline;text-underline-offset:5px;}
+#onmate-identity #gateway .pu-btn-primary {color:var(--studio)!important;background:var(--studio-type)!important;border-color:var(--studio-type);}
+#onmate-identity .work-home {box-sizing:border-box;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);align-items:start;gap:clamp(28px,6vw,100px);padding:clamp(30px,4vw,64px) var(--inset);border-block:1px solid var(--rule);background:var(--ground);position:relative;}
+#onmate-identity .work-directory h2 {font:500 clamp(30px,3.6vw,58px)/1.15 var(--type);letter-spacing:-.055em;color:var(--ink);margin:0 0 26px;text-wrap:balance;}
+#onmate-identity .work-options {display:grid;border-top:1px solid var(--rule);}
+#onmate-identity .work-options button {appearance:none;display:flex;align-items:center;justify-content:space-between;gap:12px;background:none;color:var(--secondary);font:500 clamp(15px,1.28vw,21px)/1.45 var(--type);min-height:54px;border:0;border-bottom:1px solid var(--rule);border-radius:0;text-align:left;cursor:pointer;padding:8px 4px;}
+#onmate-identity .work-options button:hover {color:var(--ink);}
+#onmate-identity .work-options button[aria-pressed=true] {color:var(--signal);border-bottom-color:var(--action);}
+#onmate-identity .work-options button[aria-pressed=true]::after {content:'→';font-size:22px;}
+#onmate-identity .home-utilities {display:flex;align-items:start;flex-wrap:wrap;gap:12px 22px;padding:14px var(--inset);background:var(--panel);}
+#onmate-identity #gateway .pu-hero-bottom {position:relative;inset:auto;width:auto;max-width:100%;margin:0;min-height:0;}
+#onmate-identity #gateway .pu-scrollcue {position:relative;inset:auto;align-items:center;justify-content:start;color:var(--ink);margin-top:10px;}
+#onmate-identity #main>:is(.pu-trust,.pu-explore,.pu-process,.pu-blog,.pu-home-faq,.pu-contact) {background:var(--ground)!important;color:var(--ink);border-block:1px solid var(--rule);}
+#onmate-identity #main>:is(.pu-explore,.pu-process,.pu-blog,.pu-home-faq,.pu-contact) {padding-block:var(--rhythm);}
+#onmate-identity #main>:is(.pu-section,.pu-trust)::before,#onmate-identity #main>:is(.pu-section,.pu-trust)::after {background:none;pointer-events:none;}
+#onmate-identity #main .pu-wrap {max-width:calc(var(--measure) + 2 * var(--gutter));}
+#onmate-identity #main :is(.pu-explore-heading,.pu-mission-copy,.pu-process,.pu-blog-head,.pu-home-faq,.pu-contact-copy) h2,#onmate-identity #main .pu-cinema-heading h3 {font:500 var(--subheading)/1.16 var(--type);color:var(--ink);letter-spacing:-.05em;text-shadow:none;text-wrap:balance;}
+#onmate-identity #main :is(.pu-mission-copy,.pu-blog-head,.pu-contact-copy) h2 :is(em,span) {font:inherit;background:none;color:var(--signal);-webkit-text-fill-color:currentColor;}
+#onmate-identity #main :is(.pu-mission-copy,.pu-explore-heading,.pu-blog-intro,.pu-contact-copy)>p:not(.pu-eyebrow),#onmate-identity #main .pu-cinema-heading>p {color:var(--secondary);font:400 clamp(16px,1.2vw,19px)/1.65 var(--type);}
+#onmate-identity #doi-tac {padding-block:28px;}
+#onmate-identity #doi-tac .pu-logo-row {display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:2px;}
+#onmate-identity #doi-tac .pu-logo-row>span {border-radius:0;background:#f1f3f4;padding:8px;}
+#onmate-identity #doi-tac .pu-logo-row>span.is-dark {background:#262d31;}
+#onmate-identity #vi-sao .pu-mission-intro {padding:var(--rhythm) var(--inset);background:var(--panel);min-height:0;}
+#onmate-identity #vi-sao .pu-mission-intro>.pu-wrap {display:grid;grid-template-columns:1fr 1fr;gap:28px clamp(28px,6vw,92px);align-items:start;min-height:0;padding:0;}
+#onmate-identity #vi-sao .pu-mission-copy {position:relative;inset:auto;width:100%;padding:0;margin:0;}
+
+#onmate-identity .home-claim h2 {font:500 clamp(36px,4vw,64px)/1.15 var(--type);letter-spacing:-.055em;color:var(--ink);margin:0 0 18px;}
+#onmate-identity .home-claim h2 span {display:block;color:var(--signal);font:inherit;}
+#onmate-identity .home-claim .pu-hero-assurance {color:var(--secondary);}
+#onmate-identity #vi-sao .pu-cinema-wrap {background:var(--ground);padding-block:var(--rhythm);}
+#onmate-identity #phim-marketing {background:var(--panel);border-color:var(--rule);border-radius:var(--corner);box-shadow:none;}
+#onmate-identity #phim-marketing :is(.pu-cinema-guide,.pu-cinema-screen,button) {border-radius:var(--corner);}
+#onmate-identity #chon-huong .pu-explorer-grid {display:flex;flex-direction:column;align-items:stretch;gap:18px;}
+#onmate-identity #chon-huong .pu-service-console {position:relative;display:grid;grid-template-columns:minmax(0,.6fr) minmax(0,1fr);align-items:start;gap:clamp(18px,4vw,70px);width:100%;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;}
+#onmate-identity #chon-huong .pu-service-console::before {content:none;}
+#onmate-identity #chon-huong .pu-service-console>.pu-anchor {position:absolute;inset:0 auto auto 0;width:1px;height:1px;}
+#onmate-identity #chon-huong .pu-service-tabs {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;background:transparent;padding:0;max-height:none;overflow:visible;border-top:1px solid var(--rule);grid-column:1;grid-row:1;}
+#onmate-identity #chon-huong .pu-service-tabs button {display:flex; flex-direction:row; align-items:center; text-align:left;padding:12px;min-height:44px;white-space:normal;background:var(--ground);color:var(--ink);font:500 15px/1.5 var(--type);border:0;border-bottom:1px solid var(--rule);border-radius:0;}
+#onmate-identity #chon-huong .pu-service-tabs button[aria-selected=true] {background:var(--signal);color:var(--signal-ink);}
+#onmate-identity #chon-huong .pu-service-panel:not([hidden]) {display:block;min-width:0;width:100%;grid-column:2;grid-row:1;padding:clamp(18px,3vw,40px);background:var(--panel);border-radius:var(--corner);}
+#onmate-identity #chon-huong .pu-service-panel[hidden] {display:none;}
+#onmate-identity #chon-huong .pu-service-panel::before {content:none;}
+#onmate-identity #chon-huong .pu-service-panel h3 {font:500 clamp(26px,3vw,36px)/1.2 var(--display); color:var(--ink);}
+#onmate-identity #chon-huong .pu-service-panel .pu-service-description {font:400 16px/1.6 var(--type); margin:12px 0 16px; color:var(--secondary);}
+#onmate-identity #chon-huong .pu-featured {gap:0; border-top:1px solid var(--rule);}
+#onmate-identity #chon-huong .pu-featured a {background:transparent; color:var(--ink); border:0; border-bottom:1px solid var(--rule); border-radius:0; min-height:46px; padding-inline:0; font:500 15px/1.45 var(--type);}
+#onmate-identity #chon-huong .pu-featured a:hover {color:var(--signal); background:var(--raised);}
+#onmate-identity #chon-huong .pu-featured a span {color:var(--signal);}
+#onmate-identity #chon-huong .pu-service-panel .pu-panel-actions {flex-wrap:wrap; gap:8px 20px; margin-top:20px;}
+#onmate-identity #chon-huong .pu-panel-actions :is(.pu-btn,.pu-link) {font-size:14px; min-height:44px; display:inline-flex; align-items:center;}
+#onmate-identity #lo-trinh .pu-process-list {gap:0;}
+#onmate-identity #lo-trinh .pu-process-list::before,#onmate-identity #lo-trinh li::after {content:none;}
+#onmate-identity #lo-trinh .pu-process-list>li {padding:20px 16px;background:transparent;border:0;border-top:2px solid var(--rule);border-radius:0;box-shadow:none;}
+#onmate-identity #lo-trinh .pu-process-list>li>span {color:var(--signal);}
+#onmate-identity #kien-thuc .pu-post {background:var(--panel);border:1px solid var(--rule);border-radius:var(--corner);box-shadow:none;}
+#onmate-identity #hoi-dap summary {min-height:44px;color:var(--ink);}
+#onmate-identity #tu-van .pu-contact-art {opacity:.15;pointer-events:none;}
+#onmate-identity #tu-van .pu-contact-form {background:var(--panel);border-radius:var(--corner);border-color:var(--rule);box-shadow:none;}
+@media(max-width:850px){
+ #onmate-identity .work-home {grid-template-columns:1fr;gap:18px;}
+ #onmate-identity .work-options {grid-template-columns:repeat(4,1fr);}
+ #onmate-identity .work-options button {font-size:14px;padding:8px;line-height:1.4;}
+ #onmate-identity .work-directory h2 {margin-bottom:16px;}
+ #onmate-identity #gateway .pu-hero-copy {max-width:70%;}
+ #onmate-identity #doi-tac .pu-logo-row {grid-template-columns:repeat(4,minmax(0,1fr));}
+}
+@media(max-width:600px){
+ #onmate-identity.work-ready #gateway>.pu-wrap {background-image:none;padding-block:30px 24px;}
+ #onmate-identity.work-ready #gateway .pu-hero-copy {max-width:100%;}
+ #onmate-identity #gateway h1 {font-size:clamp(38px,9.4vw,54px);}
+ #onmate-identity #gateway .pu-lead {max-width:37ch;font-size:15px;}
+ #onmate-identity .work-options {grid-template-columns:1fr 1fr;}
+ #onmate-identity .work-options button {min-height:48px;}
+ #onmate-identity #vi-sao .pu-mission-intro>.pu-wrap {grid-template-columns:1fr;}
+ #onmate-identity .home-utilities {flex-direction:column;}
+}
+
+@media (760px < width <= 1100px) {
+  #onmate-identity #chon-huong .pu-service-tabs {grid-template-columns:minmax(0,1fr);}
+  #onmate-identity #chon-huong .pu-service-tabs button {font-size:14px; padding:9px 12px;}
+}
+@media (max-width:760px) {
+  #onmate-identity #chon-huong .pu-service-console {display:block;}
+  #onmate-identity #chon-huong .pu-service-tabs button {font-size:13px; padding:8px;}
+  #onmate-identity #chon-huong .pu-service-panel:not([hidden]) {margin-top:14px;}
+}
+@media (max-width:360px) {
+  #onmate-identity #chon-huong .pu-service-tabs button {padding-inline:6px; gap:6px;}
+}

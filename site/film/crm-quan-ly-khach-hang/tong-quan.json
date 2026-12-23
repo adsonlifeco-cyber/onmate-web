@@ -1,0 +1,263 @@
+{
+  "title": "Quản lý khách hàng",
+  "summary": "Tập trung thông tin khách, giao việc và theo dõi từng cơ hội bán hàng.",
+  "scenes": [
+    {
+      "type": "overview",
+      "d": 21,
+      "ch": "Hai người cùng gọi lại",
+      "points": [
+        {"at": 0, "text": "Sáng · Fanpage"},
+        {"at": 3, "text": "Trưa · Website"},
+        {"at": 6, "text": "Chiều · Hai cuộc gọi"}
+      ],
+      "captions": [
+        {"at": 0, "text": "Sáng nay, chị Mai hỏi giá qua Fanpage."},
+        {"at": 3.5, "text": "Buổi trưa, chị để lại số điện thoại trên website."},
+        {"at": 7.6, "text": "Chiều đến, hai nhân viên cùng gọi mà chẳng ai biết chị đã nhận báo giá."},
+        {"at": 14, "text": "Làm sao để cả đội biết ai đang chăm sóc chị Mai và lần tới cần làm gì?"}
+      ],
+      "screen": {
+        "kind": "schedule",
+        "source": "Chị Mai · Dòng thời gian",
+        "title": "Hai yêu cầu cùng một người",
+        "rows": [
+          ["08:15", "Hỏi giá trên Fanpage", "An"],
+          ["12:20", "Gửi số qua website", "Lan"],
+          ["14:00", "Cùng gọi lại", "An và Lan"]
+        ]
+      }
+    },
+    {
+      "type": "overview",
+      "d": 21,
+      "ch": "Một hồ sơ khách hàng",
+      "points": [
+        {"at": 0, "text": "Nhu cầu"},
+        {"at": 5, "text": "Lịch sử và báo giá"},
+        {"at": 9, "text": "Lịch liên hệ tiếp theo"}
+      ],
+      "captions": [
+        {"at": 0, "text": "CRM là phần mềm quản lý khách hàng."},
+        {"at": 3.9, "text": "Một hồ sơ có thể lưu nhu cầu, lịch sử trao đổi,"},
+        {"at": 8.6, "text": "báo giá đã gửi và ngày cần liên hệ lại."},
+        {"at": 12.6, "text": "Khi đồng nghiệp tiếp quản, họ biết ngay khách đang quan tâm sản phẩm nào"},
+        {"at": 18.3, "text": "và đã được hẹn điều gì."}
+      ],
+      "screen": {
+        "kind": "record",
+        "source": "CRM · Người phụ trách Lan",
+        "title": "Chị Mai",
+        "rows": [
+          ["Nhu cầu", "Tư vấn gói website"],
+          ["Báo giá", "Đã gửi lúc 09:30"],
+          ["Gọi lại", "Thứ năm · 10:00"]
+        ],
+        "note": "Một đầu mối liên hệ · Lan",
+        "photo": "adviser"
+      }
+    },
+    {
+      "type": "overview",
+      "d": 23,
+      "ch": "Các bước bán hàng",
+      "points": [
+        {"at": 0, "text": "Tiếp nhận"},
+        {"at": 11, "text": "Tư vấn và báo giá"},
+        {"at": 14, "text": "Chốt đơn"}
+      ],
+      "captions": [
+        {"at": 0, "text": "Trước khi chọn phần mềm, ONMATE cùng đội bán hàng vẽ lại quy trình thực tế."},
+        {"at": 6.4, "text": "Một cửa hàng có thể chỉ cần bốn giai đoạn,"},
+        {"at": 10.9, "text": "từ tiếp nhận, tư vấn, gửi báo giá đến chốt đơn."},
+        {"at": 15.1, "text": "Với doanh nghiệp làm dự án, có thể cần thêm bước khảo sát,"},
+        {"at": 20.1, "text": "duyệt phương án và ký hợp đồng."}
+      ],
+      "screen": {
+        "kind": "schedule",
+        "source": "Quy trình bán hàng · Cửa hàng",
+        "title": "Tiến độ từng khách",
+        "rows": [
+          ["Tiếp nhận", "Anh Minh", "Chờ gọi"],
+          ["Báo giá", "Chị Mai", "Đã gửi"],
+          ["Chốt đơn", "Chị Hà", "Đã mua"]
+        ]
+      }
+    },
+    {
+      "type": "overview",
+      "d": 25,
+      "ch": "Chọn phần mềm CRM",
+      "points": [
+        {
+          "at": 0,
+          "text": "Bitrix24 và HubSpot",
+          "screen": {
+            "kind": "compare",
+            "source": "Chọn CRM · Danh sách thử",
+            "title": "Phần mềm cần đánh giá",
+            "columns": ["Phần mềm", "Người dùng", "Kết nối"],
+            "rows": [
+              ["Bitrix24", "8", "Website"],
+              ["HubSpot", "8", "Website"]
+            ]
+          }
+        },
+        {
+          "at": 9,
+          "text": "Chi phí và tính năng",
+          "screen": {
+            "kind": "record",
+            "source": "Tiêu chí · Đội 8 người",
+            "title": "So sánh chi phí",
+            "rows": [
+              ["Bản quyền", "Theo gói"],
+              ["Kết nối", "Website và email"],
+              ["Đào tạo", "Theo số buổi"]
+            ],
+            "note": "Đối chiếu tổng chi phí năm đầu"
+          }
+        },
+        {
+          "at": 14,
+          "text": "Dùng thử quy trình",
+          "screen": {
+            "kind": "schedule",
+            "source": "Tài khoản thử · Chị Mai",
+            "title": "Bài thử cho nhân viên",
+            "rows": [
+              ["Bước 1", "Nhận yêu cầu", "Website"],
+              ["Bước 2", "Gửi báo giá", "Lan"],
+              ["Bước 3", "Đặt lời nhắc", "Thứ năm"]
+            ]
+          }
+        }
+      ],
+      "captions": [
+        {"at": 0, "text": "Từ đó, chúng tôi cùng bạn đánh giá các lựa chọn như Bitrix24 và HubSpot"},
+        {"at": 6.2, "text": "theo số người dùng, kênh cần kết nối, chi phí và tính năng của từng gói."},
+        {"at": 12.7, "text": "Bạn có thể thử một tình huống bán hàng quen thuộc để biết nhân viên có dễ dùng"},
+        {"at": 19.9, "text": "và quản lý có xem được thông tin cần thiết hay không."}
+      ]
+    },
+    {
+      "type": "overview",
+      "d": 27,
+      "ch": "Khi chuyển dữ liệu",
+      "points": [
+        {
+          "at": 0,
+          "text": "Kiểm tra trùng",
+          "screen": {
+            "kind": "compare",
+            "source": "Kiểm tra dữ liệu · CRM",
+            "title": "Hai yêu cầu tư vấn",
+            "columns": ["Nguồn", "Tên", "Báo giá"],
+            "rows": [
+              ["Fanpage", "Chị Mai", "Đã gửi"],
+              ["Website", "Mai", "Chưa rõ"]
+            ]
+          }
+        },
+        {
+          "at": 10,
+          "text": "Đối chiếu số liên hệ",
+          "screen": {
+            "kind": "record",
+            "source": "So khớp · Chị Mai",
+            "title": "Kiểm tra trước khi gộp",
+            "rows": [
+              ["Fanpage", "09•• ••• 825"],
+              ["Website", "09•• ••• 825"],
+              ["Phụ trách", "Lan xác minh"]
+            ],
+            "note": "Chờ nhân viên xác nhận"
+          }
+        },
+        {
+          "at": 20,
+          "text": "Giao một người gọi lại",
+          "screen": {
+            "kind": "record",
+            "source": "CRM · Đã đối chiếu",
+            "title": "Chị Mai",
+            "rows": [
+              ["Nguồn", "Fanpage và web"],
+              ["Báo giá", "Đã gửi"],
+              ["Gọi lại", "Lan · Thứ năm"]
+            ],
+            "note": "Một lời nhắc gọi lại",
+            "photo": "adviser"
+          }
+        }
+      ],
+      "captions": [
+        {"at": 0, "text": "Khi triển khai, ONMATE chuẩn hóa dữ liệu cũ, kiểm tra hồ sơ trùng,"},
+        {"at": 5.8, "text": "phân quyền và kết nối các kênh đã thống nhất."},
+        {"at": 9.5, "text": "Quay lại câu chuyện của chị Mai, nếu hai yêu cầu có cùng số điện thoại,"},
+        {"at": 15.8, "text": "nhân viên có thể đối chiếu trước khi gộp."},
+        {"at": 19.3, "text": "Cả đội thấy chị đã nhận báo giá."},
+        {"at": 22.4, "text": "Chỉ người phụ trách nhận lời nhắc gọi lại vào ngày chị chọn."}
+      ]
+    },
+    {
+      "type": "overview",
+      "d": 24,
+      "ch": "Bắt đầu ngày làm việc",
+      "points": [
+        {
+          "at": 0,
+          "text": "Khách cần liên hệ",
+          "screen": {
+            "kind": "schedule",
+            "source": "Hôm nay · Việc của Lan",
+            "title": "Lịch chăm sóc",
+            "rows": [
+              ["09:00", "Anh Minh", "Tư vấn"],
+              ["10:00", "Chị Mai", "Gọi lại"],
+              ["15:00", "Chị Hạnh", "Gửi giá"]
+            ]
+          }
+        },
+        {
+          "at": 6,
+          "text": "Báo giá thành đơn",
+          "screen": {
+            "kind": "report",
+            "source": "CRM · Đội bán hàng",
+            "title": "Từ tư vấn đến đơn hàng",
+            "rows": [
+              ["Tiếp nhận", "50", 100],
+              ["Đã gửi báo giá", "30", 60],
+              ["Đã chốt đơn", "12", 24]
+            ],
+            "note": "12 / 30 báo giá thành đơn"
+          }
+        },
+        {
+          "at": 10,
+          "text": "Việc còn chờ",
+          "screen": {
+            "kind": "record",
+            "source": "CRM · Quản lý công việc",
+            "title": "Việc đang chờ",
+            "rows": [
+              ["Chưa phân công", "3 khách"],
+              ["Đến hạn gọi", "5 khách"],
+              ["Chờ báo giá", "2 khách"]
+            ],
+            "note": "Ưu tiên · Phân công 3 khách mới"
+          }
+        }
+      ],
+      "captions": [
+        {"at": 0, "text": "Mỗi sáng, nhân viên thấy danh sách khách cần liên hệ."},
+        {"at": 4.2, "text": "Quản lý thấy bao nhiêu yêu cầu đang chờ,"},
+        {"at": 7.8, "text": "bao nhiêu báo giá thành đơn và khách thường dừng ở bước nào."},
+        {"at": 12.6, "text": "Để chọn cách triển khai, hãy cho ONMATE biết đội của bạn có bao nhiêu người,"},
+        {"at": 19, "text": "nhận khách từ đâu và đang quản lý bằng công cụ nào."}
+      ],
+      "contact": 12.6
+    }
+  ]
+}

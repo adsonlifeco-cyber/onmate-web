@@ -1,1 +1,319 @@
-{"title":"Dịch vụ SEO","kits":["seoov"],"ac":"#8ab4f8","scenes":[{"type":"title","d":5,"ch":"Mở đầu","title":"Dịch vụ SEO","kicker":"ONMATE · NHÓM DỊCH VỤ","cap":"Chọn dịch vụ theo vấn đề đang gặp, làm từng bước, đọc số liệu thật."},{"type":"situation","mock":"seoov.soSit","d":8,"ch":"Tình huống","lead":"Tình huống.","cap":"Ba tình huống thường gặp, mỗi tình huống bắt đầu từ vài dịch vụ.","note":"Dựng lại · dữ liệu mẫu; website của bạn sẽ khác.","callout":"Bắt đầu từ vấn đề, không từ tên dịch vụ","callAt":6.2},{"type":"journey","d":9,"ch":"Bức tranh","lead":"Bức tranh.","cap":"Một lượt tìm kiếm đi qua sáu chặng; SEO lo từng chặng.","tag":"Chặng nào nghẽn thì xử lý chặng đó","steps":[{"t":"Thu thập","s":"Google tìm thấy trang"},{"t":"Lập chỉ mục","s":"Google đọc và lưu trang"},{"t":"Hiển thị","s":"Trang khớp cụm từ khách gõ"},{"t":"Lượt nhấp","s":"Tiêu đề, mô tả rõ ràng"},{"t":"Liên hệ","s":"Gọi, nhắn, gửi biểu mẫu"},{"t":"Đo lường","s":"Search Console theo tháng"}]},{"type":"feature","mock":"seoov.soMap","d":10,"ch":"Mười ba dịch vụ","chip":"Mười ba dịch vụ","lead":"Mười ba dịch vụ.","cap":"Năm nhóm việc: bắt đầu, kỹ thuật, nội dung, uy tín, mô hình kinh doanh.","note":"Dựng lại · minh hoạ phạm vi; phạm vi cụ thể chốt sau khi xem website.","callout":"Chọn phần cần thiết sau khi xem website","callAt":7},{"type":"compare","d":11,"ch":"Chọn theo tình huống","chip":"Chọn theo tình huống","lead":"Chọn theo tình huống.","cap":"Mỗi tình huống bắt đầu từ vài dịch vụ, không cần chọn tất cả.","cols":[{"sub":"Chưa biết website vướng ở đâu","h":"Rà soát trước","items":["SEO Audit","Báo cáo hiện trạng","Danh sách việc ưu tiên"],"ch":["SEO Audit","Technical SEO"]},{"sub":"Khách tìm mà trang nói chưa rõ","h":"Làm rõ trang","items":["Tiêu đề và mô tả","Nội dung trả lời câu hỏi","Gắn đúng cụm từ"],"ch":["SEO Onpage","Content SEO"]},{"sub":"Cửa hàng muốn hiện trên bản đồ","h":"Bản đồ khu vực","items":["Hồ sơ doanh nghiệp","Giờ mở cửa, hình ảnh","Đánh giá của khách"],"ch":["Local SEO","Google Maps"]}]},{"type":"flow","d":9,"ch":"Cách làm","chip":"Cách làm","lead":"Cách làm.","cap":"Bốn bước, mỗi bước có bàn giao để doanh nghiệp duyệt.","tag":"Mỗi mốc có bàn giao rõ","nodes":[{"t":"Rà soát hiện trạng","s":"Báo cáo hiện trạng","out":["Thu thập, chỉ mục","Truy vấn hiện có"]},{"t":"Chọn phần việc","s":"Danh sách ưu tiên","out":["Ảnh hưởng tới khách","Độ khó của việc"]},{"t":"Sửa và viết","s":"Trang đã duyệt","out":["Lỗi kỹ thuật","Tiêu đề, nội dung"]},{"t":"Đo, rà soát lại","s":"Báo cáo theo tháng","out":["Việc kế tiếp","Lý do chọn việc"]}]},{"type":"metrics","d":8,"ch":"Đọc số liệu","chip":"Đọc số liệu","lead":"Đọc số liệu.","cap":"Số liệu là của website bạn; thay đổi đo theo tháng, không hứa thứ hạng.","note":"Ghi rõ hiện trạng và nguồn số liệu trước khi bắt đầu.","cols":["Phần việc","Theo dõi","Đọc thế nào"],"rows":[{"a":"Thu thập, chỉ mục","b":"Số trang đã lên Google","c":"Xem lý do trang chưa lên"},{"a":"Hiển thị, lượt nhấp","b":"Truy vấn, trang, lượt nhấp","c":"So với tháng trước"},{"a":"Liên hệ","b":"Gọi, nhắn, biểu mẫu","c":"Cần gắn đo lường mới đọc"}]},{"type":"checklist","d":7,"ch":"Cần chuẩn bị","chip":"Cần chuẩn bị","lead":"Cần chuẩn bị.","cap":"Quyền truy cập, thông tin gốc và người phụ trách duyệt.","head":"Bạn chuẩn bị","items":[{"t":"Quyền truy cập","s":"Website, Search Console, hồ sơ doanh nghiệp"},{"t":"Thông tin gốc","s":"Sản phẩm, giờ mở cửa, điều được nói"},{"t":"Người phụ trách","s":"Ai duyệt nội dung, ai sửa website"}]},{"type":"end","d":5,"ch":"Kết","title":"Dịch vụ SEO","kicker":"BƯỚC TIẾP THEO","cap":"Chọn từng dịch vụ hoặc trao đổi để cùng chọn việc nên làm trước."}]}
+{
+  "title": "SEO",
+  "summary": "Đưa người tìm kiếm đến đúng bài hướng dẫn, bảng giá hoặc trang đặt lịch.",
+  "scenes": [
+    {
+      "type": "overview",
+      "d": 27,
+      "ch": "Cùng một chiếc máy lạnh",
+      "points": [
+        {
+          "at": 0,
+          "text": "Vì sao chảy nước?",
+          "screen": {
+            "kind": "search",
+            "address": "Tìm kiếm",
+            "query": "máy lạnh chảy nước vì sao",
+            "results": [
+              {
+                "source": "điện lạnh · Hướng dẫn",
+                "title": "Máy lạnh chảy nước do đâu?",
+                "info": "Nhận biết dấu hiệu tắc đường thoát nước."
+              },
+              {
+                "source": "điện lạnh · Hỗ trợ",
+                "title": "Khi nào cần gọi kỹ thuật viên?",
+                "info": "Kiểm tra lịch sửa tại nhà."
+              }
+            ]
+          }
+        },
+        {
+          "at": 5,
+          "text": "Thợ sửa gần đây",
+          "screen": {
+            "kind": "search",
+            "address": "Tìm kiếm",
+            "query": "thợ sửa máy lạnh gần đây",
+            "results": [
+              {
+                "source": "Bảo Lộc · 1,2 km",
+                "title": "Điện lạnh An Tâm",
+                "info": "Mở cửa đến 18:00 · Nhận sửa tại nhà"
+              },
+              {
+                "source": "Bảo Lộc · 2,5 km",
+                "title": "Dịch vụ vệ sinh máy lạnh",
+                "info": "Báo giá và đặt lịch theo khu vực."
+              }
+            ]
+          }
+        },
+        {
+          "at": 10,
+          "text": "Hai nhu cầu tìm kiếm",
+          "screen": {
+            "kind": "compare",
+            "source": "SEO · Phân nhóm từ khóa",
+            "title": "Ý định tìm kiếm",
+            "columns": ["Truy vấn", "Nhu cầu", "Trang đến"],
+            "rows": [
+              ["Chảy nước", "Tìm hiểu", "Hướng dẫn"],
+              ["Thợ gần đây", "Cần thợ", "Đặt lịch"]
+            ]
+          }
+        }
+      ],
+      "captions": [
+        {"at": 0, "text": "Cùng một chiếc máy lạnh bị chảy nước,"},
+        {"at": 3, "text": "có người muốn biết vì sao, có người cần thợ đến ngay."},
+        {"at": 7.3, "text": "Hai người gõ hai câu khác nhau trên Google."},
+        {"at": 12.1, "text": "Nếu cả hai cùng vào trang chủ và phải tự tìm câu trả lời,"},
+        {"at": 17.5, "text": "doanh nghiệp có thể bỏ lỡ một cuộc hẹn."},
+        {"at": 20.8, "text": "SEO là cách tối ưu website để người tìm kiếm thấy đúng trang mình cần."}
+      ]
+    },
+    {
+      "type": "overview",
+      "d": 25,
+      "ch": "Kiểm tra website",
+      "points": [
+        {"at": 0, "text": "Trang được tìm thấy"},
+        {"at": 8, "text": "Lượt truy cập"},
+        {"at": 11, "text": "Nội dung trùng lặp"}
+      ],
+      "captions": [
+        {"at": 0, "text": "ONMATE bắt đầu bằng việc kiểm tra website."},
+        {"at": 4.2, "text": "Google có tìm thấy các trang quan trọng không?"},
+        {"at": 8.2, "text": "Trang nào đang có người vào?"},
+        {"at": 10.8, "text": "Có bài viết nào cùng trả lời một câu hỏi nhưng thông tin lại khác nhau?"},
+        {"at": 16.6, "text": "Kết quả kiểm tra giúp bạn biết đâu là lỗi kỹ thuật cần sửa"},
+        {"at": 21.8, "text": "và nội dung nào có thể tận dụng."}
+      ],
+      "screen": {
+        "kind": "record",
+        "source": "Kiểm tra SEO · antam.example",
+        "title": "Tình trạng website",
+        "rows": [
+          ["Google tìm thấy", "18 / 20 trang"],
+          ["Lượt nhấp", "320 lượt / tháng"],
+          ["Nội dung trùng", "2 bài vệ sinh máy"]
+        ],
+        "note": "Ưu tiên · Kiểm tra 2 trang bị bỏ sót"
+      }
+    },
+    {
+      "type": "overview",
+      "d": 25,
+      "ch": "Từ khóa và trang đích",
+      "points": [
+        {
+          "at": 0,
+          "text": "Nguyên nhân",
+          "screen": {
+            "kind": "website",
+            "address": "antam.example/huong-dan",
+            "brand": "An Tâm",
+            "links": ["Dịch vụ", "Hỗ trợ"],
+            "title": "Máy lạnh chảy nước?",
+            "info": "Nhận biết dấu hiệu tắc đường thoát nước.",
+            "action": "Đọc hướng dẫn",
+            "photo": "technician",
+            "section": "Bài liên quan",
+            "more": "Vệ sinh định kỳ"
+          }
+        },
+        {
+          "at": 13.8,
+          "text": "Chi phí vệ sinh",
+          "screen": {
+            "kind": "compare",
+            "source": "An Tâm · Vệ sinh máy lạnh",
+            "title": "Bảng giá tham khảo",
+            "columns": ["Loại máy", "Công việc", "Chi phí"],
+            "rows": [
+              ["Treo tường", "Vệ sinh", "180.000 ₫"],
+              ["Âm trần", "Vệ sinh", "350.000 ₫"]
+            ]
+          }
+        },
+        {
+          "at": 19.2,
+          "text": "Địa chỉ và giờ hẹn",
+          "screen": {
+            "kind": "landing",
+            "address": "antam.example/dat-lich",
+            "photo": "technician",
+            "brand": "Điện lạnh An Tâm",
+            "title": "Đặt lịch tại nhà",
+            "fields": [
+              ["Khu vực", "Bảo Lộc"],
+              ["Giờ nhận lịch", "Hôm nay · 14:00"]
+            ],
+            "input": "Số điện thoại",
+            "action": "Hẹn thợ",
+            "focus": 1
+          }
+        }
+      ],
+      "captions": [
+        {"at": 0, "text": "Tiếp theo là nghiên cứu từ khóa."},
+        {"at": 3, "text": "Chúng tôi đối chiếu những gì người dùng tìm với câu khách thường hỏi qua điện thoại."},
+        {"at": 9.5, "text": "Người tìm nguyên nhân cần một bài hướng dẫn dễ hiểu."},
+        {"at": 13.8, "text": "Người tìm giá vệ sinh máy lạnh cần biết chi phí gồm những gì."},
+        {"at": 19.2, "text": "Người cần thợ gần nhà muốn thấy khu vực phục vụ và giờ nhận lịch."}
+      ]
+    },
+    {
+      "type": "overview",
+      "d": 23,
+      "ch": "SEO theo mô hình",
+      "points": [
+        {
+          "at": 0,
+          "text": "Cửa hàng địa phương",
+          "screen": {
+            "kind": "record",
+            "source": "Hồ sơ địa điểm · Bảo Lộc",
+            "title": "Điện lạnh An Tâm",
+            "rows": [
+              ["Khu vực", "Bảo Lộc"],
+              ["Giờ mở cửa", "08:00 – 18:00"],
+              ["Điện thoại", "09•• ••• 185"]
+            ],
+            "note": "Chỉ đường · Gọi cửa hàng",
+            "photo": "technician"
+          }
+        },
+        {
+          "at": 13,
+          "text": "Trang danh mục",
+          "screen": {
+            "kind": "website",
+            "address": "antam.example/may-lanh",
+            "brand": "An Tâm",
+            "links": ["Treo tường", "Âm trần"],
+            "title": "Máy lạnh gia đình",
+            "info": "Lọc theo diện tích phòng và công suất.",
+            "action": "Xem 12 mẫu",
+            "photo": "technician",
+            "section": "Bộ lọc",
+            "more": "Dưới 15 m²"
+          }
+        },
+        {
+          "at": 16,
+          "text": "Trang sản phẩm",
+          "screen": {
+            "kind": "product",
+            "address": "antam.example/may-1hp",
+            "brand": "An Tâm",
+            "title": "Máy lạnh 1 HP",
+            "info": "Phòng dưới 15 m²",
+            "price": "7.200.000 ₫",
+            "action": "Chọn lắp đặt",
+            "photo": "technician"
+          }
+        }
+      ],
+      "captions": [
+        {"at": 0, "text": "Tùy mô hình, trọng tâm SEO sẽ khác nhau."},
+        {"at": 4.1, "text": "Với cửa hàng địa phương, ONMATE rà lại hồ sơ"},
+        {"at": 8.6, "text": "trên bản đồ, địa chỉ và thông tin liên hệ."},
+        {"at": 12.6, "text": "Với website thương mại điện tử, chúng tôi xem cách sắp xếp danh mục,"},
+        {"at": 18.4, "text": "trang sản phẩm và bộ lọc để khách dễ tìm đúng mẫu."}
+      ]
+    },
+    {
+      "type": "overview",
+      "d": 28,
+      "ch": "Ưu tiên việc nào?",
+      "points": [
+        {
+          "at": 0,
+          "text": "Nội dung từng trang",
+          "screen": {
+            "kind": "record",
+            "source": "Chỉnh sửa trang · Dịch vụ",
+            "title": "Vệ sinh máy lạnh",
+            "rows": [
+              ["Tiêu đề", "Vệ sinh tại Bảo Lộc"],
+              ["Đường dẫn", "/ve-sinh"],
+              ["Nút liên hệ", "Đặt lịch tại nhà"]
+            ],
+            "note": "Xem trước trên điện thoại"
+          }
+        },
+        {
+          "at": 8,
+          "text": "Liên kết bên ngoài",
+          "screen": {
+            "kind": "compare",
+            "source": "Liên kết đến website",
+            "title": "Nguồn giới thiệu",
+            "columns": ["Nguồn", "Trang đích", "Tình trạng"],
+            "rows": [
+              ["Danh bạ", "/lien-he", "Đang mở"],
+              ["Bài viết", "/ve-sinh", "Lỗi 404"]
+            ]
+          }
+        },
+        {
+          "at": 17,
+          "text": "Sửa trang dịch vụ",
+          "screen": {
+            "kind": "landing",
+            "address": "antam.example/dat-lich",
+            "photo": "technician",
+            "brand": "Điện lạnh An Tâm",
+            "title": "Đặt lịch tại nhà",
+            "fields": [
+              ["Khu vực", "Bảo Lộc"],
+              ["Giờ nhận lịch", "Hôm nay · 14:00"]
+            ],
+            "input": "Số điện thoại",
+            "action": "Hẹn thợ",
+            "focus": 1
+          }
+        }
+      ],
+      "captions": [
+        {"at": 0, "text": "Trên từng trang, đội ngũ chỉnh tiêu đề, nội dung và đường dẫn sang bước tiếp theo."},
+        {"at": 6.5, "text": "Bên ngoài website, chúng tôi xem doanh nghiệp được giới thiệu ra sao"},
+        {"at": 12.1, "text": "trên các nguồn liên quan và kiểm tra những liên kết dẫn về trang."},
+        {"at": 17.5, "text": "Ví dụ, nếu một trang dịch vụ đang lỗi, sửa trang đó"},
+        {"at": 22.2, "text": "có thể giúp khách đặt lịch sớm hơn so với viết thêm một bài mới."}
+      ]
+    },
+    {
+      "type": "overview",
+      "d": 25,
+      "ch": "Khách đến từ đâu?",
+      "points": [
+        {"at": 0, "text": "Bản đồ từ khóa"},
+        {"at": 10, "text": "Trang được truy cập"},
+        {"at": 14, "text": "Cuộc gọi và lịch hẹn"}
+      ],
+      "captions": [
+        {"at": 0, "text": "Bạn nhận được bản đồ từ khóa gắn với từng trang,"},
+        {"at": 4.2, "text": "danh sách việc cần làm và cách theo dõi tiến độ."},
+        {"at": 8.3, "text": "Ngoài thứ hạng, chúng tôi xem khách tìm bằng câu nào,"},
+        {"at": 12.5, "text": "vào trang nào và có gọi hay đặt lịch không."},
+        {"at": 16.3, "text": "Bạn muốn khách tìm thấy dịch vụ nào trước tiên?"},
+        {"at": 20.2, "text": "Hãy gửi ONMATE tên dịch vụ và địa chỉ website."}
+      ],
+      "contact": 20.2,
+      "screen": {
+        "kind": "compare",
+        "source": "Báo cáo SEO · Tháng này",
+        "title": "Từ tìm kiếm đến đặt lịch",
+        "columns": ["Cụm từ", "Trang đến", "Kết quả"],
+        "rows": [
+          ["Chảy nước", "Hướng dẫn", "4 cuộc gọi"],
+          ["Vệ sinh", "Bảng giá", "7 cuộc gọi"],
+          ["Thợ gần đây", "Đặt lịch", "6 lịch hẹn"]
+        ]
+      }
+    }
+  ]
+}

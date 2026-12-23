@@ -6,12 +6,12 @@ export const SERVICE_WORLDS={
   'website-landing-page':'website-landing-page','quang-cao-da-kenh':'quang-cao-da-kenh',seo:'website-landing-page',
   'thuong-mai-dien-tu':'thuong-mai-dien-tu','social-media':'social-media','ai-tu-dong-hoa':'ai-tu-dong-hoa',
   'du-lieu-phan-tich':'du-lieu-phan-tich','tu-van-chien-luoc':'du-lieu-phan-tich',
-  'dao-tao-digital-marketing':'social-media','crm-quan-ly-khach-hang':'ai-tu-dong-hoa'
+  'crm-quan-ly-khach-hang':'ai-tu-dong-hoa'
 };
 export const SERVICE_TINTS={
   'website-landing-page':0x83dcff,'quang-cao-da-kenh':0xffbd8a,seo:0xb2e9ff,'thuong-mai-dien-tu':0xffdc9c,
   'social-media':0x89bcff,'ai-tu-dong-hoa':0x80f2d6,'du-lieu-phan-tich':0xaabaff,
-  'tu-van-chien-luoc':0x9fd6ff,'dao-tao-digital-marketing':0x98dfec,'crm-quan-ly-khach-hang':0x85efd8
+  'tu-van-chien-luoc':0x9fd6ff,'crm-quan-ly-khach-hang':0x85efd8
 };
 
 export function createDock({kind='website-landing-page',own,surface}){
@@ -72,7 +72,7 @@ export function createDock({kind='website-landing-page',own,surface}){
   function constellation(parent){
     ball(parent,glow,[0,0,0],.15);for(let i=0;i<4;i++){const a=i*Math.PI/2+.3,pos=new THREE.Vector3(Math.cos(a)*.38,Math.sin(a)*.38,.04);ball(parent,white,pos.toArray(),.09);parent.add(new THREE.Line(own(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(),pos])),lines));}
   }
-  const builders={'website-landing-page':screen,seo:screen,'quang-cao-da-kenh':solar,'social-media':solar,'ai-tu-dong-hoa':processor,'du-lieu-phan-tich':server,'tu-van-chien-luoc':constellation,'thuong-mai-dien-tu':cargo,'dao-tao-digital-marketing':screen,'crm-quan-ly-khach-hang':constellation};
+  const builders={'website-landing-page':screen,seo:screen,'quang-cao-da-kenh':solar,'social-media':solar,'ai-tu-dong-hoa':processor,'du-lieu-phan-tich':server,'tu-van-chien-luoc':constellation,'thuong-mai-dien-tu':cargo,'crm-quan-ly-khach-hang':constellation};
   const anchors=[],pods=[];
   [[-1.58,.57,.65],[1.48,.7,-.2],[.4,-1.27,1.02]].forEach((pos,i)=>{
     const pod=new THREE.Group();pod.position.set(...pos);pod.scale.setScalar(.85);pod.rotation.set(-.2,i===0?.38:-.4,i===0?.08:-.08);station.add(pod);(builders[kind]||screen)(pod,i);

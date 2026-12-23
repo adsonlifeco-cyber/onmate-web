@@ -1,20 +1,20 @@
-/* Colour theme switcher. Default is the original dark look; ice, aurora and ocean load /themes/<theme>/*.css on demand. */
+/* The light paper theme is the default. Dark uses the base stylesheets. */
 (function () {
   'use strict';
   var KEY = 'onmate-theme';
   var root = document.documentElement;
   var THEMES = [
-    { id: 'dark', name: 'Đêm', note: 'Nền đen, mặc định', ring: ['#46c8f2', '#6f86ff'], rib: ['#a8f0ff', '#e9fbff'], meta: '#050819' },
-    { id: 'ice', name: 'Băng', note: 'Sáng, xanh băng nhạt', ring: ['#9cc3e4', '#dcebf8'], rib: ['#ffffff', '#cfe3f4'], meta: '#e6eff8' },
-    { id: 'aurora', name: 'Cực quang', note: 'Chàm sâu, ngọc và tím', ring: ['#0a9bff', '#9a1cff'], rib: ['#00f0c8', '#0a8cff'], meta: '#0a0726' },
-    { id: 'ocean', name: 'Đại dương', note: 'Xanh biển đậm, ánh cyan', ring: ['#2f93ff', '#7cecf8'], rib: ['#8ff3fb', '#3aa8f5'], meta: '#04264a' }
+    { id: 'dark', name: 'Đêm', note: 'Xanh mực', ring: ['#101e3e', '#101e3e'], rib: ['#bfd5ff', '#bfd5ff'], meta: '#0e1c38' },
+    { id: 'ice', name: 'Giấy sáng', note: 'Mực xanh trên giấy, mặc định', ring: ['#fafaf7', '#edf2fc'], rib: ['#174bd4', '#174bd4'], meta: '#fafaf7' },
+    { id: 'aurora', name: 'Cực quang', note: 'Mực xanh ngọc', ring: ['#0e1716', '#162421'], rib: ['#8aeac9', '#8aeac9'], meta: '#0e1716' },
+    { id: 'ocean', name: 'Đại dương', note: 'Xanh biển sâu', ring: ['#0b1822', '#122735'], rib: ['#99dafb', '#99dafb'], meta: '#0b1822' }
   ];
   var byId = {};
   THEMES.forEach(function (t) { byId[t.id] = t; });
   var seq = 0;
 
   function stored() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
-  function save(id) { try { if (id === 'dark') localStorage.removeItem(KEY); else localStorage.setItem(KEY, id); } catch (e) { /* private mode */ } }
+  function save(id) { try { localStorage.setItem(KEY, id); } catch (e) { /* private mode */ } }
   function current() { var t = root.getAttribute('data-theme'); return byId[t] ? t : 'dark'; }
 
   /* ---------- stylesheets ---------- */
@@ -26,7 +26,7 @@
     var out = [];
     document.querySelectorAll('link[rel=stylesheet]').forEach(function (l) {
       var h = l.getAttribute('href');
-      if (h && h.charAt(0) === '/' && h.indexOf('/themes/') !== 0 && h.indexOf('/theme-ui') !== 0 && !l.hasAttribute('data-th')) out.push(l);
+      if (h && h.charAt(0) === '/' && h.indexOf('/themes/') !== 0 && h.indexOf('/theme-ui') !== 0 && !l.hasAttribute('data-th') && !l.hasAttribute('data-identity')) out.push(l);
     });
     return out;
   }
@@ -170,7 +170,7 @@
   }
 
   /* ---------- start ---------- */
-  var want = stored();
+  var want = stored() || 'ice';
   if (want !== 'ice' && want !== 'aurora' && want !== 'ocean') want = 'dark';
   setMeta(current());
   if (current() !== want && want !== 'dark') apply(want, false); // boot snippet missing: load now
@@ -179,11 +179,11 @@
   else build();
 
   window.addEventListener('storage', function (e) {
-    if (e.key === KEY) apply(byId[e.newValue] ? e.newValue : 'dark', false);
+    if (e.key === KEY) apply(byId[e.newValue] ? e.newValue : 'ice', false);
   });
   window.addEventListener('pageshow', function () {
     // A page restored from back/forward cache may predate a choice on another page.
-    var saved = stored(), id = byId[saved] ? saved : 'dark';
+    var saved = stored(), id = byId[saved] ? saved : 'ice';
     if (current() !== id) apply(id, false);
   });
 

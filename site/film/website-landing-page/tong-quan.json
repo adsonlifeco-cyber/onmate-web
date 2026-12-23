@@ -1,1 +1,372 @@
-{"title":"Website & Landing Page","kits":["wov"],"ac":"#5bc47a","scenes":[{"type":"title","d":5,"ch":"Mở đầu","title":"Website & Landing Page","kicker":"ONMATE · NHÓM DỊCH VỤ","cap":"Chọn dịch vụ theo tình huống của website, rồi làm từng bước có người duyệt."},{"type":"situation","mock":"wov.woSit","d":8,"ch":"Tình huống","lead":"Tình huống.","cap":"Ba tình huống hay gặp, mỗi tình huống bắt đầu từ hai dịch vụ.","note":"Dựng lại · dữ liệu mẫu; tình huống của bạn sẽ khác.","callout":"Bắt đầu từ tình huống, không từ tên dịch vụ","callAt":6.2},{"type":"journey","d":8,"ch":"Bức tranh","lead":"Bức tranh.","cap":"Website đi qua bốn chặng; chặng nào cũng cần người duyệt.","tag":"Dựng đúng trước, tối ưu sau","steps":[{"t":"Dựng trang","s":"Landing page hoặc website"},{"t":"Thiết kế trải nghiệm","s":"Luồng thao tác, bản mẫu"},{"t":"Tăng chuyển đổi","s":"Tìm điểm rơi, thử từng chỗ"},{"t":"Giữ và kết nối","s":"Bảo trì, tốc độ, nối hệ thống"}]},{"type":"feature","mock":"wov.woMap","d":9.5,"ch":"Mười dịch vụ","chip":"Mười dịch vụ","lead":"Mười dịch vụ.","cap":"Ba nhóm việc: dựng trang, tăng chuyển đổi, giữ website chạy tốt.","note":"Dựng lại · minh hoạ phạm vi; phạm vi cụ thể chốt sau khảo sát.","callout":"Chọn phần cần thiết sau khảo sát","callAt":7.2},{"type":"compare","d":11,"ch":"Chọn theo tình huống","chip":"Chọn theo tình huống","lead":"Chọn theo tình huống.","cap":"Mỗi tình huống bắt đầu từ vài dịch vụ, không cần làm tất cả.","cols":[{"sub":"Quảng cáo chạy, trang chưa khớp","h":"Dựng một trang riêng","items":["Một chiến dịch, một mục tiêu","Tiêu đề khớp lời quảng cáo","Form ngắn, đo từng bước"],"ch":["Landing Page","Website doanh nghiệp"]},{"sub":"Có người vào, ít người liên hệ","h":"Tìm chỗ khách dừng","items":["Xem khách bấm vào đâu","Sửa một chỗ, đo lại","Ghi lại điều đã thử"],"ch":["UI/UX","CRO – tối ưu chuyển đổi"]},{"sub":"Website chạy, việc nhỏ chưa ai giữ","h":"Đặt nhịp giữ và nối","items":["Sao lưu, cập nhật theo lịch","Đo tốc độ trên điện thoại","Nối form với CRM, có báo lỗi"],"ch":["Bảo trì Website","Tích hợp hệ thống"]}]},{"type":"flow","d":9,"ch":"Quy trình","chip":"Quy trình","lead":"Quy trình.","cap":"Bốn bước, mỗi bước có đầu ra do người duyệt xác nhận.","tag":"Mỗi mốc có đầu ra được duyệt","nodes":[{"t":"Nghe và hỏi","s":"Mục tiêu, khách, giới hạn","out":["Mục tiêu của trang","Khách chính","Quyền truy cập đang có"]},{"t":"Phác thảo","s":"Sơ đồ trang, bản mẫu","out":["Sơ đồ các trang","Bản mẫu để duyệt","Nội dung cần chuẩn bị"]},{"t":"Dựng và thử","s":"Làm thật, thử trên điện thoại","out":["Trang chạy thử","Kiểm tra biểu mẫu","Danh sách lỗi cần sửa"]},{"t":"Bàn giao, đồng hành","s":"Hướng dẫn, theo dõi, xem lại","out":["Hướng dẫn sử dụng","Nhịp xem lại"]}]},{"type":"metrics","d":8,"ch":"Mục tiêu","chip":"Mục tiêu","lead":"Mục tiêu.","cap":"Chọn tiêu chí theo vấn đề cần giải; đây là mốc thử, chưa phải dự báo.","note":"Ghi rõ hiện trạng, nguồn kiểm tra và người phụ trách trước khi bắt đầu.","cols":["Mục tiêu","Theo dõi","Đọc thế nào"],"rows":[{"a":"Trang rõ việc cần làm","b":"Phần khách bấm nút chính","c":"Cùng cách đếm trước và sau"},{"a":"Biểu mẫu chạy đúng","b":"Số lần gửi đến CRM","c":"So với số lần gửi trên website"},{"a":"Trang tải nhẹ hơn","b":"Thời gian tải trên điện thoại","c":"Đo lại cùng trang, cùng điều kiện"}]},{"type":"checklist","d":7,"ch":"Cần chuẩn bị","chip":"Cần chuẩn bị","lead":"Cần chuẩn bị.","cap":"Mục tiêu của trang, nội dung đang có và người duyệt.","head":"Bạn chuẩn bị","items":[{"t":"Mục tiêu của trang","s":"Một câu: trang này để khách làm gì"},{"t":"Nội dung và quyền truy cập","s":"Logo, ảnh, bài viết, quyền vào website"},{"t":"Người duyệt","s":"Ai duyệt, ai nhận cảnh báo"}]},{"type":"end","d":5,"ch":"Kết","title":"Website & Landing Page","kicker":"BƯỚC TIẾP THEO","cap":"Chọn từng dịch vụ hoặc trao đổi để cùng xác định phạm vi."}]}
+{
+  "title": "Website & Landing Page",
+  "summary": "Xem mẫu website, trang đăng ký học thử và cách chuyển thông tin cho đội tư vấn.",
+  "scenes": [
+    {
+      "type": "overview",
+      "d": 21,
+      "ch": "Từ quảng cáo đến lớp học",
+      "points": [
+        {
+          "at": 0,
+          "text": "Quảng cáo lớp tối",
+          "screen": {
+            "kind": "post",
+            "network": "Facebook · Được tài trợ",
+            "brand": "Lumen English",
+            "photo": "classroom",
+            "title": "Học tiếng Anh buổi tối",
+            "action": "Tìm hiểu thêm"
+          }
+        },
+        {
+          "at": 4.1,
+          "text": "Trang chủ trung tâm",
+          "screen": {
+            "kind": "website",
+            "address": "lumen.example",
+            "brand": "Lumen",
+            "links": ["Khóa học", "Đội ngũ", "Liên hệ"],
+            "title": "Tiếng Anh giao tiếp",
+            "info": "Lớp buổi tối tại Bảo Lộc",
+            "action": "Xem khóa học",
+            "photo": "classroom",
+            "section": "Lịch khai giảng",
+            "more": "12 khóa học"
+          }
+        },
+        {
+          "at": 11.2,
+          "text": "Lịch và chỗ học thử",
+          "screen": {
+            "kind": "landing",
+            "address": "lumen.example/hoc-thu",
+            "photo": "classroom",
+            "brand": "Lumen English",
+            "title": "Học thử tiếng Anh",
+            "fields": [
+              ["Lịch học", "Thứ ba · 18:30"],
+              ["Cơ sở", "Bảo Lộc · Còn 4 chỗ"]
+            ],
+            "input": "Số điện thoại",
+            "action": "Đăng ký học thử",
+            "focus": 1
+          }
+        }
+      ],
+      "captions": [
+        {"at": 0, "text": "Khách vừa bấm vào quảng cáo lớp tiếng Anh buổi tối."},
+        {"at": 4.1, "text": "Website mở ra với ảnh trường, lịch sử thành lập và danh sách mười hai khóa học."},
+        {"at": 11.2, "text": "Khách chỉ muốn biết ba điều."},
+        {"at": 13.7, "text": "Lớp ở đâu, học tối nào và còn chỗ học thử không?"},
+        {"at": 18.2, "text": "Bạn sẽ đưa họ đến trang nào?"}
+      ]
+    },
+    {
+      "type": "overview",
+      "d": 24,
+      "ch": "Ba loại website",
+      "points": [
+        {
+          "at": 0,
+          "text": "Website doanh nghiệp",
+          "screen": {
+            "kind": "website",
+            "address": "lumen.example",
+            "brand": "Lumen",
+            "links": ["Khóa học", "Đội ngũ", "Liên hệ"],
+            "title": "Tiếng Anh giao tiếp",
+            "info": "Lớp buổi tối tại Bảo Lộc",
+            "action": "Xem khóa học",
+            "photo": "classroom",
+            "section": "Lịch khai giảng",
+            "more": "12 khóa học"
+          }
+        },
+        {
+          "at": 10,
+          "text": "Landing page",
+          "screen": {
+            "kind": "landing",
+            "address": "lumen.example/hoc-thu",
+            "photo": "classroom",
+            "brand": "Lumen English",
+            "title": "Học thử tiếng Anh",
+            "fields": [
+              ["Lịch học", "Thứ ba · 18:30"],
+              ["Cơ sở", "Bảo Lộc · Còn 4 chỗ"]
+            ],
+            "input": "Số điện thoại",
+            "action": "Đăng ký học thử",
+            "focus": 0
+          }
+        },
+        {
+          "at": 17,
+          "text": "Website bán hàng",
+          "screen": {
+            "kind": "product",
+            "address": "lumen.example/giao-trinh",
+            "brand": "Lumen Books",
+            "title": "Giáo trình giao tiếp",
+            "info": "Trình độ A2 · Sách in",
+            "price": "185.000 ₫",
+            "action": "Thêm vào giỏ"
+          }
+        }
+      ],
+      "captions": [
+        {"at": 0, "text": "ONMATE thiết kế ba loại trang cho ba nhu cầu thường gặp."},
+        {"at": 5, "text": "Website doanh nghiệp giúp người xem tìm hiểu trung tâm, đội ngũ và các khóa học."},
+        {"at": 11.3, "text": "Landing page là một trang đích tập trung vào một việc cụ thể, như đăng ký học thử."},
+        {"at": 17.7, "text": "Website bán hàng cho phép khách chọn giáo trình, thêm vào giỏ và hoàn tất đơn."}
+      ]
+    },
+    {
+      "type": "overview",
+      "d": 20,
+      "ch": "Trang đăng ký",
+      "points": [
+        {
+          "at": 0,
+          "text": "Lịch học thử",
+          "screen": {
+            "kind": "landing",
+            "address": "lumen.example/hoc-thu",
+            "photo": "classroom",
+            "brand": "Lumen English",
+            "title": "Học thử tiếng Anh",
+            "fields": [
+              ["Lịch học", "Thứ ba · 18:30"],
+              ["Cơ sở", "Bảo Lộc · Còn 4 chỗ"]
+            ],
+            "input": "Số điện thoại",
+            "action": "Đăng ký học thử",
+            "focus": 0
+          }
+        },
+        {
+          "at": 8,
+          "text": "Cơ sở gần nhất",
+          "screen": {
+            "kind": "landing",
+            "address": "lumen.example/hoc-thu",
+            "photo": "classroom",
+            "brand": "Lumen English",
+            "title": "Học thử tiếng Anh",
+            "fields": [
+              ["Lịch học", "Thứ ba · 18:30"],
+              ["Cơ sở", "Bảo Lộc · Còn 4 chỗ"]
+            ],
+            "input": "Số điện thoại",
+            "action": "Chọn buổi học",
+            "focus": 1
+          }
+        },
+        {
+          "at": 13,
+          "text": "Học phí và giáo viên",
+          "screen": {
+            "kind": "landing",
+            "address": "lumen.example/hoc-thu",
+            "photo": "classroom",
+            "brand": "Lumen English",
+            "title": "Lớp giao tiếp A2",
+            "fields": [
+              ["Giáo viên", "Cô Mai · Tối thứ ba"],
+              ["Học phí", "1.200.000 ₫ / 8 buổi"]
+            ],
+            "input": "Số điện thoại",
+            "action": "Học thử",
+            "focus": 1
+          }
+        }
+      ],
+      "captions": [
+        {"at": 0, "text": "Quảng cáo lớp buổi tối dẫn thẳng đến trang đăng ký học thử."},
+        {"at": 5.4, "text": "Ngay khi mở trên điện thoại, người xem thấy lịch học,"},
+        {"at": 9.8, "text": "cơ sở gần mình và nút chọn buổi học thử."},
+        {"at": 13.9, "text": "Bên dưới là thông tin về giáo viên, học phí và nội dung buổi đầu tiên."}
+      ]
+    },
+    {
+      "type": "overview",
+      "d": 28,
+      "ch": "Ai nhận yêu cầu?",
+      "points": [
+        {
+          "at": 0,
+          "text": "Chọn tối thứ ba",
+          "screen": {
+            "kind": "landing",
+            "address": "lumen.example/hoc-thu",
+            "photo": "classroom",
+            "brand": "Lumen English",
+            "title": "Học thử tiếng Anh",
+            "fields": [
+              ["Lịch học", "Thứ ba · 18:30"],
+              ["Cơ sở", "Bảo Lộc · Còn 4 chỗ"]
+            ],
+            "input": "09•• ••• 268",
+            "action": "Gửi đăng ký",
+            "focus": 0
+          }
+        },
+        {
+          "at": 9,
+          "text": "Xác nhận đăng ký",
+          "screen": {
+            "kind": "receipt",
+            "address": "lumen.example/hoc-thu",
+            "title": "Đã nhận đăng ký",
+            "info": "Giao tiếp A2 · Thứ ba, 18:30",
+            "note": "Cơ sở Bảo Lộc sẽ gọi xác nhận."
+          }
+        },
+        {
+          "at": 18,
+          "text": "Chuyển đến tư vấn viên",
+          "screen": {
+            "kind": "record",
+            "source": "CRM · Đăng ký mới",
+            "title": "Học viên Minh",
+            "rows": [
+              ["Khóa học", "Giao tiếp A2"],
+              ["Học thử", "Thứ ba · 18:30"],
+              ["Phụ trách", "Mai · Bảo Lộc"]
+            ],
+            "note": "Việc tiếp theo · Gọi xác nhận lịch",
+            "photo": "adviser"
+          }
+        }
+      ],
+      "captions": [
+        {"at": 0, "text": "Trước khi lập trình, ONMATE dựng bản mẫu để bạn thử như một học viên."},
+        {"at": 6.2, "text": "Bạn chọn tối thứ ba, điền số điện thoại và bấm gửi. Màn hình sẽ báo gì?"},
+        {"at": 12.5, "text": "Ai nhận yêu cầu ở đầu bên kia?"},
+        {"at": 16.3, "text": "Nếu trung tâm có phần mềm quản lý khách hàng, chúng tôi có thể kết nối biểu mẫu"},
+        {"at": 23, "text": "để tư vấn viên thấy ngay khóa học và khung giờ bạn chọn."}
+      ]
+    },
+    {
+      "type": "overview",
+      "d": 23,
+      "ch": "Quản trị website",
+      "points": [
+        {
+          "at": 0,
+          "text": "WordPress",
+          "screen": {
+            "kind": "record",
+            "source": "WordPress · Bài viết",
+            "title": "Lịch khai giảng",
+            "rows": [
+              ["Tác giả", "Phòng đào tạo"],
+              ["Trạng thái", "Đang soạn"],
+              ["Danh mục", "Khóa học"]
+            ],
+            "note": "Xem trước bài viết"
+          }
+        },
+        {
+          "at": 8,
+          "text": "Hệ thống theo yêu cầu",
+          "screen": {
+            "kind": "schedule",
+            "source": "Quản trị · Cơ sở Bảo Lộc",
+            "title": "Chỗ trống theo lớp",
+            "rows": [
+              ["Thứ ba", "Giao tiếp A2", "4 chỗ"],
+              ["Thứ tư", "Phát âm B1", "Hết chỗ"],
+              ["Thứ sáu", "Giao tiếp B2", "2 chỗ"]
+            ]
+          }
+        },
+        {
+          "at": 17,
+          "text": "Phạm vi và chi phí",
+          "screen": {
+            "kind": "compare",
+            "source": "Dự toán · Hạng mục",
+            "title": "Chi phí website",
+            "columns": ["Công việc", "Cách tính", "Thời điểm"],
+            "rows": [
+              ["Thiết kế", "Theo mẫu", "Một lần"],
+              ["Kết nối lịch", "Theo hệ thống", "Một lần"],
+              ["Bảo trì", "Theo gói", "Hàng tháng"]
+            ]
+          }
+        }
+      ],
+      "captions": [
+        {"at": 0, "text": "Về công nghệ, một trang thường xuyên cập nhật bài viết có thể dùng WordPress."},
+        {"at": 6.2, "text": "Nếu cần kiểm tra chỗ trống theo từng lớp hoặc đồng bộ lịch"},
+        {"at": 11.2, "text": "với hệ thống riêng, ONMATE sẽ khảo sát phần cần phát triển theo yêu cầu."},
+        {"at": 17.5, "text": "Hai bên thống nhất cách quản trị và chi phí trước khi làm."}
+      ]
+    },
+    {
+      "type": "overview",
+      "d": 36,
+      "ch": "Sau khi ra mắt",
+      "points": [
+        {
+          "at": 0,
+          "text": "Tốc độ tải",
+          "screen": {
+            "kind": "report",
+            "source": "Hiệu suất · Lớp học thử",
+            "title": "Thời gian tải trang",
+            "rows": [
+              ["Điện thoại", "2,4 giây", 80],
+              ["Máy tính bảng", "1,8 giây", 60],
+              ["Máy tính", "1,2 giây", 40]
+            ],
+            "note": "Lần đo thử · Trang đăng ký"
+          }
+        },
+        {
+          "at": 10,
+          "text": "Thao tác bỏ dở",
+          "screen": {
+            "kind": "report",
+            "source": "Website · Học thử",
+            "title": "Các bước đăng ký",
+            "rows": [
+              ["Xem trang", "120", 100],
+              ["Chọn lịch", "80", 67],
+              ["Gửi thành công", "32", 27]
+            ],
+            "note": "48 người dừng sau khi chọn lịch"
+          }
+        },
+        {
+          "at": 20,
+          "text": "Đăng ký hoàn tất",
+          "screen": {
+            "kind": "compare",
+            "source": "Thử nghiệm · 80 lượt chọn lịch mỗi mẫu",
+            "title": "So sánh biểu mẫu",
+            "columns": ["Phiên bản", "Đăng ký", "Tỷ lệ"],
+            "rows": [
+              ["5 trường", "32", "40%"],
+              ["2 trường", "44", "55%"],
+              ["Chênh lệch", "+12", "+15 điểm %"]
+            ]
+          }
+        }
+      ],
+      "captions": [
+        {"at": 0, "text": "Khi bàn giao, chúng tôi kiểm tra tốc độ,"},
+        {"at": 3.5, "text": "hiển thị trên các thiết bị và đường đi của từng lượt đăng ký."},
+        {"at": 8.6, "text": "Sau khi trang hoạt động, ONMATE có thể tiếp tục bảo trì"},
+        {"at": 13.6, "text": "và theo dõi những bước khách hay bỏ dở."},
+        {"at": 17.1, "text": "Nếu nhiều người chọn lịch rồi dừng,"},
+        {"at": 20, "text": "chúng tôi sẽ thử rút gọn biểu mẫu và so sánh số đăng ký hoàn tất."},
+        {"at": 25.7, "text": "Gửi ONMATE trang hiện tại hoặc mô tả việc bạn muốn khách làm khi ghé website."},
+        {"at": 32.5, "text": "Đó là điểm bắt đầu cho bản thiết kế."}
+      ],
+      "contact": 25.7
+    }
+  ]
+}

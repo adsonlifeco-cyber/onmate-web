@@ -1,1 +1,305 @@
-{"title":"Chăm sóc Fanpage & Social Media","kits":["smov"],"ac":"#3aa0ff","scenes":[{"type":"title","d":5,"ch":"Mở đầu","title":"Chăm sóc Fanpage & Social Media","kicker":"ONMATE · NHÓM DỊCH VỤ","cap":"Chọn dịch vụ theo tình huống, rồi làm từng bước có điểm kiểm tra."},{"type":"situation","mock":"smov.ovSit","d":8,"ch":"Tình huống","lead":"Tình huống.","cap":"Ba tình huống thường gặp, mỗi tình huống bắt đầu từ vài dịch vụ.","note":"Dựng lại · dữ liệu mẫu; tình huống của bạn sẽ khác.","callout":"Bắt đầu từ tình huống, không từ tên dịch vụ","callAt":6},{"type":"journey","d":8,"ch":"Bức tranh","lead":"Bức tranh.","cap":"Nội dung đi cùng khách qua bốn chặng, không phải bài nào cũng bán ngay.","tag":"Không để mọi bài đều bán hàng trực tiếp","steps":[{"t":"Nhận ra thương hiệu","s":"Nội dung khám phá"},{"t":"Hiểu sản phẩm","s":"Nội dung giải thích"},{"t":"Có thêm căn cứ","s":"Bằng chứng, ví dụ thật"},{"t":"Biết bước tiếp theo","s":"Chuyển sang tư vấn"}]},{"type":"feature","mock":"smov.ovMap","d":9.5,"ch":"Mười dịch vụ","chip":"Mười dịch vụ","lead":"Mười dịch vụ.","cap":"Bốn nhóm việc: nền và kế hoạch, nội dung, video, vận hành.","note":"Dựng lại · minh hoạ phạm vi; phạm vi cụ thể chốt sau khảo sát.","callout":"Chọn phần cần thiết sau khảo sát","callAt":6.8},{"type":"compare","d":11,"ch":"Chọn theo tình huống","chip":"Chọn theo tình huống","lead":"Chọn theo tình huống.","cap":"Mỗi tình huống bắt đầu từ vài dịch vụ, không cần chọn tất cả.","cols":[{"sub":"Kênh đăng thất thường","h":"Làm rõ nhịp đăng","items":["Quản trị Fanpage","Lịch đăng nội dung","Từ ý tưởng đến duyệt và đăng"],"ch":["Fanpage","Lịch đăng"]},{"sub":"Có bài nhưng chưa thể hiện giá trị","h":"Làm rõ giá trị","items":["Chiến lược chủ đề","Viết bài, thiết kế hình","Xuất phát từ câu hỏi thật"],"ch":["Content Plan","Facebook"]},{"sub":"Cần nội dung video","h":"Chuẩn bị video","items":["Reels hoặc video ngắn","Cảnh demo, lời thoại, phụ đề","Quyền sử dụng âm thanh"],"ch":["Reels","Short Video"]}]},{"type":"flow","d":9,"ch":"Quy trình","chip":"Quy trình","lead":"Quy trình.","cap":"Bốn bước, mỗi bước có việc làm và điểm kiểm tra.","tag":"Mỗi mốc có đầu ra được duyệt","nodes":[{"t":"Vai trò kênh","s":"Phân loại nội dung","out":["Khám phá","Giải thích","Chuyển tư vấn"]},{"t":"Brief","s":"Có đầu ra rõ","out":["Đối tượng","Thông điệp","Nguồn, CTA"]},{"t":"Duyệt, xuất bản","s":"Thống nhất mốc","out":["Số vòng sửa","Người đăng"]},{"t":"Đọc phản hồi","s":"Để sửa kỳ sau","out":["Câu hỏi lặp","Chủ đề cần thêm"]}]},{"type":"metrics","d":8,"ch":"Mục tiêu","chip":"Mục tiêu","lead":"Mục tiêu.","cap":"Chọn tiêu chí theo vấn đề cần cải thiện; lượt xem cao chưa là bán tốt.","note":"Ghi rõ hiện trạng, nguồn kiểm tra và người phụ trách trước khi bắt đầu.","cols":["Mục tiêu","Theo dõi","Đọc thế nào"],"rows":[{"a":"Chất lượng xuất bản","b":"Đúng lịch, thông tin","c":"Bài đăng so với bài hẹn"},{"a":"Tương tác có ý nghĩa","b":"Câu hỏi nhu cầu, lưu","c":"Tách khỏi lượt thích chung"},{"a":"Điểm chuyển tiếp","b":"Truy cập, yêu cầu tư vấn","c":"Cần có đo lường mới đọc"}]},{"type":"checklist","d":8,"ch":"Cần chuẩn bị","chip":"Cần chuẩn bị","lead":"Cần chuẩn bị.","cap":"Nền tảng thương hiệu, nguồn sản xuất và người chăm sóc.","head":"Bạn chuẩn bị","items":[{"t":"Nền tảng thương hiệu","s":"Giọng điệu, điều được và không được nói"},{"t":"Nguồn sản xuất","s":"Ảnh, video, người xuất hiện, quyền dùng"},{"t":"Phân công chăm sóc","s":"Khung giờ, câu trả lời mẫu, ai xử lý"}]},{"type":"end","d":5,"ch":"Kết","title":"Chăm sóc Fanpage & Social Media","kicker":"BƯỚC TIẾP THEO","cap":"Chọn từng dịch vụ hoặc trao đổi để cùng xác định phạm vi."}]}
+{
+  "title": "Mạng xã hội",
+  "summary": "Từ câu hỏi của khách đến lịch nội dung, video ngắn và đơn đặt bánh.",
+  "scenes": [
+    {
+      "type": "overview",
+      "d": 22,
+      "ch": "Khách thường hỏi gì?",
+      "points": [
+        {
+          "at": 0,
+          "text": "Đủ cho mấy người?",
+          "screen": {
+            "kind": "dialog",
+            "source": "Facebook · Bình luận mới",
+            "title": "Tiệm bánh Bơ",
+            "photo": "cake",
+            "messages": ["Bánh này đủ cho mấy người?", "Mẫu 18 cm chia được 8 phần ạ."],
+            "status": "Ý tưởng · Hướng dẫn chọn cỡ bánh"
+          }
+        },
+        {
+          "at": 2.5,
+          "text": "Có vị ít ngọt không?",
+          "screen": {
+            "kind": "dialog",
+            "source": "Instagram · Tin nhắn",
+            "title": "Tiệm bánh Bơ",
+            "photo": "cake",
+            "messages": ["Có vị nào ít ngọt không?", "Bạn thử kem sữa chua và việt quất nhé."],
+            "status": "Ý tưởng · Chọn vị bánh"
+          }
+        },
+        {
+          "at": 4.5,
+          "text": "Mai nhận được chứ?",
+          "screen": {
+            "kind": "dialog",
+            "source": "Facebook · Tin nhắn",
+            "title": "Tiệm bánh Bơ",
+            "photo": "cake",
+            "messages": ["Đặt hôm nay thì mai nhận được chứ?", "Bạn muốn nhận bánh vào mấy giờ?"],
+            "status": "Ý tưởng · Lịch nhận đơn"
+          }
+        }
+      ],
+      "captions": [
+        {"at": 0, "text": "“Bánh này đủ cho mấy người?”"},
+        {"at": 2.6, "text": "“Có vị ít ngọt không?” “Đặt hôm nay thì mai nhận được chứ?”"},
+        {"at": 7.9, "text": "Nếu ngày nào cửa hàng cũng trả lời ba câu ấy,"},
+        {"at": 12.1, "text": "bạn đã có đề tài cho những bài đăng tiếp theo."},
+        {"at": 16.3, "text": "Đó cũng là cách ONMATE bắt đầu chăm sóc một kênh mạng xã hội."}
+      ]
+    },
+    {
+      "type": "overview",
+      "d": 24,
+      "ch": "Mỗi kênh một vai trò",
+      "points": [
+        {
+          "at": 0,
+          "text": "Facebook",
+          "screen": {
+            "kind": "post",
+            "network": "Facebook · Giao tại Bảo Lộc",
+            "brand": "Tiệm bánh Bơ",
+            "photo": "cake",
+            "title": "Bánh kem việt quất",
+            "action": "Nhắn đặt bánh"
+          }
+        },
+        {
+          "at": 13,
+          "text": "TikTok",
+          "screen": {
+            "kind": "post",
+            "network": "TikTok · Video",
+            "brand": "Tiệm bánh Bơ",
+            "photo": "cake",
+            "title": "Bánh 18 cm chia thế nào?",
+            "action": "Xem cách cắt",
+            "video": "0:22"
+          }
+        },
+        {
+          "at": 15,
+          "text": "Reels",
+          "screen": {
+            "kind": "post",
+            "network": "Instagram · Reels",
+            "brand": "Tiệm bánh Bơ",
+            "photo": "cake",
+            "title": "Cận cảnh ba lớp kem",
+            "action": "Xem mẫu",
+            "video": "0:12"
+          }
+        }
+      ],
+      "captions": [
+        {"at": 0, "text": "Với Facebook, chúng tôi sắp xếp lại thông tin trên Fanpage"},
+        {"at": 4.9, "text": "để người mới dễ xem mẫu, biết khu vực giao hàng và tìm đúng chỗ đặt bánh."},
+        {"at": 11.4, "text": "Trong một video ngắn trên TikTok hay Reels, một cảnh cắt bánh"},
+        {"at": 17.2, "text": "có thể giúp người xem hình dung rõ độ dày của lớp kem và kích thước từng phần."}
+      ]
+    },
+    {
+      "type": "overview",
+      "d": 24,
+      "ch": "Lịch đăng trong tuần",
+      "points": [
+        {"at": 0, "text": "Đầu tuần · Cỡ bánh"},
+        {"at": 17, "text": "Giữa tuần · Trang trí"},
+        {"at": 20, "text": "Cuối tuần · Nhận đơn"}
+      ],
+      "captions": [
+        {"at": 0, "text": "Khi xây kênh, ONMATE cùng bạn xác định ai thường mua,"},
+        {"at": 5.2, "text": "họ quan tâm điều gì và cửa hàng có thể quay chụp những gì."},
+        {"at": 10.4, "text": "Từ đó, chúng tôi lên kế hoạch nội dung và lịch đăng."},
+        {"at": 14.9, "text": "Chẳng hạn, đầu tuần hướng dẫn chọn cỡ bánh,"},
+        {"at": 18.5, "text": "giữa tuần quay cảnh trang trí, cuối tuần cập nhật những mẫu còn nhận đặt."}
+      ],
+      "screen": {
+        "kind": "schedule",
+        "source": "Tiệm bánh Bơ · Lịch xuất bản",
+        "title": "Kế hoạch tuần này",
+        "rows": [
+          ["Thứ hai", "Bánh cho 8 người", "Ảnh"],
+          ["Thứ tư", "Bắt kem việt quất", "Video"],
+          ["Thứ sáu", "Mẫu còn nhận đặt", "Bài viết"]
+        ]
+      }
+    },
+    {
+      "type": "overview",
+      "d": 31,
+      "ch": "Một buổi quay tại tiệm",
+      "points": [
+        {
+          "at": 0,
+          "text": "Ảnh ba cỡ bánh",
+          "screen": {
+            "kind": "compare",
+            "source": "Kịch bản ảnh · Tiệm bánh Bơ",
+            "title": "Chọn cỡ bánh",
+            "columns": ["Cỡ bánh", "Khẩu phần", "Góc chụp"],
+            "rows": [
+              ["14 cm", "4 người", "Từ trên"],
+              ["18 cm", "8 người", "Từ trên"],
+              ["20 cm", "10 người", "Từ trên"]
+            ]
+          }
+        },
+        {
+          "at": 13,
+          "text": "Video chia bánh",
+          "screen": {
+            "kind": "post",
+            "network": "Bản dựng · Video dọc",
+            "brand": "Tiệm bánh Bơ",
+            "photo": "cake",
+            "title": "Chia bánh thành 10 phần",
+            "action": "Xem bản dựng",
+            "video": "0:24"
+          }
+        },
+        {
+          "at": 18,
+          "text": "Duyệt trước khi đăng",
+          "screen": {
+            "kind": "record",
+            "source": "Tiệm bánh Bơ · Bài thứ sáu",
+            "title": "Duyệt trước khi đăng",
+            "rows": [
+              ["Mẫu bánh", "Kem việt quất"],
+              ["Giá niêm yết", "420.000 ₫"],
+              ["Nhận đặt đến", "17 giờ thứ sáu"]
+            ],
+            "note": "Chờ chủ tiệm duyệt",
+            "photo": "cake"
+          }
+        }
+      ],
+      "captions": [
+        {"at": 0, "text": "Phần sản xuất gồm viết bài, thiết kế hình ảnh,"},
+        {"at": 3.9, "text": "lên kịch bản và dựng video theo từng kênh."},
+        {"at": 8, "text": "Từ một buổi quay, tiệm có thể có cả ảnh so sánh ba cỡ bánh"},
+        {"at": 13.5, "text": "và video hướng dẫn chia mười phần đều nhau."},
+        {"at": 17.6, "text": "Chủ tiệm duyệt mẫu bánh, giá bán và thời hạn nhận đơn."},
+        {"at": 22.2, "text": "Đội ngũ dựa vào thông tin đã duyệt để đăng bài"},
+        {"at": 26.4, "text": "và chuẩn bị câu trả lời cho những thắc mắc thường gặp."}
+      ]
+    },
+    {
+      "type": "overview",
+      "d": 21,
+      "ch": "Phản hồi bình luận",
+      "points": [
+        {
+          "at": 0,
+          "text": "Câu trả lời có sẵn",
+          "screen": {
+            "kind": "dialog",
+            "source": "Fanpage · Trả lời nhanh",
+            "title": "Tiệm bánh Bơ",
+            "photo": "cake",
+            "messages": ["Tiệm có giao bánh không?", "Dạ có, tiệm giao trong nội thành Bảo Lộc."],
+            "status": "Đã trả lời"
+          }
+        },
+        {
+          "at": 9,
+          "text": "Yêu cầu riêng",
+          "screen": {
+            "kind": "dialog",
+            "source": "Tin nhắn · Mẫu riêng",
+            "title": "Tiệm bánh Bơ",
+            "photo": "cake",
+            "messages": ["Tiệm làm theo mẫu cho lớp con mình được không?", "Bạn gửi ảnh mẫu và ngày nhận giúp tiệm nhé."],
+            "status": "Chờ khách gửi mẫu"
+          }
+        },
+        {
+          "at": 14,
+          "text": "Xác nhận với thợ bánh",
+          "screen": {
+            "kind": "record",
+            "source": "Bếp bánh · Yêu cầu riêng",
+            "title": "Đơn bánh lớp học",
+            "rows": [
+              ["Số phần", "30"],
+              ["Trang trí", "Theo ảnh mẫu"],
+              ["Ngày nhận", "Sáng thứ bảy"]
+            ],
+            "note": "Chờ thợ bánh xác nhận",
+            "photo": "cake"
+          }
+        }
+      ],
+      "captions": [
+        {"at": 0, "text": "Sau khi đăng, ai theo dõi bình luận và tin nhắn?"},
+        {"at": 4.8, "text": "Trong phần quản trị cộng đồng, hai bên thống nhất"},
+        {"at": 9, "text": "câu nào có thể trả lời ngay và trường hợp nào cần chuyển về cửa hàng."},
+        {"at": 15.1, "text": "Ví dụ, đơn bánh theo mẫu riêng cần thợ xác nhận trước khi hẹn giờ giao."}
+      ]
+    },
+    {
+      "type": "overview",
+      "d": 28,
+      "ch": "Sau mỗi bài đăng",
+      "points": [
+        {
+          "at": 0,
+          "text": "Lượt lưu bài",
+          "screen": {
+            "kind": "report",
+            "source": "Thống kê · Lượt lưu",
+            "title": "Chủ đề được lưu nhiều",
+            "rows": [
+              ["Chọn cỡ bánh", "42", 100],
+              ["Trang trí bánh", "28", 67],
+              ["Chọn vị kem", "14", 33]
+            ],
+            "note": "7 ngày gần nhất"
+          }
+        },
+        {
+          "at": 5,
+          "text": "Tin nhắn và đơn hàng",
+          "screen": {
+            "kind": "compare",
+            "source": "Tiệm bánh Bơ · 7 ngày",
+            "title": "Từ tin nhắn đến đơn",
+            "columns": ["Chủ đề", "Tin nhắn", "Đơn"],
+            "rows": [
+              ["Cỡ bánh", "18", "6"],
+              ["Bắt kem", "9", "2"],
+              ["Mẫu có sẵn", "14", "7"]
+            ]
+          }
+        },
+        {
+          "at": 12,
+          "text": "Chủ đề tuần sau",
+          "screen": {
+            "kind": "post",
+            "network": "Tuần tới · Bản nháp",
+            "brand": "Tiệm bánh Bơ",
+            "photo": "cake",
+            "title": "Bánh cho lớp 30 bạn",
+            "action": "Duyệt bài"
+          }
+        }
+      ],
+      "captions": [
+        {"at": 0, "text": "Đến kỳ đánh giá, chúng tôi xem bài nào được lưu, video nào khiến khách hỏi thêm"},
+        {"at": 6.7, "text": "và nội dung nào dẫn tới đơn đặt bánh mà cửa hàng ghi nhận."},
+        {"at": 11.9, "text": "Nếu nhiều người hỏi bánh cho lớp học,"},
+        {"at": 15.2, "text": "tuần sau tiệm có thể giới thiệu mẫu cho ba mươi người."},
+        {"at": 19.7, "text": "Bạn có thể gửi ONMATE đường dẫn kênh"},
+        {"at": 23.4, "text": "và ba câu khách hay hỏi nhất để cùng lên ý tưởng."}
+      ],
+      "contact": 19.7
+    }
+  ]
+}

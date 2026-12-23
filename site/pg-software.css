@@ -45,19 +45,8 @@ button.os-app[aria-pressed="true"] .os-mono{box-shadow:0 0 0 3px var(--accent-gl
 .pk-x{flex:none;display:grid;place-items:center;width:24px;height:24px;margin:0;padding:0;border:0;border-radius:7px;font-family:inherit;font-size:16px;line-height:1;color:var(--text-4);background:none;cursor:pointer}
 .pk-x:hover,.pk-x:focus-visible{color:var(--text);background:var(--accent-bg)}
 .pk-body{padding:14px 14px 16px}
-.pk-group{margin:0 0 4px;font-size:10px;font-weight:600;letter-spacing:1.6px;text-transform:uppercase;color:var(--accent)}
 .pk-hint{margin:0 0 4px;font-size:13px;color:var(--text-2)}
-.pk-skel{margin-top:14px}
-.pk-lines{display:grid;gap:7px;margin:14px 0 4px}
-.pk-lines s{display:block;height:24px;border-radius:7px;border:1px solid var(--edge);background:color-mix(in srgb,var(--text) 4%,#0000)}
-.pk-lines s:nth-child(2){width:88%}.pk-lines s:nth-child(3){width:74%}
-.pk-skel i{display:block;height:8px;margin-bottom:7px;border-radius:5px;background:color-mix(in srgb,var(--text) 14%,#0000)}
-.pk-skel i:nth-child(1){width:72%}.pk-skel i:nth-child(2){width:46%}
-.pk-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:12px 0}
-.pk-cols s{height:32px;border:1px solid var(--accent-line);border-radius:8px;background:var(--accent-bg)}
-.pk-bars{display:flex;align-items:flex-end;gap:5px;height:72px}
-.pk-bars s{flex:1;height:var(--h);border-radius:4px 4px 0 0;background:linear-gradient(var(--accent),color-mix(in srgb,var(--accent) 25%,#0000))}
-.pk-note{margin:12px 0 0;font-size:11.5px;line-height:1.45;color:var(--text-4)}
+
 
 /* ---------- Phần mềm đã thực hiện: a window that lists built software, or says it is being updated ---------- */
 .sw-done{padding-top:36px}
@@ -109,7 +98,7 @@ button.os-app[aria-pressed="true"] .os-mono{box-shadow:0 0 0 3px var(--accent-gl
   .sw-hero h1{letter-spacing:-1.8px}
   .os-win.has-peek .os-body{grid-template-columns:minmax(0,1fr)}
   .os-peek{order:-1;margin:12px 14px 0}
-  .pk-skel,.pk-note{display:none}
+
   .pk-body{padding:12px 14px 14px}
   .os-desk{padding:12px 14px 6px}
   .os-apps{flex-wrap:nowrap;margin-right:-14px;padding-right:14px;overflow-x:auto;scrollbar-width:none}

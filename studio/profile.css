@@ -1,0 +1,124 @@
+/* About page. The three buying stages share one illustration space. */
+#onmate-identity[data-surface=gioi-thieu] #main {
+  background:var(--ground);
+  color:var(--ink);
+  font:400 16px/1.65 var(--type);
+  padding:0;
+  --profile-spacing:clamp(48px,6vw,100px);
+
+  & :is(h1,h2,h3,p) {margin:0; text-shadow:none; text-wrap:pretty;}
+  & :is(h1,h2) {font:440 clamp(38px,4.4vw,70px)/1.08 var(--display); letter-spacing:-.044em;}
+  & :is(h1,h2) em {font:inherit; font-style:italic; color:var(--signal);}
+  & .profile-intro {padding-top:var(--nav-space); background:var(--ground); isolation:isolate;}
+  & .profile-spread {
+    background:var(--ground); display:grid; grid-template-columns:.92fr 1.08fr; align-items:center;
+    gap:2vw; padding-block:clamp(40px,4.5vw,82px);
+  }
+  & .profile-crane {
+    width:100%; height:auto; filter:var(--art-filter);
+    mix-blend-mode:var(--art-blend); pointer-events:none;
+  }
+  & .profile-copy h1 {
+    margin-block:24px 20px; color:var(--ink);
+    font-size:clamp(58px,7.1vw,116px); line-height:1.01;
+  }
+  & .flow-lead {font:400 clamp(16px,1.3vw,20px)/1.72 var(--type); max-width:43ch; color:var(--secondary);}
+  & .profile-index {
+    display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center;
+    padding-block:8px; border-top:1px solid var(--rule); column-gap:24px;
+  }
+  & .profile-index a {
+    display:flex; align-items:center; min-height:44px; gap:12px;
+    color:var(--secondary); font:500 14px/1.5 var(--type);
+  }
+  & .profile-index a::after {content:"↓"; color:var(--signal); transition:translate .2s;}
+  & .profile-index a:hover {color:var(--ink);}
+  & .profile-index a:hover::after {translate:0 3px;}
+  & .buyer-path {
+    --ink:var(--studio-type); --signal:var(--foil); --secondary:var(--studio-secondary);
+    --rule:var(--studio-line); --focus:var(--foil);
+    background:var(--plate-night); color:var(--ink);
+    padding-block:var(--profile-spacing); isolation:isolate;
+  }
+  & .buyer-grid, & .profile-steps {
+    display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+    gap:clamp(32px,6vw,112px); align-items:center;
+  }
+  & .buyer-copy h2 {margin-top:20px; color:var(--ink);}
+  & .buyer-stages {
+    margin:clamp(24px,3vw,46px) 0 0; display:block;
+    border-block-end:1px solid var(--rule);
+  }
+  & .buyer-stages details {padding:0; border:0; border-top:1px solid var(--rule); background:none;}
+  & .buyer-stages summary {
+    display:flex; gap:12px; align-items:center; justify-content:space-between; cursor:pointer;
+    padding:18px 0; list-style:none; color:var(--secondary); font:500 clamp(17px,1.46vw,23px)/1.5 var(--type);
+  }
+  & .buyer-stages summary::-webkit-details-marker {display:none;}
+  & .buyer-stages summary::after {
+    content:""; width:14px; height:14px; flex-shrink:0;
+    background:linear-gradient(var(--signal) 0 0) center/100% 1.5px no-repeat,
+               linear-gradient(var(--signal) 0 0) center/1.5px 100% no-repeat;
+  }
+  & .buyer-stages [open] summary::after {background-size:100% 1.5px,0 0;}
+  & .buyer-stages summary:hover, & .buyer-stages [open] summary {color:var(--ink);}
+  & .buyer-stages p {color:var(--secondary); font:400 15px/1.75 var(--type); max-width:49ch;}
+  & .buyer-stages .flow-links {display:flex; flex-wrap:wrap; gap:0 22px; padding-block:8px 16px;}
+  & .buyer-stages .flow-links a {
+    display:inline-flex; align-items:center; min-height:44px; gap:8px;
+    font:500 14px/1.5 var(--type); color:var(--signal);
+  }
+  & .buyer-stages .flow-links a::after {content:"↗"; font:18px/1 var(--type);}
+  & .buyer-stages .flow-links a:hover {color:var(--ink); text-decoration:underline; text-underline-offset:5px;}
+  & .buyer-print {
+    display:grid; place-items:center; aspect-ratio:3/2; pointer-events:none;
+  }
+  & .buyer-print img {
+    grid-area:1/1; height:auto; width:100%; opacity:0;
+    transition:opacity .28s, transform .36s; transform:translateY(6px);
+  }
+  & .buyer-grid:not(:has(details:nth-child(n+2)[open])) .buyer-print img:first-child,
+  & .buyer-grid:has(details:nth-child(2)[open]) .buyer-print img:nth-child(2),
+  & .buyer-grid:has(details:nth-child(3)[open]) .buyer-print img:nth-child(3) {opacity:1; transform:none;}
+  & #doi-tac {padding-block:var(--profile-spacing); background:var(--ground)!important;}
+  & #doi-tac .abx-section-head {align-items:center; margin-bottom:38px;}
+  & #doi-tac .abx-label {display:none;}
+  & #doi-tac .abx-text-link {font:500 15px/1.55 var(--type); color:var(--signal); margin:0;}
+  & .abx-brand-note {margin-top:14px; font-size:12px;}
+  & .profile-process {background:var(--panel); padding-block:var(--profile-spacing);}
+  & .profile-steps {align-items:start;}
+  & .profile-steps .flow-link {margin-block:16px;}
+  & .profile-steps img {width:min(78%,420px); height:auto; mix-blend-mode:var(--art-blend); filter:var(--art-filter);}
+  & .profile-options {padding-block:var(--profile-spacing);}
+  & .flow-choices {display:grid; grid-template-columns:1fr 1fr; gap:4vw; margin-block:40px 24px;}
+  & .flow-choices a {
+    position:relative; display:grid; gap:10px; padding:26px 52px 26px 0;
+    border-block:1px solid var(--rule); color:var(--secondary); font:400 15px/1.5 var(--type);
+  }
+  & .flow-choices strong {color:var(--ink); font:450 clamp(24px,2.4vw,40px)/1.18 var(--display); letter-spacing:-.025em;}
+  & .flow-choices a::after {
+    content:"↗"; position:absolute; top:50%; right:0; translate:0 -50%;
+    color:var(--signal); font:400 28px/1 var(--type); transition:transform .2s;
+  }
+  & .flow-choices a:hover::after {transform:translate(3px,-3px);}
+  & .flow-choices a:hover strong {color:var(--signal);}
+  @media (max-width:960px) {
+    & .profile-spread {grid-template-columns:1fr .9fr;}
+    & .profile-copy h1 {font-size:clamp(52px,7vw,72px);}
+    & .buyer-grid {grid-template-columns:1.14fr .86fr;}
+  }
+  @media (max-width:740px) {
+    & .profile-spread, & .buyer-grid, & .profile-steps, & .flow-choices {grid-template-columns:1fr; gap:22px;}
+    & .profile-spread {padding-block:42px 18px;}
+    & .profile-crane {width:min(100%,450px); margin:auto;}
+    & .profile-copy h1 {font-size:clamp(54px,13.5vw,76px); margin-block:18px;}
+    & .profile-index {column-gap:8px; padding-block:4px;}
+    & .profile-index a {font-size:13px; gap:4px;}
+    & .profile-index a::after {content:none;}
+    & .buyer-print {width:min(100%,450px); margin-inline:auto;}
+    & .profile-steps img {display:none;}
+    & .flow-choices {gap:0; margin:20px 0 14px;}
+    & .flow-choices a + a {border-top:0;}
+    & #doi-tac .abx-section-head {gap:8px; margin-bottom:20px; align-items:start;}
+  }
+}

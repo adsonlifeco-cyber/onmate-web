@@ -34,20 +34,6 @@ if (toc) {
   }
 }
 
-/* subtle pointer parallax on the hero cards (fine pointers, motion allowed) */
-const stage = document.querySelector('.hero-stage');
-if (stage && matchMedia('(hover: hover) and (pointer: fine) and (min-width: 1001px)').matches && !reduce.matches) {
-  const stack = stage.querySelector('.stack');
-  stage.addEventListener('pointermove', event => {
-    const box = stage.getBoundingClientRect();
-    const x = (event.clientX - box.left) / box.width - 0.5;
-    const y = (event.clientY - box.top) / box.height - 0.5;
-    stack.style.setProperty('--ry', (-15 + x * 8).toFixed(2) + 'deg');
-    stack.style.setProperty('--rx', (7 - y * 6).toFixed(2) + 'deg');
-  });
-  stage.addEventListener('pointerleave', () => { stack.style.removeProperty('--ry'); stack.style.removeProperty('--rx'); });
-}
-
 /* ---- shared effects: moving band, count-up, pointer light, tilt (used by Dự án, Blog, Liên hệ) ---- */
 const motionOK = !reduce.matches;
 const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;

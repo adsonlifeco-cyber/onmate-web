@@ -1,0 +1,23 @@
+{% macro media(photo, site, alt="", priority=false) -%}
+{% if site %}
+<span class="pkg-site" data-layout="{{ site.layout }}"
+  {% if priority %}role="img" aria-label="Mẫu trang {{ site.heading|lower }} với mục {{ site.action|lower }}"{% else %}aria-hidden="true"{% endif %}>
+  <span class="pkg-screen">
+    <span class="pkg-masthead">
+      <span class="pkg-wordmark">{{ site.wordmark }}</span>
+      <span class="pkg-navigation">{{ site.category }}</span>
+      <span class="pkg-navigation">Liên hệ</span>
+    </span>
+    <span class="pkg-window">
+      <img src="{{ photo }}" width="1080" height="720" alt=""{% if priority %} fetchpriority="high"{% endif %}>
+      <span class="pkg-specimen">
+        <span>{{ site.heading }}</span>
+        <span>{{ site.action }} {{ icons.arrow | safe }}</span>
+      </span>
+    </span>
+  </span>
+</span>
+{% else %}
+<img src="{{ photo }}" width="1080" height="720" alt="{{ alt }}"{% if priority %} fetchpriority="high"{% endif %}>
+{% endif %}
+{%- endmacro %}

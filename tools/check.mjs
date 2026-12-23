@@ -10,4 +10,4 @@ export function checkSite(root){
  if(errors.length)throw new Error(errors.slice(0,40).join('\n'));
  return {files:files.length,bytes:files.reduce((n,f)=>n+fs.statSync(path.join(root,f)).size,0),checkedLinks,passed:true};
 }
-if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url))console.log(JSON.stringify(checkSite(path.resolve(import.meta.dirname,'../build')),null,2));
+if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url))console.log(JSON.stringify(checkSite(process.env.ONMATE_OUTPUT_DIR || path.resolve(import.meta.dirname,'../build')),null,2));

@@ -1,0 +1,116 @@
+{% from "package-media.html" import media %}
+{% from "package-price.html" import headline, breakdown, receipt %}
+{% set scope = offer.scope %}
+{% set choice = offer.selection %}
+{% set service_name = offer.title|join(" ") %}
+{% set question = scope.question %}
+<div id="packages" class="flow-frame pkg-deal pkg-landing" data-bundle="{{ scope.id }}">
+  <nav class="crumbs" aria-label="Đường dẫn">
+    <a href="/">Trang chủ</a><b aria-hidden="true">/</b>
+    <a href="/tron-goi/#tiet-kiem">Trọn gói tiết kiệm</a><b aria-hidden="true">/</b>
+    <span aria-current="page">{{ service_name }}</span>
+  </nav>
+  <div class="pkg-hero">
+    <div>
+      <h1>{{ scope.headline[0] }} <em>{{ scope.headline[1] }}</em></h1>
+      <p>{{ scope.intro }}</p>
+      {{ headline(offer.price) }}
+      <div class="flow-actions">
+        <a class="flow-button" href="#nhan-tu-van">Tư vấn ngay {{ icons.arrow | safe }}</a>
+        <a class="flow-link" href="#chi-phi">Xem chi phí {{ icons.down | safe }}</a>
+      </div>
+    </div>
+    {% set example = scope.example %}
+    {% set photo = scope.photo %}
+    {% set site = offer.site %}
+    {% set alt = scope.alt %}
+    {% include "package-proof.html" %}
+  </div>
+  <div class="pkg-budget" id="chi-phi">
+    {{ breakdown(offer.price) }}
+    <div class="pkg-purchase">
+      {{ receipt(offer.price, icons) }}
+      <a class="flow-link pkg-deliveries" href="#hang-muc">Xem {{ offer.work_count }} hạng mục bàn giao {{ icons.down | safe }}</a>
+    </div>
+  </div>
+  <div class="pkg-work" id="hang-muc">
+    <section class="pkg-plan" aria-labelledby="pkg-work-heading">
+      <div class="pkg-plan-head">
+        <h2 id="pkg-work-heading">{{ offer.work_count }} hạng mục <em>bàn giao.</em></h2>
+        <div class="pkg-plan-tools">
+          <button type="button" data-plan-toggle aria-controls="pkg-chapters" hidden>
+            <span>Mở tất cả</span><span>Thu gọn tất cả</span>
+          </button>
+          <a class="flow-link" href="{{ choice.href }}hang-muc.csv" download="onmate-{{ scope.id }}.csv">
+            {{ icons.down | safe }} Tải bảng CSV
+          </a>
+        </div>
+      </div>
+      <div id="pkg-chapters">
+        {% for group in scope.plan.groups %}
+        <details>
+          <summary>
+            <span><strong>{{ group.title }}</strong><span>{{ group.highlight }}</span></span>
+            <span class="pkg-timing">{{ group.timing }}</span>
+            {{ icons.down | safe }}
+          </summary>
+          <dl>
+            {% for task, amount, description in group.rows %}
+            <div>
+              <dt>{{ task }}</dt>
+              <dd class="pkg-amount">{{ amount }}</dd>
+              <dd>{{ description }}</dd>
+            </div>
+            {% endfor %}
+          </dl>
+          <p class="pkg-acceptance">{{ icons.check | safe }}<span><strong>Bạn nhận được</strong> {{ group.acceptance }}</span></p>
+        </details>
+        {% endfor %}
+      </div>
+    </section>
+    <aside aria-label="Tiến độ và phạm vi">
+      <section class="pkg-schedule">
+        <h2>Lộ trình <em>thực hiện.</em></h2>
+        <ol>
+          {% for time, title, description in scope.plan.milestones %}
+          <li>
+            <span>{{ time }}</span>
+            <h3>{{ title }}</h3>
+            <p>{{ description }}</p>
+          </li>
+          {% endfor %}
+        </ol>
+      </section>
+      <section class="pkg-terms">
+        <h2>Thời gian dự kiến</h2>
+        <p>{{ scope.terms }}</p>
+        <h3>Ngoài phạm vi gói</h3>
+        <p>{{ scope.separate }}</p>
+        <a class="flow-link" href="{{ choice.contact }}" data-inquiry="{{ choice.href }}"><span data-choice>Tư vấn ngay</span> {{ icons.arrow | safe }}</a>
+      </section>
+    </aside>
+  </div>
+  <section class="pkg-answers">
+    <h2>Trước khi <em>bắt đầu.</em></h2>
+    <div>
+      {% for item in scope.faq %}
+      <details>
+        <summary>{{ item.title }} {{ icons.down | safe }}</summary>
+        <p>{{ item.answer }}</p>
+        {% if item.alternative %}
+        <a class="flow-link" href="{{ item.alternative[1] }}">{{ item.alternative[0] }} {{ icons.arrow | safe }}</a>
+        {% endif %}
+      </details>
+      {% endfor %}
+      <details>
+        <summary>Tôi cần chuẩn bị gì? {{ icons.down | safe }}</summary>
+        <p>{{ scope.preparation }}</p>
+      </details>
+    </div>
+  </section>
+  {% include "package-lead.html" %}
+  <nav class="pkg-back" aria-label="Lựa chọn gói">
+    <a class="flow-link" href="/tron-goi/#tiet-kiem" aria-label="Các gói tiết kiệm của ONMATE">{{ icons.arrow | safe }} Các gói tiết kiệm</a>
+    <a class="flow-link" href="/tron-goi/#rieng-le">Chọn dịch vụ riêng lẻ {{ icons.arrow | safe }}</a>
+  </nav>
+</div>

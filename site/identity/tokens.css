@@ -1,0 +1,79 @@
+@font-face { font-family:"ONMATE Vietnam"; src:url("/identity/art/BeVietnamPro-Regular.woff2") format("woff2"); font-weight:400; font-display:swap; }
+@font-face { font-family:"ONMATE Vietnam"; src:url("/identity/art/BeVietnamPro-Medium.woff2") format("woff2"); font-weight:500; font-display:swap; }
+@font-face { font-family:"ONMATE Vietnam"; src:url("/identity/art/BeVietnamPro-SemiBold.woff2") format("woff2"); font-weight:600 700; font-display:swap; }
+@font-face {font-family:"ONMATE Newsreader";src:url("/identity/art/Newsreader.woff2") format("woff2");font-style:normal;font-weight:200 800;font-display:swap;}
+#onmate-identity {
+  --studio: #0e1c38;
+  --studio-panel: #162846;
+  --studio-type: #f8faff;
+  --studio-secondary: #c6d3e9;
+  --studio-line: #3d5074;
+  --studio-highlight: #b0caff;
+  --plate-night: #101e3e;
+  --plate-paper: #edf2fc;
+  --foil: #a9c6ff;
+  --measure: 1400px;
+  --gutter: clamp(20px, 6vw, 106px);
+  --corner: 7px;
+  --ink-blue: #174bd4;
+  --display:"ONMATE Newsreader",Georgia,serif;
+  --photo-ground:var(--studio);
+  --ground:var(--studio);
+  --panel:var(--studio-panel);
+  --ink:var(--studio-type);
+  --raised:#20375d;
+  --secondary:var(--studio-secondary);
+  --rule:var(--studio-line);
+  --art-blend: screen;
+  --art-filter: invert(1) hue-rotate(180deg) saturate(.7) brightness(1.4);
+  --signal: #a9c6ff;
+  --signal-ink: #102044;
+  --action: #bfd5ff;
+  --action-hover: #d9e6ff;
+  --action-ink: #0c1830;
+  --focus: #bfd5ff;
+  --mark:url('/assets/brand/onmate-logo-on-dark.svg');
+  --type:'ONMATE Vietnam','Segoe UI',Arial,sans-serif;
+  --rhythm:clamp(48px,6vw,96px);
+  --inset:max(var(--gutter),calc((100% - var(--measure))/2));
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s6:24px; --s10:40px;
+  --heading:clamp(36px,4.5vw,76px); --subheading:clamp(27px,3.4vw,54px);
+  color-scheme:dark;
+}
+#onmate-identity[data-theme=ice], #onmate-identity[data-surface=missing], #onmate-identity[data-surface=admin] {
+  --ground: #fafaf7;
+  --panel: #ffffff;
+  --ink: #101d36;
+  --secondary: #465368;
+  --rule: #d8dfe8;
+  --raised: #eff3fa;
+  --action: var(--ink-blue);
+  --action-hover: #1039ac;
+  --action-ink: white;
+  --signal: var(--ink-blue);
+  --signal-ink: white;
+  --focus: #1647c0;
+  --art-blend: multiply;
+  --art-filter: contrast(1.025);
+  --mark:url('/assets/brand/onmate-logo-on-light.svg');
+  color-scheme:light;
+}
+#onmate-identity[data-theme=aurora] {--ground:#0e1716;--panel:#162421;--raised:#223431;--rule:#42615b;--signal:#8aeac9;--secondary:#b6ccc4;}
+#onmate-identity[data-theme=ocean] {--ground:#0b1822;--panel:#122735;--raised:#1b3546;--rule:#425f72;--signal:#99dafb;--secondary:#b6cbd7;}
+#onmate-identity body, #onmate-identity :is(main,body.om-inner,main>section,.lf-wrap,.site-footer,#page-content,.po,.ct-page,.jr-top,.jr-reading,.sx-section,.film-page) {
+ --bg-night:var(--ground);--bg:var(--ground);--bg-alt:var(--panel);--bg-deep:var(--ground);
+ --surface:var(--panel);--surface-2:var(--raised);--surface-3:var(--raised);--card:var(--panel);
+ --text:var(--ink);--text-2:var(--ink);--text-3:var(--secondary);--text-4:var(--secondary);
+ --cyan:var(--signal);--btn:var(--action);--btn-text:var(--action-ink);--edge:var(--rule);--edge-strong:var(--rule);
+ --chrome-bg:var(--ground);--chrome-edge:var(--rule);--om-plane:var(--ground);--om-panel:var(--panel);
+ --om-shadow:none;--om-ink:var(--ink);--om-muted:var(--secondary);--bp-bg:var(--ground);
+ --bp-surface:var(--panel);--bp-card:var(--panel);--bp-ink:var(--ink);--bp-muted:var(--secondary);--bp-line:var(--rule);--bp-accent:var(--signal);
+ --jr-bg:var(--ground);--jr-panel:var(--panel);--jr-text:var(--ink);--jr-muted:var(--secondary);--jr-accent:var(--signal);--jr-line:var(--rule);--jr-raised:var(--raised);
+ --ct-bg:var(--ground);--ct-panel:var(--panel);--ct-ink:var(--ink);--ct-muted:var(--secondary);--ct-line:var(--rule);--ct-accent:var(--signal);
+ --sx-bg:var(--ground);--sx-surface:var(--panel);--sx-ink:var(--ink);--sx-text:var(--ink);--sx-muted:var(--secondary);--sx-line:var(--rule);--sx-accent:var(--signal);
+ --pu-bg:var(--ground);--pu-text:var(--ink);--pu-muted:var(--secondary);--pu-line:var(--rule);--pu-red:var(--signal);--pu-gutter:var(--gutter);--pu-max:var(--measure);
+}
+#onmate-identity body {background-color:var(--ground);color:var(--ink);font-family:var(--type);}
+#onmate-identity :where(a,button,summary,input,textarea,select):focus-visible {outline:3px solid var(--focus);outline-offset:3px;}
+#onmate-identity ::selection {color:var(--signal-ink);background:var(--signal);}
+@media(prefers-reduced-motion:reduce){#onmate-identity{scroll-behavior:auto} #onmate-identity .work-viewer *{animation:none;transition:none}}

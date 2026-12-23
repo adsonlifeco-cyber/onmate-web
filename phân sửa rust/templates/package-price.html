@@ -1,0 +1,55 @@
+{% macro starting(price) -%}
+<span class="pkg-start">
+  <span class="pkg-money">Chỉ từ <strong>{{ price.total|vnd }}</strong></span>
+  {% if price.period %}
+  <span class="pkg-period">{{ price.period }}</span>
+  {% endif %}
+</span>
+{%- endmacro %}
+
+{% macro headline(price) -%}
+<a class="pkg-fee-link" href="#chi-phi">
+  {{ starting(price) }}
+  {% if price.discount %}<span>Đã giảm {{ price.discount }}%</span>{% endif %}
+</a>
+{%- endmacro %}
+
+{% macro breakdown(price) -%}
+<section class="pkg-fees"{% if not price.discount %} id="chi-phi"{% endif %} aria-labelledby="pkg-fees-heading">
+  <h2 id="pkg-fees-heading">Công việc <em>và chi phí.</em></h2>
+  <dl class="pkg-lines">
+    {% for part in price.parts %}
+      {% for entry in part.lines %}
+      <div>
+        <dt>{{ entry.name }}</dt>
+        <dd class="pkg-line-total">{{ entry.amount|vnd }}</dd>
+        <dd class="pkg-line-scope">{{ entry.delivery }}</dd>
+        {% if entry.quantity > 1 %}
+        <dd class="pkg-line-unit">{{ entry.quantity }} × {{ entry.unit_price|vnd }}</dd>
+        {% endif %}
+      </div>
+      {% endfor %}
+    {% endfor %}
+  </dl>
+  {% if not price.discount %}
+  <div class="pkg-base"><span>Giá gói</span>{{ starting(price) }}</div>
+  <p class="pkg-price-note">{{ price.note }}</p>
+  {% endif %}
+</section>
+{%- endmacro %}
+
+{% macro receipt(price, icons) -%}
+<aside class="pkg-receipt" aria-labelledby="pkg-total-heading">
+  <h2 id="pkg-total-heading">Giá trọn gói</h2>
+  <dl>
+    {% for part in price.parts %}
+    <div class="pkg-component"><dt>{{ part.name }}</dt><dd>{{ part.amount|vnd }}</dd></div>
+    {% endfor %}
+    <div class="pkg-subtotal"><dt>Cộng từng phần</dt><dd>{{ price.subtotal|vnd }}</dd></div>
+    <div class="pkg-discount"><dt>Giảm {{ price.discount }}%</dt><dd>−{{ price.saving|vnd }}</dd></div>
+  </dl>
+  {{ starting(price) }}
+  <p>{{ price.note }}</p>
+  <a href="#nhan-tu-van">Tư vấn ngay {{ icons.arrow | safe }}</a>
+</aside>
+{%- endmacro %}

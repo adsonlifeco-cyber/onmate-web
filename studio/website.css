@@ -1,0 +1,133 @@
+/* Website services — compare outcomes first, open the worked example on demand. */
+#onmate-identity .ga-lp #page-content {
+  --web-gap:clamp(24px,4vw,72px);
+  /* This is a sample client's page. Its colors are independent of the site theme. */
+  & .web-preview {
+    display:grid; place-items:center; width:100%; height:100%; container-type:inline-size;
+    background:#e8dfd2; color:#233d32;
+  }
+  & .service-visual:has(.sample-trigger:not([hidden])) .web-preview {cursor:pointer;}
+  & .preview-page {
+    display:block; width:89%; overflow:hidden; border-radius:1.3cqw;
+    background:#fffcf5; box-shadow:0 2cqw 4cqw #47341a26;
+  }
+  & .preview-bar {
+    display:block; position:relative; padding:1.4cqw; text-align:center;
+    font:500 2.1cqw/1.4 var(--type); background:#fff; color:#59655e;
+    border-bottom:1px solid #233d321a;
+  }
+  & .preview-bar::before {
+    content:""; position:absolute; top:2.35cqw; left:2.4cqw; width:1.2cqw; height:1.2cqw;
+    background:#ced2cf; border-radius:50%; box-shadow:2.1cqw 0 #ced2cf,4.2cqw 0 #ced2cf;
+  }
+  & .preview-offer {display:grid; grid-template-columns:48% 52%; height:46cqw;}
+  & .preview-offer img {width:100%; height:100%; min-height:0; object-fit:cover;}
+  & .preview-copy {
+    display:flex; flex-direction:column; justify-content:center; align-items:start; padding-left:4cqw;
+    font:400 2.25cqw/1.4 var(--type);
+  }
+  & .preview-copy > span:first-child {
+    font:600 2.75cqw/1.2 var(--display); letter-spacing:.04em;
+  }
+  & .preview-copy b {
+    margin:4.1cqw 0 1cqw; color:#233d32;
+    font:460 6.2cqw/1.06 var(--display); letter-spacing:-.04em;
+  }
+  & .preview-button {
+    margin-top:3.2cqw; padding:1.3cqw 2.4cqw; font-weight:500;
+    background:#233d32; color:white; border-radius:.6cqw;
+  }
+  & :is(.web-choice,.web-items-head,.web-contact,.web-related,.web-terms) h2 {
+    margin:0; color:var(--ink); text-wrap:balance;
+    font:440 var(--flow-section)/1.12 var(--display); letter-spacing:-.04em;
+  }
+  & :is(.web-choice,.web-items-head,.web-contact,.web-related) h2 em {
+    font:inherit; font-style:italic; color:var(--signal);
+  }
+  & :is(.web-primary,.web-secondary) a {
+    color:var(--ink); text-decoration:none; display:flex; min-width:0; flex-direction:column;
+    gap:6px; padding:18px 0; border-bottom:1px solid var(--rule);
+  }
+  & :is(.web-primary,.web-secondary) strong {
+    display:flex; align-items:baseline; justify-content:space-between; gap:12px;
+    font:550 clamp(17px,1.42vw,22px)/1.4 var(--type); letter-spacing:-.02em;
+  }
+  & :is(.web-primary,.web-secondary) a:is(:hover,:focus-visible) strong,
+  & .web-arrow {color:var(--signal);}
+  & :is(.web-primary,.web-secondary) a > span,
+  & #campaigns .pick .web-item-text {
+    font:400 15px/1.55 var(--type); color:var(--secondary); text-wrap:pretty;
+  }
+  & .web-primary {
+    display:grid; grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:clamp(18px,2.3vw,40px); margin-top:12px;
+  }
+  & .web-primary img {
+    width:100%; height:auto; aspect-ratio:1.75; object-fit:cover;
+    border-radius:var(--corner); background:var(--raised); margin-bottom:12px;
+  }
+  & #chuong #dich-vu.web-choice, & #chuong #lien-he:has(.web-contact) {
+    display:grid; grid-template-columns:minmax(0,2fr) minmax(0,3fr);
+    align-items:start; gap:var(--web-gap);
+  }
+  & #dich-vu.web-choice h2 {max-width:17ch;}
+  & .web-secondary a {
+    display:grid; grid-template-columns:minmax(0,4fr) minmax(0,5fr);
+    align-items:baseline; gap:18px; position:relative; padding-right:32px;
+  }
+  & .web-secondary a:first-child {border-top:1px solid var(--ink);}
+  & .web-secondary .web-arrow {position:absolute; right:0;}
+  & .web-related {padding-block:var(--flow-space);}
+  & .web-related h2 {font-size:clamp(28px,2.6vw,40px);}
+  & .web-items-head {
+    display:flex; align-items:baseline; justify-content:space-between;
+    flex-wrap:wrap; gap:6px 18px; margin-bottom:20px;
+  }
+  & #campaigns .web-items .pick[aria-expanded=true] {
+    border-color:var(--signal); box-shadow:0 1px var(--signal);
+  }
+  & #campaigns .web-items .pick:is([aria-expanded=true],:hover) strong {color:var(--signal);}
+  & #campaigns .web-items .pick-body {display:grid;}
+  & #campaigns .web-items .pick-body strong {display:flex; justify-content:space-between;}
+  & #campaigns .web-items .pick-arrow {color:var(--signal);}
+  & #campaigns:has(.web-items):not(:has([data-panel]:not([hidden]))) ~ #recap:not(:target) {display:none;}
+  & #chi-phi {
+    display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); background:var(--raised);
+    margin-block:24px var(--web-gap); padding:clamp(24px,3vw,54px);
+    border-radius:var(--corner); scroll-margin-top:calc(var(--nav-space) + 74px);
+  }
+  & #chuong #chi-phi {margin-top:var(--flow-space); margin-bottom:0;}
+  & #chi-phi > div {display:flex; flex-direction:column; align-items:start;}
+  & #chi-phi > div:first-child {padding-right:var(--web-gap);}
+  & #chi-phi > div + div {padding-left:var(--web-gap); border-left:1px solid var(--rule);}
+  & .web-terms h2 {font-size:clamp(29px,2.7vw,42px);}
+  & :is(.web-terms,.web-contact) p {
+    color:var(--secondary); margin:12px 0; text-wrap:pretty; max-width:52ch;
+    font:400 16px/1.65 var(--type);
+  }
+  & :is(.web-terms,.web-contact,.web-items-head) a {
+    display:inline-flex; align-items:center; gap:10px; min-height:44px;
+    color:var(--signal); text-decoration:none; font:500 15px/1.5 var(--type); margin-top:auto;
+  }
+  & :is(.web-terms,.web-contact,.web-items-head) a:hover {text-decoration:underline; text-underline-offset:4px;}
+  & #chuong #lien-he .lf-lp {margin:0; min-width:0; width:100%; max-width:none;}
+  @media (max-width:960px) {
+    & #chuong #dich-vu.web-choice, & #chuong #lien-he:has(.web-contact) {grid-template-columns:100%;}
+    & #dich-vu.web-choice h2 {max-width:none;}
+    & .web-secondary a {grid-template-columns:minmax(0,2fr) minmax(0,3fr);}
+  }
+  @media (max-width:700px) {
+    & .web-primary, & #chi-phi, & .web-secondary a {grid-template-columns:minmax(0,1fr); gap:4px;}
+    & .web-primary a:has(img) {
+      display:grid; grid-template-columns:28% minmax(0,1fr);
+      grid-template-rows:auto auto; gap:4px 14px;
+    }
+    & .web-primary img {aspect-ratio:1; grid-row:1/3; align-self:center; margin:0;}
+    & .web-primary strong {align-self:end;}
+    & #chi-phi {padding:24px 20px 14px; gap:16px;}
+    & #chi-phi > div:first-child {padding-right:0;}
+    & #chi-phi > div + div {padding:24px 0 0; border-left:0; border-top:1px solid var(--rule);}
+    & .web-items-head {margin-bottom:4px;}
+    & .web-terms p {margin:8px 0 4px;}
+  }
+}

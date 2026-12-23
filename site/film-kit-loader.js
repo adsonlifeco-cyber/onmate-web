@@ -5,7 +5,7 @@
 // `deps` (families it builds on).
 import {h} from './film-kit.js';
 
-const V = 'k18'; // cache buster of the kit files, bumped when one of them changes
+const V = 'k19'; // cache buster of the kit files, bumped when one of them changes
 const FAMILY = /^[a-z][a-z0-9]*$/;
 const REG = new Map(); // 'family.name' -> render function
 const LOADED = new Map(); // family -> Promise

@@ -64,10 +64,10 @@ export const serviceGroups = [
  slug:'du-lieu-phan-tich', short:'Dữ liệu & CRM', icon:'chart',
  headline:'Gom khách hàng và số liệu về một nơi, để biết ai cần được chăm sóc và điều gì đang hiệu quả.',
  signs:['Thông tin khách hàng nằm trong nhiều file, nhiều người giữ.','Không rõ ai đang phụ trách khách hàng và bước tiếp theo là gì.','Báo cáo mất nhiều thời gian tổng hợp và khó tin cậy.'],
- scope:['Khảo sát nhu cầu và quy trình làm việc hiện tại','Đề xuất giải pháp triển khai Bitrix24: CRM, dự án, nhân sự, tự động hóa','Cấu hình người dùng, phòng ban, phân quyền và quy trình','CRM và bán hàng: khách hàng, pipeline, báo giá, hợp đồng','Quản lý công việc và dự án: deadline, Kanban, Gantt','Kết nối email, tổng đài IP, website, mạng xã hội','Thiết lập đo lường: GA4, Tag Manager, Pixel, báo cáo','Đào tạo sử dụng theo phòng ban và hỗ trợ giai đoạn đầu'],
- steps:['Thu thập thông tin và cài đặt nền tảng','Tư vấn triển khai, làm việc cùng các phòng ban','Cài đặt kết nối, quy trình và dữ liệu vào hệ thống','Đào tạo và hướng dẫn sử dụng','Hỗ trợ, tùy chỉnh và bảo trì trong quá trình sử dụng'],
- timeline:[['Thu thập thông tin và cài đặt','Khoảng 2 ngày'],['Tư vấn cùng các phòng ban','Khoảng 1 ngày'],['Cài đặt kết nối, quy trình, dữ liệu','Khoảng 2 ngày'],['Đào tạo và hướng dẫn','Khoảng 2 ngày'],['Hỗ trợ và tùy chỉnh','Trong suốt thời gian sử dụng']],
- outputs:['Danh mục trường dữ liệu, giai đoạn khách hàng và quy tắc phân công.','Hệ thống đã cấu hình, phân quyền và kết nối với công cụ đang dùng.','Tài liệu sử dụng, đào tạo theo phòng ban và báo cáo vận hành.'],
+ scope:['Khảo sát nhu cầu và quy trình làm việc hiện tại','Đề xuất giải pháp triển khai Bitrix24: CRM, dự án, nhân sự, tự động hóa','Cấu hình người dùng, phòng ban, phân quyền và quy trình','CRM và bán hàng: khách hàng, pipeline, báo giá, hợp đồng','Quản lý công việc và dự án: deadline, Kanban, Gantt','Kết nối email, tổng đài IP, website, mạng xã hội','Thiết lập đo lường: GA4, Tag Manager, Pixel, báo cáo','Hỗ trợ từng phòng ban trong giai đoạn đầu'],
+ steps:['Thu thập thông tin và cài đặt nền tảng','Tư vấn triển khai, làm việc cùng các phòng ban','Cài đặt kết nối, quy trình và dữ liệu vào hệ thống','Bàn giao tài liệu sử dụng','Hỗ trợ, tùy chỉnh và bảo trì trong quá trình sử dụng'],
+ timeline:[['Thu thập thông tin và cài đặt','Khoảng 2 ngày'],['Tư vấn cùng các phòng ban','Khoảng 1 ngày'],['Cài đặt kết nối, quy trình, dữ liệu','Khoảng 2 ngày'],['Bàn giao tài liệu','Khoảng 2 ngày'],['Hỗ trợ và tùy chỉnh','Trong suốt thời gian sử dụng']],
+ outputs:['Danh mục trường dữ liệu, giai đoạn khách hàng và quy tắc phân công.','Hệ thống đã cấu hình, phân quyền và kết nối với công cụ đang dùng.','Tài liệu sử dụng và báo cáo vận hành.'],
  prepare:['Cách hiện tại lưu thông tin khách hàng (file, phần mềm, sổ sách).','Các bước từ khi có khách hàng đến khi chốt hoặc chăm sóc sau bán.','Số phòng ban và người dùng sẽ sử dụng hệ thống.','Công cụ cần kết nối: email, tổng đài, website, mạng xã hội.'],
  featured:['crm','ga4','google-tag-manager','looker-studio']
 },
@@ -94,23 +94,12 @@ export const serviceGroups = [
  featured:['marketing-strategy','digital-transformation','customer-journey','marketing-funnel']
 },
 {
- slug:'dao-tao-digital-marketing', short:'Đào tạo', icon:'book',
- headline:'Trang bị cho đội ngũ cách dùng AI và marketing số vào công việc hằng ngày, có thực hành.',
- signs:['Đội ngũ có công cụ nhưng chưa dùng hiệu quả vào công việc thực.','Mỗi người dùng AI một kiểu, chưa có quy chuẩn chung.','Cần đào tạo cho đúng phòng ban thay vì khóa học đại trà.'],
- scope:['Đào tạo ứng dụng Gemini và hệ sinh thái AI Google cho quản lý và nhân sự văn phòng','Thư viện prompt cho email, tài liệu, báo cáo, họp, giao việc','Gmail, Docs, Drive, Sheets, Slides, Meet, Chat ở mức nâng cao','NotebookLM và quản lý tri thức nội bộ','Module theo phòng ban: Sales, chăm sóc khách hàng, HR, truyền thông','AI sáng tạo nội dung: hình ảnh, video, kịch bản','Quy chế sử dụng AI an toàn, kiểm chứng đầu ra, bảo mật dữ liệu','Chương trình Digital Marketing thực chiến theo kênh đội ngũ đang dùng'],
- steps:['Xác định đối tượng và mục tiêu đào tạo','Chọn gói nền tảng và module phù hợp','Học có thực hành trên tình huống công việc thật','Xây thư viện prompt và mẫu làm việc cho phòng ban','Đánh giá và định hướng áp dụng sau khóa'],
- timeline:[['Gói nền tảng cho quản lý','5 buổi, mỗi buổi khoảng 3–3,5 giờ (15–17 giờ)'],['Module nâng cao','1 buổi hoặc 1 ngày'],['Module theo phòng ban','1–2 ngày'],['Hình thức','Online, tại doanh nghiệp hoặc kết hợp']],
- outputs:['Thư viện prompt nội bộ 5–10 mẫu cho công việc quản lý.','Một mô hình sổ tay tri thức mẫu cho phòng ban.','Nguyên tắc dùng AI an toàn: luôn kiểm chứng, ẩn danh dữ liệu nhạy cảm.'],
- prepare:['Đối tượng tham gia: chức danh, phòng ban, số người.','Công việc hằng ngày mất nhiều thời gian nhất.','Công cụ đang dùng (Google Workspace, Microsoft, CRM).','Hình thức mong muốn và thời gian có thể dành.'],
- featured:['ai-marketing','google-ads','seo','dao-tao-doi-ngu-marketing-noi-bo']
-},
-{
  slug:'crm-quan-ly-khach-hang', short:'CRM', icon:'users',
  headline:'Gom khách hàng về một hệ thống, để mỗi khách có người phụ trách và bước tiếp theo rõ ràng.',
  signs:['Khách để lại thông tin ở nhiều nơi: form, tin nhắn, cuộc gọi, bảng tính.','Không rõ ai đang theo khách nào và khách đang ở bước nào của quá trình bán.','Có CRM nhưng đội ngũ ít dùng, dữ liệu trùng lặp hoặc báo cáo không khớp thực tế.'],
  scope:['Tư vấn chọn nền tảng CRM theo quy trình bán, số người dùng và kênh cần kết nối','Mô tả quy trình bán và dựng bộ trường thông tin vừa đủ','Thiết lập pipeline, giai đoạn, điều kiện chuyển bước và quy tắc phân công','Cấu hình Bitrix24 hoặc HubSpot theo tài liệu hiện hành của nhà cung cấp','Kết nối form website, tin nhắn, cuộc gọi và đơn hàng vào CRM','Rà trùng, chuẩn hóa và chuyển dữ liệu cũ sang CRM, có nhập thử trước','Dựng báo cáo và dashboard theo vai trò quản lý, bán hàng, chăm sóc','Hướng dẫn đội ngũ và rà soát cách dùng định kỳ'],
- steps:['Mô tả quy trình bán, nguồn khách và người dùng CRM','Chọn nền tảng, dựng trường thông tin, pipeline và phân quyền','Kết nối nguồn khách, chuyển dữ liệu cũ và kiểm thử bằng khách mẫu','Đào tạo đội ngũ và đặt báo cáo theo vai trò','Rà soát cách dùng và điều chỉnh sau khi vận hành'],
- timeline:[['Tư vấn và mô tả quy trình','Chốt sau buổi khảo sát đầu tiên, theo quy mô đội bán hàng'],['Cấu hình và kết nối','Tùy số nguồn khách, số pipeline và số người dùng'],['Chuyển dữ liệu cũ','Tùy lượng dữ liệu và mức độ sạch của dữ liệu'],['Đào tạo và chạy thử','Theo số nhóm người dùng đã thống nhất'],['Hỗ trợ và rà soát','Theo mốc đã thống nhất sau bàn giao']],
+ steps:['Mô tả quy trình bán, nguồn khách và người dùng CRM','Chọn nền tảng, dựng trường thông tin, pipeline và phân quyền','Kết nối nguồn khách, chuyển dữ liệu cũ và kiểm thử bằng khách mẫu','Thiết lập báo cáo theo vai trò','Rà soát cách dùng và điều chỉnh sau khi vận hành'],
+ timeline:[['Tư vấn và mô tả quy trình','Chốt sau buổi khảo sát đầu tiên, theo quy mô đội bán hàng'],['Cấu hình và kết nối','Tùy số nguồn khách, số pipeline và số người dùng'],['Chuyển dữ liệu cũ','Tùy lượng dữ liệu và mức độ sạch của dữ liệu'],['Chạy thử và bàn giao','Theo số nhóm người dùng đã thống nhất'],['Hỗ trợ và rà soát','Theo mốc đã thống nhất sau bàn giao']],
  outputs:['Quy trình bán, bộ trường thông tin và quy tắc phân công đã thống nhất.','CRM đã cấu hình, kết nối nguồn khách và được kiểm thử bằng khách mẫu.','Tài liệu hướng dẫn, báo cáo theo vai trò và nhịp rà soát sau bàn giao.'],
  prepare:['Cách hiện tại lưu thông tin khách hàng (bảng tính, phần mềm, sổ sách, tin nhắn).','Các bước từ khi có khách đến khi chốt hoặc chăm sóc sau bán.','Số người dùng, vai trò và nơi khách để lại thông tin hiện nay.','CRM đang dùng (nếu có) và điều bạn chưa hài lòng ở cách dùng hiện tại.'],
  featured:['tu-van-chon-crm','bitrix24','lead-pipeline','bao-cao-dashboard-crm']
@@ -122,7 +111,7 @@ export const serviceBySlug = Object.fromEntries(serviceGroups.map(group => [grou
 // Project categories (evidence-backed client groups) mapped to the service groups that explain them.
 export const projectServiceMap = {
  website:['website-landing-page'],
- ecommerce:['thuong-mai-dien-tu','quang-cao-da-kenh'],
+ marketing:['quang-cao-da-kenh'],
  crm:['crm-quan-ly-khach-hang','du-lieu-phan-tich'],
- 'ai-systems':['ai-tu-dong-hoa','dao-tao-digital-marketing']
+ 'ai-systems':['ai-tu-dong-hoa']
 };

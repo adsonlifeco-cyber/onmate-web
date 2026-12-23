@@ -1,0 +1,24 @@
+<div class="pkg-proof">
+  <details>
+    <summary>
+      {{ media(photo, site, alt, true) }}
+      <span class="pkg-caption">
+        {{ icons.book | safe }}
+        <span>{{ example.action }}</span><span>Quay lại ảnh</span>
+        {{ icons.arrow | safe }}
+      </span>
+    </summary>
+    <div class="pkg-example">
+      <div class="pkg-example-title">
+        <img src="{{ example.image }}" width="144" height="112" alt="" loading="lazy">
+        <h2>{{ example.title }}</h2>
+      </div>
+      <dl>
+        {% for key, value in example.rows %}
+        <div><dt>{{ key }}</dt><dd>{{ value }}</dd></div>
+        {% endfor %}
+      </dl>
+      <p>Ví dụ minh họa</p>
+    </div>
+  </details>
+</div>

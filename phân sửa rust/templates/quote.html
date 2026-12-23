@@ -1,0 +1,20 @@
+<strong aria-live="polite"></strong>
+<ul></ul>
+<div class="st-actions">
+  <button type="button" data-find></button>
+  <button type="button" aria-controls="st-bundles" aria-expanded="false">+ Thêm gói</button>
+  <button type="button" data-download>Tải yêu cầu ↓</button>
+</div>
+<div id="st-bundles" hidden>
+  <select aria-label="Dịch vụ trọn gói" data-family>
+    <option value="">Chọn dịch vụ</option>
+  </select>
+  <select aria-label="Mức gói" data-level disabled>
+    <option value="">Chọn mức</option>
+  </select>
+  <button type="button" disabled>Thêm</button>
+  <div class="st-package-preview" aria-live="polite" hidden>
+    <div><span data-preview-fee></span><span class="st-related-note" data-preview-note></span></div>
+    <a data-preview-link>Xem chi tiết <span aria-hidden="true">↗</span></a>
+  </div>
+</div>

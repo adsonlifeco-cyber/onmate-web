@@ -1,1 +1,203 @@
-{"title":"Dữ liệu & Phân tích","kits":["dov"],"ac":"#4285f4","scenes":[{"type":"title","d":5,"ch":"Mở đầu","title":"Dữ liệu & Phân tích","kicker":"ONMATE · NHÓM DỊCH VỤ","cap":"Chọn dịch vụ theo chuyện số liệu của bạn, rồi làm từng bước có người duyệt."},{"type":"situation","mock":"dov.doSit","d":8,"ch":"Tình huống","lead":"Tình huống.","cap":"Ba tình huống hay gặp, mỗi tình huống bắt đầu từ hai dịch vụ.","note":"Dựng lại · dữ liệu mẫu; tình huống của bạn sẽ khác.","callout":"Bắt đầu từ chỗ số liệu đang rối","callAt":6.2},{"type":"journey","d":8,"ch":"Bức tranh","lead":"Bức tranh.","cap":"Dữ liệu đi qua bốn chặng; chặng nào cũng có người giữ và người duyệt.","tag":"Đo đúng trước, đọc sau","steps":[{"t":"Đo trên website","s":"Sự kiện, thẻ đo, dữ liệu gửi đi"},{"t":"Đo quảng cáo","s":"Chuyển đổi, tên chiến dịch, báo cáo"},{"t":"Bảng số và báo cáo","s":"Một định nghĩa, một người giữ"},{"t":"Dữ liệu khách hàng","s":"Hồ sơ, kết nối, hành vi"}]},{"type":"feature","mock":"dov.doMap","d":9.5,"ch":"Mười hai dịch vụ","chip":"Mười hai dịch vụ","lead":"Mười hai dịch vụ.","cap":"Bốn nhóm việc: đo, đọc quảng cáo, bảng số và dữ liệu khách hàng.","note":"Dựng lại · minh hoạ phạm vi; phạm vi cụ thể chốt sau khảo sát.","callout":"Chọn phần cần thiết sau khảo sát","callAt":7.2},{"type":"compare","d":11,"ch":"Chọn theo tình huống","chip":"Chọn theo tình huống","lead":"Chọn theo tình huống.","cap":"Mỗi tình huống bắt đầu từ vài dịch vụ, không cần làm tất cả.","cols":[{"sub":"Hai nơi báo hai số khác nhau","h":"Đếm cho khớp","items":["Chốt sự kiện nào tính là đơn","Kiểm tra thẻ đo trước khi tin số","Ghi cách tính ở một nơi"],"ch":["Google Analytics 4","Conversion Tracking"]},{"sub":"Báo cáo làm tay, gửi muộn","h":"Gom về một bảng số","items":["Mỗi chỉ số một định nghĩa","Báo cáo tự gửi, có người nhận","Có người xem lại trước khi gửi"],"ch":["Dashboard","Báo cáo tự động"]},{"sub":"Khách để lại số, chưa ai gọi","h":"Nối khách với người gọi","items":["Mỗi khách một người phụ trách","Nối form với CRM, có báo lỗi","Loại trùng theo quy tắc chung"],"ch":["CRM","Data Integration"]}]},{"type":"flow","d":9,"ch":"Quy trình","chip":"Quy trình","lead":"Quy trình.","cap":"Bốn bước, mỗi bước có đầu ra do người duyệt xác nhận.","tag":"Mỗi mốc có đầu ra được duyệt","nodes":[{"t":"Nghe và hỏi","s":"Số nào đang dùng, ai đọc","out":["Danh sách số đang dùng","Người đọc từng số","Quyền truy cập đang có"]},{"t":"Kiểm kê và chốt","s":"Sự kiện, cách đặt tên, định nghĩa","out":["Danh sách sự kiện cần đo","Quy tắc đặt tên","Định nghĩa từng chỉ số"]},{"t":"Cài và kiểm tra","s":"Cài thật, thử từng sự kiện","out":["Thẻ đo chạy thử","Số khớp với đơn thật","Danh sách lỗi cần sửa"]},{"t":"Bàn giao, đồng hành","s":"Hướng dẫn đọc số, xem lại theo nhịp","out":["Hướng dẫn đọc báo cáo","Nhịp xem lại số liệu"]}]},{"type":"metrics","d":8,"ch":"Mục tiêu","chip":"Mục tiêu","lead":"Mục tiêu.","cap":"Chọn tiêu chí theo vấn đề cần giải; đây là mốc thử, chưa phải dự báo.","note":"Ghi rõ hiện trạng, nguồn kiểm tra và người phụ trách trước khi bắt đầu.","cols":["Mục tiêu","Theo dõi","Đọc thế nào"],"rows":[{"a":"Số đo khớp với thực tế","b":"Số đơn trên website so với đơn thật","c":"Cùng khoảng thời gian, cùng cách đếm"},{"a":"Báo cáo đến đúng hạn","b":"Số tuần báo cáo gửi đúng hạn","c":"Đếm theo lịch đã hẹn với người nhận"},{"a":"Khách có người gọi lại","b":"Phần khách đã có người phụ trách","c":"Xem theo từng nguồn khách"}]},{"type":"checklist","d":7,"ch":"Cần chuẩn bị","chip":"Cần chuẩn bị","lead":"Cần chuẩn bị.","cap":"Quyền truy cập, danh sách số đang dùng và người đọc số liệu.","head":"Bạn chuẩn bị","items":[{"t":"Quyền truy cập","s":"Website, Google Analytics, tài khoản quảng cáo"},{"t":"Danh sách số đang dùng","s":"Bảng đơn, báo cáo hiện có, nguồn lấy số"},{"t":"Người đọc và duyệt số","s":"Ai đọc, ai duyệt, ai nhận báo cáo"}]},{"type":"end","d":5,"ch":"Kết","title":"Dữ liệu & Phân tích","kicker":"BƯỚC TIẾP THEO","cap":"Chọn từng dịch vụ hoặc trao đổi để cùng xác định phạm vi."}]}
+{
+  "title": "Dữ liệu & phân tích",
+  "summary": "Đối chiếu số liệu quảng cáo với khách hàng và đơn thực tế.",
+  "scenes": [
+    {
+      "type": "overview",
+      "d": 24,
+      "ch": "13 lượt chênh lệch",
+      "points": [
+        {"at": 0, "text": "40 lượt gửi"},
+        {"at": 4, "text": "27 khách mới"},
+        {"at": 10, "text": "Hai cách đếm"}
+      ],
+      "captions": [
+        {"at": 0, "text": "Báo cáo quảng cáo ghi nhận bốn mươi lượt gửi biểu mẫu."},
+        {"at": 4.5, "text": "Đội tư vấn chỉ thấy hai mươi bảy khách mới."},
+        {"at": 8.8, "text": "Mười ba lượt còn lại đi đâu?"},
+        {"at": 11.7, "text": "Trước khi quyết định tăng hay giảm ngân sách, hãy xem hai báo cáo đang đếm điều gì."},
+        {"at": 18.7, "text": "ONMATE sẽ lần theo một lượt đăng ký để cùng bạn kiểm tra."}
+      ],
+      "screen": {
+        "kind": "record",
+        "source": "Báo cáo · Cùng kỳ",
+        "title": "Đối chiếu biểu mẫu",
+        "rows": [
+          ["Quảng cáo", "40 lượt gửi"],
+          ["CRM", "27 khách mới"],
+          ["Chênh lệch", "13 lượt"]
+        ],
+        "note": "Kiểm tra theo từng mã đăng ký"
+      }
+    },
+    {
+      "type": "overview",
+      "d": 24,
+      "ch": "Bạn đang đếm gì?",
+      "points": [
+        {"at": 0, "text": "Lượt bấm nút"},
+        {"at": 6, "text": "Gửi thành công"},
+        {"at": 15, "text": "Khách hàng mới"}
+      ],
+      "captions": [
+        {"at": 0, "text": "Một người có thể bấm nút gửi hai lần,"},
+        {"at": 4, "text": "nhập thiếu số điện thoại rồi mới gửi thành công."},
+        {"at": 7.9, "text": "Một khách cũ cũng có thể quay lại hỏi thêm dịch vụ khác."},
+        {"at": 12.7, "text": "Vì vậy, chúng tôi cùng bạn định nghĩa rõ từng chỉ số, từ lượt bấm nút,"},
+        {"at": 18.5, "text": "lượt gửi thành công đến khách mới mà đội bán hàng có thể liên hệ."}
+      ],
+      "screen": {
+        "kind": "schedule",
+        "source": "Website · Một người gửi",
+        "title": "Lịch sử đăng ký",
+        "rows": [
+          ["10:02", "Bấm gửi", "Thiếu số"],
+          ["10:03", "Gửi lại biểu mẫu", "Thành công"],
+          ["10:04", "Đối chiếu CRM", "Khách mới"]
+        ]
+      }
+    },
+    {
+      "type": "overview",
+      "d": 30,
+      "ch": "Kiểm tra đo lường",
+      "points": [
+        {
+          "at": 0,
+          "text": "Google Tag Manager",
+          "screen": {
+            "kind": "record",
+            "source": "Google Tag Manager · Xem thử",
+            "title": "Thẻ đăng ký",
+            "rows": [
+              ["Trang", "/hoc-thu"],
+              ["Điều kiện", "Gửi thành công"],
+              ["Số lần kích hoạt", "1"]
+            ],
+            "note": "Kiểm tra bằng một lượt gửi thử"
+          }
+        },
+        {
+          "at": 5,
+          "text": "Google Analytics 4",
+          "screen": {
+            "kind": "report",
+            "source": "Google Analytics 4 · Thử nghiệm",
+            "title": "Các bước trên website",
+            "rows": [
+              ["Xem trang", "120", 100],
+              ["Bắt đầu điền", "64", 53],
+              ["Gửi biểu mẫu", "40", 33]
+            ],
+            "note": "Đối chiếu với dữ liệu đăng ký"
+          }
+        },
+        {
+          "at": 23,
+          "text": "Dữ liệu từ máy chủ",
+          "screen": {
+            "kind": "compare",
+            "source": "Đối chiếu · Mã đăng ký",
+            "title": "Nhật ký máy chủ",
+            "columns": ["Mã", "Website", "Máy chủ"],
+            "rows": [
+              ["DK-082", "10:03", "Đã nhận"],
+              ["DK-083", "10:05", "Đã nhận"],
+              ["DK-084", "10:09", "Chờ gửi"]
+            ]
+          }
+        }
+      ],
+      "captions": [
+        {"at": 0, "text": "Trên website, ONMATE dùng Google Tag Manager để quản lý các thẻ đo lường"},
+        {"at": 7.2, "text": "và Google Analytics 4 để xem người dùng đi qua những bước nào."},
+        {"at": 13, "text": "Chúng tôi thử lại từng thao tác, kiểm tra sự kiện gửi về nền tảng quảng cáo"},
+        {"at": 19.7, "text": "và đối chiếu với dữ liệu website thực nhận."},
+        {"at": 24, "text": "Khi cần, đội kỹ thuật đánh giá thêm phương án ghi nhận từ máy chủ."}
+      ]
+    },
+    {
+      "type": "overview",
+      "d": 24,
+      "ch": "Từ 40 lượt đến 27 khách",
+      "points": [
+        {"at": 0, "text": "40 lượt gửi"},
+        {"at": 1.8, "text": "8 lượt trùng"},
+        {"at": 4, "text": "5 khách cũ"},
+        {"at": 6.4, "text": "27 khách mới"}
+      ],
+      "captions": [
+        {"at": 0, "text": "Giả sử chúng tôi tìm thấy tám lượt ghi trùng và năm yêu cầu từ khách cũ."},
+        {"at": 6.4, "text": "Trừ hai nhóm ấy, còn đúng hai mươi bảy khách mới."},
+        {"at": 11.7, "text": "Nếu doanh nghiệp có CRM, tức phần mềm quản lý khách hàng,"},
+        {"at": 16.8, "text": "chúng tôi có thể đối chiếu nguồn liên hệ với lịch sử tư vấn và kết quả chốt đơn."}
+      ],
+      "screen": {
+        "kind": "compare",
+        "source": "Đối chiếu · Biểu mẫu",
+        "title": "Lọc đăng ký trùng",
+        "columns": ["Bước", "Thay đổi", "Còn lại"],
+        "rows": [
+          ["Lượt gửi", "40", "40"],
+          ["Ghi trùng", "−8", "32"],
+          ["Khách cũ", "−5", "27"],
+          ["Khách mới", "40 − 13", "27"]
+        ]
+      }
+    },
+    {
+      "type": "overview",
+      "d": 28,
+      "ch": "So sánh các kênh",
+      "points": [
+        {"at": 0, "text": "Chi phí mỗi đơn"},
+        {"at": 20, "text": "Tỷ lệ chốt"},
+        {"at": 23, "text": "Giá trị đơn hàng"}
+      ],
+      "captions": [
+        {"at": 0, "text": "Muốn biết kênh nào bán được hàng, bạn có thể dùng bảng báo cáo trên Looker Studio"},
+        {"at": 6.7, "text": "để so sánh chi phí, số khách đủ điều kiện và số đơn ghi nhận được theo từng kênh."},
+        {"at": 14.2, "text": "Kênh mang về nhiều liên hệ nhất có thể lại tốn nhiều tiền hơn cho mỗi đơn."},
+        {"at": 20.9, "text": "Lúc ấy, hãy kiểm tra tỷ lệ chốt và giá trị đơn hàng trước khi chuyển ngân sách."}
+      ],
+      "screen": {
+        "kind": "compare",
+        "source": "Looker Studio · Theo kênh",
+        "title": "Hiệu quả bán hàng",
+        "columns": ["Chỉ số", "Google", "Facebook"],
+        "rows": [
+          ["Chi phí / đơn", "300.000 ₫", "450.000 ₫"],
+          ["Tỷ lệ chốt", "12%", "8%"],
+          ["Giá trị / đơn", "1,5 triệu ₫", "1,8 triệu ₫"]
+        ]
+      }
+    },
+    {
+      "type": "overview",
+      "d": 22,
+      "ch": "Theo dõi định kỳ",
+      "points": [
+        {"at": 0, "text": "Thống nhất cách tính"},
+        {"at": 5, "text": "Báo cáo theo lịch"},
+        {"at": 10, "text": "Kiểm tra chênh lệch"}
+      ],
+      "captions": [
+        {"at": 0, "text": "Sau khi hai bên thống nhất cách tính, ONMATE thiết lập báo cáo tự động"},
+        {"at": 6.6, "text": "theo lịch và hướng dẫn đội ngũ kiểm tra khi số liệu có dấu hiệu bất thường."},
+        {"at": 12.9, "text": "Nếu đang có hai báo cáo lệch nhau,"},
+        {"at": 16.7, "text": "hãy cho chúng tôi biết chỉ số nào đang khiến bạn khó quyết định."}
+      ],
+      "contact": 16.7,
+      "screen": {
+        "kind": "schedule",
+        "source": "Báo cáo bán hàng · Tự động",
+        "title": "Lịch kiểm tra số liệu",
+        "rows": [
+          ["Mỗi ngày", "Đối chiếu mã đơn", "08:00"],
+          ["Thứ hai", "Gửi báo cáo tuần", "09:00"],
+          ["Khi lệch", "Báo người phụ trách", "Email"]
+        ]
+      }
+    }
+  ]
+}

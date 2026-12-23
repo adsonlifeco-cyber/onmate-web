@@ -1,0 +1,78 @@
+/* Optical studio: ink backdrop, porcelain surfaces and vermilion actions. */
+#onmate-identity.work-ready #gateway>.pu-wrap {
+  min-height:clamp(400px,37vw,680px);
+  display:flex;align-items:center;padding-block:clamp(52px,6vw,96px);
+}
+#onmate-identity #gateway .pu-hero-copy h1 {font-weight:500;line-height:1.08;margin:0 0 22px;letter-spacing:-.055em;}
+#onmate-identity #gateway .pu-actions {gap:20px;}
+#onmate-identity #gateway .pu-hero-copy .pu-btn {border-radius:5px;}
+#onmate-identity #gateway .pu-hero-copy .pu-link {color:var(--studio-type)!important;text-decoration-thickness:1px;}
+#onmate-identity #gateway .pu-hero-copy .pu-lead {color:var(--studio-secondary)!important;line-height:1.65;margin-bottom:24px;}
+#onmate-identity .work-home {padding-block:var(--rhythm);border:0;}
+#onmate-identity .work-options button {font-weight:400;}
+#onmate-identity .work-options button[aria-pressed=true] {font-weight:600;}
+#onmate-identity .work-viewer {border-color:var(--rule);}
+#onmate-identity .work-picture,#onmate-identity .work-modal img {background:var(--raised);}
+#onmate-identity .work-reel {border-color:var(--rule);}
+#onmate-identity .work-viewer .work-reel button {color:var(--secondary);}
+#onmate-identity .work-viewer .work-reel button[aria-pressed=true],#onmate-identity .work-viewer .work-reel button:hover {color:var(--ink);background:var(--panel);border-color:var(--action);}
+#onmate-identity .work-directory h2 {font-size:clamp(30px,3.2vw,50px);line-height:1.16;}
+#onmate-identity .service-scope {color:var(--secondary);max-width:54ch;margin:8px 0 20px;}
+#onmate-identity .service-scope summary {width:fit-content;cursor:pointer;min-height:44px;align-content:center;color:var(--signal);font:500 14px/1.5 var(--type);}
+#onmate-identity .service-scope p {font:400 16px/1.65 var(--type);margin:4px 0 12px;color:var(--secondary);}
+#onmate-identity .fc-dock {left:auto;right:clamp(12px,2vw,28px);}
+#onmate-identity .fc-main {min-width:44px;width:44px;height:44px;padding:0;}
+#onmate-identity .fc-main>span {display:none;}
+#onmate-identity .pu-page:not(:has(.hx-sticky.is-on)) .fc-dock {bottom:calc(16px + env(safe-area-inset-bottom,0px));}
+#onmate-identity .fc-dock .fc-phone svg {color:var(--signal);}
+#onmate-identity .steps-bar {background:var(--panel);border-color:var(--rule);box-shadow:none!important;border-radius:var(--corner);}
+#onmate-identity .steps-bar a[aria-current=page] {background:var(--raised)!important;box-shadow:inset 0 -2px var(--signal);}
+#onmate-identity .steps-bar a[aria-current=page] :is(b,span,small),#onmate-identity .steps-bar a[aria-current=page]::after {color:var(--ink)!important;}
+#onmate-identity .work-picture>img {filter:none!important;}
+#onmate-identity .has-work h1 {font-weight:500!important;}
+#onmate-identity .fc-dock .fc-btn,#onmate-identity .fc-dock .fc-main {box-shadow:none;}
+#onmate-identity .fc-dock .fc-prompt {display:none;}
+#onmate-identity :is(.pj-copy,.sw-copy,.ab-hero-copy,.ct-intro,.ah-copy,.jr-top,.po-head,.film-hero) h1 {font-weight:500!important;}
+#onmate-identity :is(.jr-intro,.ah-copy,.po-head) {border-left:0!important;}
+#onmate-identity :is(.ah-copy,.po-head) {padding-left:0!important;}
+#onmate-identity[data-theme=ice] :is(.ct-page,.jr-top,.bm-top) {background:var(--ground)!important;}
+#onmate-identity[data-theme=ice] .ct-workspace .lf-wrap {--lf-ui-faint:var(--secondary);--lf-ui-panel:var(--panel);--lf-ui-accent:var(--signal);--lf-ui-button-ink:var(--signal-ink);}
+#onmate-identity[data-theme=ice] :is(.film-hero,.has-work,.ct-connect,.ab-hero,.sw-hero,.po-head,.jr-article-hero) :is(.kicker,.hero-sub,.lead,.ct-masthead,.crumbs){color:var(--secondary);}
+#onmate-identity :is(.hero-copy,.pj-front,.ab-hero-copy,.sw-copy,.film-hero) :is(.btn-cyan,.btn-primary) {background:var(--action)!important;color:var(--action-ink)!important;border:1px solid var(--action)!important;box-shadow:none;}
+#onmate-identity[data-theme=ice] :is(.po-bg,.pu-hero-shade) {opacity:0;pointer-events:none;}
+#onmate-identity[data-theme=ice] :is(.hero-copy,.pj-front,.ab-hero-copy,.sw-copy) .btn-ghost {background:transparent!important;color:var(--ink)!important;border:1px solid var(--rule)!important;box-shadow:none;}
+#onmate-identity[data-theme=ice] .site-footer .sf-company,#onmate-identity[data-theme=ice] .site-footer .sf-chan {background:transparent!important;box-shadow:none;}
+#onmate-identity #main .pu-trust .pu-logo-row>span {border:0;}
+#onmate-identity[data-theme=ice] #main :is(.pu-mission-copy,.pu-explore-heading,.pu-process,.pu-blog-head,.pu-contact-copy) h2 {color:var(--ink)!important;}
+#onmate-identity[data-theme=ice] .home-claim .original-claim {font-size:clamp(28px,3.4vw,52px);font-weight:500;}
+#onmate-identity .home-utilities {border-block:1px solid var(--rule);background:var(--ground);}
+@media (max-width:680px) {
+  #onmate-identity.work-ready #gateway>.pu-wrap {display:block;min-height:0;padding:30px var(--gutter) 0;background:var(--photo-ground);overflow:hidden;}
+  #onmate-identity.work-ready #gateway>.pu-wrap::after {content:'';display:block;position:relative;inset:auto;width:calc(100% + 2 * var(--gutter));margin:18px calc(-1 * var(--gutter)) 0;height:auto;aspect-ratio:1.88;background:linear-gradient(to bottom,var(--photo-ground),transparent 16%),url('/identity/art/optics-mobile.webp') center 52%/cover no-repeat;pointer-events:none;}
+  #onmate-identity.work-ready #gateway .pu-hero-copy {max-width:100%;}
+  #onmate-identity #gateway .pu-actions {display:flex;flex-flow:row wrap;align-items:center;gap:4px 16px;}
+  #onmate-identity #gateway .pu-actions>a {width:auto;flex:none;}
+  #onmate-identity #gateway .pu-hero-copy h1 {margin-bottom:12px;}
+  #onmate-identity #gateway .pu-hero-copy .pu-lead {margin-bottom:16px;}
+  #onmate-identity .work-home {padding-block:32px;}
+}
+
+#onmate-identity #gateway .pu-hero-copy .pu-btn-primary:hover {background:var(--studio-secondary)!important;color:var(--studio)!important;}
+#onmate-identity :is(.hero-copy,.pj-front,.ab-hero-copy,.sw-copy,.film-hero) :is(.btn-cyan,.btn-primary):hover {background:var(--action-hover)!important;border-color:var(--action-hover)!important;}
+#onmate-identity .work-caption {background:var(--studio);color:var(--studio-secondary);--focus:var(--studio-highlight);}
+#onmate-identity .work-caption button {color:var(--studio-type);}
+#onmate-identity .work-caption button:hover:enabled {color:var(--studio-highlight);}
+#onmate-identity .work-reel button span {color:var(--secondary);}
+
+@media (681px <= width <= 980px) {
+  #onmate-identity.work-ready #gateway>.pu-wrap {
+    background:var(--photo-ground);isolation:isolate;
+  }
+  #onmate-identity.work-ready #gateway>.pu-wrap::before {
+    content:"";position:absolute;z-index:-1;inset:50% 0 auto auto;transform:translateY(-50%);
+    width:92%;aspect-ratio:2.4;pointer-events:none;
+    background:linear-gradient(90deg,var(--photo-ground),transparent 56%),url('/identity/art/optics-wide.webp') center/contain no-repeat;
+    mask-image:linear-gradient(to bottom,transparent,#000 10%,#000 88%,transparent);
+  }
+  #onmate-identity #gateway .pu-hero-copy .pu-lead {max-width:min(36ch,44vw);}
+}

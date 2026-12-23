@@ -22,7 +22,7 @@ html:root:root:root:root:root:root:root:root:not([data-theme=ice]) body:is(.pu-p
   background-color:var(--om-lit-base);
   /* The reading canvas continues through the open gutters. */
   & main{background-color:var(--om-lit-base)}
-  & :is(.lp-section,.abx-section,.sx-section,.jr-top,.jr-paths,.jr-library,.jr-article-hero,.jr-reading,.ct-page,.po,.bm-lead,.detail-contact,.film-room){background:var(--om-lit-plane),var(--om-lit-base)!important}
+  & :is(.lp-section,.abx-section,.sx-section,.jr-top,.jr-paths,.jr-library,.jr-article-hero,.jr-reading,.ct-page,.po,.bm-lead,.detail-contact){background:var(--om-lit-plane),var(--om-lit-base)!important}
   & :is(.pu-mission,.pu-process,.pu-evidence,.pu-support-grid,#chon-huong){background:var(--om-lit-plane),var(--om-lit-base)!important}
   /* No fixed canvas, animation or event listener. The faint pattern is confined
      to the outer margins and cannot intercept clicks or keyboard focus. */
