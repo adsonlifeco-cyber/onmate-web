@@ -2,7 +2,7 @@
 
 Website: https://onmate.vn · Trang quản trị: https://onmate.vn/admin/
 
-Kho riêng tư: https://github.com/adsonlifeco-cyber/onmate-web
+Mã nguồn: https://github.com/adsonlifeco-cyber/onmate-web
 
 **Trạng thái hiện tại (03/11/2026):** CMS hỗ trợ tên tài khoản/mật khẩu, không cần email; có quyền Quản trị viên và Biên tập viên. Giữ Cloudflare Free, không nâng gói trả phí. GitHub của chủ website vẫn là cách đăng nhập dự phòng.
 
@@ -85,7 +85,7 @@ flowchart LR
 
 Nguồn chính là thư mục `onmate-cms`, không phải `dist` hay bản đóng gói `cloudflare-pages/site` cũ.
 
-Cần Node.js 24 và Git. Trên máy hiện tại, mở PowerShell tại `D:\web-pow-ai-agent-main - GPT\onmate-cms`. Lần đầu trên máy khác: clone repo riêng tư rồi chạy `npm ci`. Các lần sau luôn kéo nội dung mới do CMS tạo trước khi sửa:
+Cần Node.js 24 và Git. Trên máy hiện tại, mở PowerShell tại `D:\web-pow-ai-agent-main - GPT\onmate-cms`. Lần đầu trên máy khác: clone repo rồi chạy `npm ci`. Các lần sau luôn kéo nội dung mới do CMS tạo trước khi sửa:
 
 ```sh
 git switch main
@@ -146,3 +146,9 @@ Build kiểm tra nội dung, đường dẫn ảnh, liên kết nội bộ, gi�
 Kiểm tra ngày 03/11/2026: bộ test kiểm tra OPAQUE, đăng nhập sai, đổi/đặt lại mật khẩu, thu hồi phiên, luồng xác thực một lần/hết hạn, CSRF, giới hạn thử mật khẩu, phân quyền API và chống ghi đè phiên bản cũ. Bản đóng gói WASM đã đăng nhập, đổi mật khẩu và đăng xuất trong workerd. Build kiểm tra 161 trang công khai và 8 bài gốc. Kiểm tra production và số đo CPU được lưu trong `reports/` local (không commit). CMS tự chuyển từ www hoặc pages.dev về onmate.vn để dùng đúng phiên đăng nhập.
 
 Giới hạn đã biết: bản Decap được ghim phiên bản có 38 cảnh báo phụ thuộc npm (11 high), chủ yếu ở chuỗi phụ thuộc trình biên tập và công cụ phát triển. Chưa xử lý hết các cảnh báo upstream; Pages Functions OAuth không dùng các gói này. Kiểm tra `npm audit` khi nâng phiên bản, không tự dùng `npm audit fix --force`. Công cụ tự động trên Chrome chưa được quyền chọn file local; bước chọn file qua giao diện cần kiểm tra thủ công, còn nhánh nội dung và việc render ảnh đã được kiểm tra riêng.
+
+## Giấy phép
+
+Mã nguồn do ONMATE viết được phát hành theo [giấy phép MIT](LICENSE). Giấy phép này không áp dụng cho tên và logo ONMATE, bài viết, nội dung dịch vụ, hình ảnh và video trên website; các phần đó giữ mọi quyền. Thư viện và tài nguyên của bên thứ ba giữ giấy phép riêng, xem `site/vendor/THREE-LICENSE.txt` và các file `CREDITS.txt` trong `site/assets/`.
+
+The source code written by ONMATE is MIT licensed. The ONMATE name and logo, articles, service copy, images and videos are not covered and remain all rights reserved. Third-party libraries and assets keep their own licenses.
